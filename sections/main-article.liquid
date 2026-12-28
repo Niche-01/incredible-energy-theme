@@ -1,0 +1,41 @@
+{%- comment -%}
+  Blog article (audit SEO-03). Title, date, picture and text come from Shopify
+  admin > Content > Blog posts. The shop link and the relationship disclosure
+  follow the text; the wellness notice is in the footer of every page.
+{%- endcomment -%}
+{{ 'section-utility.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="mpage post sec theme-pearl" aria-labelledby="H-{{ section.id }}">
+  {%- render 'ambient-bg', variants: 'mesh', tone: 'light', uid: section.id -%}
+  <article class="sec__inner container--narrow">
+    <header class="post__head">
+      {%- render 'icon-animated', icon: 'book-open', anim: 'breathe', seed: 89, size: '60px' -%}
+      <h1 id="H-{{ section.id }}" class="mpage__title dawn">{%- render 'split-words', text: article.title -%}</h1>
+      <p class="post__date"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%B %-d, %Y' }}</time></p>
+    </header>
+    {%- if article.image != blank -%}
+      <div class="post__media">{%- render 'responsive-image', image: article.image, alt: article.image.alt, max: 1200, sizes: '(min-width: 900px) 800px, 92vw', eager: true, class: 'post__img' -%}</div>
+    {%- endif -%}
+    <div class="mpage__body rte post__body">{{ article.content }}</div>
+    <footer class="post__foot" data-reveal>
+      <div class="btn-row">
+        {%- if s.shop_label != blank -%}{%- render 'shop-link', label: s.shop_label, url: settings.shop_all_url -%}{%- endif -%}
+        {%- render 'button', label: blog.title, url: blog.url, style: 'ghost' -%}
+      </div>
+      {%- if s.note != blank -%}<p class="shop-note">{{ s.note }}</p>{%- endif -%}
+      {%- render 'disclosure' -%}
+    </footer>
+  </article>
+</section>
+
+{% schema %}
+{
+  "name": "Article",
+  "tag": "div",
+  "class": "section-main-article",
+  "settings": [
+    { "type": "text", "id": "shop_label", "label": "Shop button label", "default": "Shop LifeWave Products" },
+    { "type": "text", "id": "note", "label": "Small note", "default": "Orders are completed on LifeWave's website." }
+  ]
+}
+{% endschema %}

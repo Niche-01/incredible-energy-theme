@@ -1,0 +1,58 @@
+{{ 'section-contact.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+{%- assign uid_a = 'a-' | append: section.id -%}
+<section class="cpair sec theme-pearl" aria-label="{{ s.label | escape }}">
+  {%- render 'ambient-bg', variants: 'mesh', tone: 'light', uid: section.id -%}
+  <div class="sec__inner container cpair__grid">
+    <article class="cpair__card cpair__card--dark theme-night ai-host" aria-labelledby="H-{{ section.id }}-a" data-reveal="left">
+      {%- render 'ambient-bg', variants: 'aurora rays', rx: '20%', ry: '10%', rs: '900px', uid: uid_a -%}
+      <div class="cpair__body">
+        {%- render 'icon-animated', icon: 'shopping-bag', anim: 'orbit breathe', seed: 29, size: '64px', class: 'ai--on-dark' -%}
+        <h2 id="H-{{ section.id }}-a" class="cpair__title" data-split>{%- render 'split-words', text: s.a_heading -%}</h2>
+        <p class="cpair__text">{{ s.a_text }}</p>
+        {%- if s.a_shop_label != blank -%}<div class="cpair__cta">{%- render 'shop-link', label: s.a_shop_label, url: settings.shop_all_url, sheen: 1.4 -%}</div>{%- endif -%}
+        {%- if s.a_disclosure -%}{%- render 'disclosure' -%}{%- endif -%}
+      </div>
+    </article>
+    <article class="cpair__card cpair__card--light ai-host" aria-labelledby="H-{{ section.id }}-b" data-reveal="right" style="--d: 120ms">
+      <span class="cpair__net" aria-hidden="true">
+        <svg viewBox="0 0 120 120" focusable="false">
+          <g class="cpair__net-lines"><path d="M20 30 L60 60 L100 26 M60 60 L36 98 M60 60 L96 92 M20 30 L36 98 M100 26 L96 92"/></g>
+          <circle class="cpair__net-run" cx="0" cy="0" r="4"/>
+          <circle cx="20" cy="30" r="5"/><circle cx="100" cy="26" r="5"/><circle cx="36" cy="98" r="5"/><circle cx="96" cy="92" r="5"/><circle class="cpair__net-hub" cx="60" cy="60" r="8"/>
+        </svg>
+      </span>
+      <div class="cpair__body">
+        {%- render 'icon-animated', icon: 'share-network', anim: 'breathe ray', seed: 33, size: '64px' -%}
+        <h2 id="H-{{ section.id }}-b" class="cpair__title" data-split>{%- render 'split-words', text: s.b_heading -%}</h2>
+        <p class="cpair__text">{{ s.b_text }}</p>
+        {%- if s.b_link_label != blank -%}
+          <div class="cpair__cta">{%- render 'button', label: s.b_link_label, url: s.b_link_url, style: 'solid', data: 'data-interest="business"' -%}</div>
+        {%- endif -%}
+      </div>
+    </article>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Two call-to-action cards",
+  "tag": "div",
+  "class": "section-cta-pair",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Section label (screen readers)", "default": "Ordering and business opportunity" },
+    { "type": "header", "content": "Shop card" },
+    { "type": "text", "id": "a_heading", "label": "Heading", "default": "Ready to Place an Order?" },
+    { "type": "textarea", "id": "a_text", "label": "Text", "default": "Visit the Incredible Energy LifeWave storefront to explore the current product range and purchase options. Orders are completed on LifeWave's website, not on Incredible Energy's Shopify website." },
+    { "type": "text", "id": "a_shop_label", "label": "Shop button label", "default": "Shop Online" },
+    { "type": "checkbox", "id": "a_disclosure", "label": "Show relationship disclosure under the shop button", "default": true },
+    { "type": "header", "content": "Opportunity card" },
+    { "type": "text", "id": "b_heading", "label": "Heading", "default": "Interested in the LifeWave Business Opportunity?" },
+    { "type": "textarea", "id": "b_text", "label": "Text", "default": "If you are interested in learning about independent participation, contact us for information about eligibility, costs, responsibilities and official company resources. No particular earnings or business outcomes are promised." },
+    { "type": "text", "id": "b_link_label", "label": "Button label", "default": "Ask About the Opportunity" },
+    { "type": "text", "id": "b_link_url", "label": "Button link", "default": "/pages/contact#contact-form" }
+  ],
+  "presets": [{ "name": "Two call-to-action cards" }],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

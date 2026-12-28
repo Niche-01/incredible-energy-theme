@@ -1,0 +1,44 @@
+/* L9 FAQ: real <button> per H3, answers in the HTML. Height animates with
+   grid-template-rows 0fr -> 1fr (layout-safe, no measured heights); content
+   fades; plus rotates to x. A faint light orb drifts behind the list. */
+.faq__inner { position: relative; z-index: var(--z-content); }
+.faq .sec-head .ai { margin-inline: auto; margin-bottom: var(--s-1); }
+.faq__orb { position: absolute; z-index: 0; width: 520px; height: 520px; left: 50%; top: 30%; margin-left: -260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--fuchsia-rgb), .16), transparent); pointer-events: none; animation: faq-orb 26s var(--ease-soft) infinite alternate; }
+@keyframes faq-orb { from { transform: translate3d(-30%, -10%, 0); } to { transform: translate3d(30%, 40%, 0); } }
+.faq__list { display: grid; gap: 12px; margin-top: clamp(32px, 4vw, 48px); }
+.faq__item { border-radius: var(--radius-lg); background: rgba(var(--white-rgb), .86); border: 1px solid var(--line-light); box-shadow: 0 1px 0 rgba(var(--white-rgb), .8) inset; transition: border-color var(--dur-base), box-shadow var(--dur-base) var(--ease-lux); }
+.faq__item:hover { border-color: rgba(var(--violet-rgb), .3); }
+.faq__item.is-open { border-color: rgba(var(--violet-rgb), .35); box-shadow: var(--shadow-soft); }
+.faq__q { margin: 0; font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); }
+.faq__btn {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); width: 100%; min-height: var(--tap);
+  padding: 18px clamp(16px, 2.4vw, 24px); background: none; border: 0; border-radius: inherit; cursor: pointer;
+  font: inherit; font-family: var(--font-display); font-weight: 600; text-align: left; color: var(--violet-900);
+}
+.faq__btn:focus-visible { outline: 2px solid var(--focus-light); outline-offset: 2px; }
+.faq__plus { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--lilac-050); border: 1px solid var(--line-light); transition: transform var(--dur-base) var(--ease-lux), background var(--dur-base); }
+.faq__plus span { position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; border-radius: 2px; background: var(--violet-600); }
+.faq__plus span:last-child { transform: rotate(90deg); }
+.faq__btn:hover .faq__plus { background: var(--lilac-100); }
+.faq__item.is-open .faq__plus { transform: rotate(135deg); background: var(--violet-900); }
+.faq__item.is-open .faq__plus span { background: var(--white); }
+.faq__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-base) var(--ease-lux); }
+.faq__item.is-open .faq__panel { grid-template-rows: 1fr; }
+.faq__panel-inner { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s linear var(--dur-base); }
+.faq__item.is-open .faq__panel-inner { visibility: visible; transition-delay: 0s; }
+html:not(.js) .faq__panel-inner { visibility: visible; }
+.faq__a { padding: 0 clamp(16px, 2.4vw, 24px) 20px; color: var(--slate); opacity: 0; transform: translate3d(0, -6px, 0); transition: opacity var(--dur-base) var(--ease-lux), transform var(--dur-base) var(--ease-lux); }
+.faq__item.is-open .faq__a { opacity: 1; transform: none; }
+/* Without JS every answer is simply shown */
+html:not(.js) .faq__panel { grid-template-rows: 1fr; }
+html:not(.js) .faq__a { opacity: 1; transform: none; }
+html:not(.js) .faq__plus { display: none; }
+.faq__ctas { justify-content: center; margin-top: clamp(32px, 4vw, 48px); }
+@media (prefers-reduced-motion: reduce) { .faq__panel, .faq__a, .faq__plus { transition: none; } }
+
+/* Phones: centred content (wide layouts stay as above) */
+@media (max-width: 767px) {
+  .faq__btn { text-align: center; }
+  .faq__btn::before { content: ""; flex: none; width: 32px; } /* balances the plus */
+  .faq__q-text { flex: 1; }
+}

@@ -1,0 +1,57 @@
+/* Announcement bar: infinite marquee (40s linear, duplicated track, edge mask),
+   star twinkles between repeats, pauses on hover and keyboard focus,
+   slides down on load. */
+.announce {
+  position: relative; z-index: calc(var(--z-header) + 1);
+  display: flex; align-items: center;
+  min-height: var(--tap);
+  background: var(--night-950); color: var(--white);
+  animation: announce-in var(--dur-slow) var(--ease-lux) both;
+}
+@media (max-width: 768px) { .announce { animation: none; } }
+@keyframes announce-in { from { transform: translate3d(0, -100%, 0); } to { transform: none; } }
+.announce__viewport {
+  flex: 1; min-width: 0; overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  mask: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+.announce__track { display: flex; width: max-content; animation: announce-scroll 40s linear infinite; }
+.announce__group { display: flex; align-items: center; flex: none; }
+.announce__item {
+  display: inline-flex; align-items: center; gap: 14px; margin: 0; max-width: none; white-space: nowrap;
+  padding-inline: 28px;
+  font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--mist);
+}
+.announce__item > span { color: var(--white); }
+.announce__link { color: var(--orchid-200); display: inline-flex; align-items: center; min-height: var(--tap); }
+.announce__star { width: 14px; height: 14px; flex: none; color: var(--orchid-200); animation: ann-twinkle 3.6s var(--ease-soft) infinite; }
+.announce__group > .announce__star:nth-of-type(2) { animation-delay: -1.2s; }
+.announce__group > .announce__star:nth-of-type(3) { animation-delay: -2.4s; }
+.announce__star .i-fill { opacity: .5; }
+@keyframes ann-twinkle { 0%, 100% { opacity: .35; transform: scale(.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.1) rotate(45deg); } }
+@keyframes announce-scroll { to { transform: translate3d(-50%, 0, 0); } }
+/* Hover and focus pause on the text only, so the button's Play works while the pointer is on it. */
+.announce__viewport:hover .announce__track, .announce__viewport:focus-within .announce__track,
+html.marquee-paused .announce__track, html.marquee-paused .announce__star { animation-play-state: paused; }
+.announce__toggle {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-inline: 4px 8px;
+  border: 0; border-radius: 50%; background: transparent; color: var(--orchid-200); cursor: pointer;
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+.announce__toggle:hover { background: rgba(var(--white-rgb), .12); color: var(--white); }
+.announce__toggle:focus-visible { outline: 2px solid var(--focus-dark); outline-offset: -4px; }
+.announce__toggle .ico { width: 18px; height: 18px; }
+.announce__toggle[aria-pressed="false"] .announce__ico-play, .announce__toggle[aria-pressed="true"] .announce__ico-pause { display: none; }
+html:not(.js) .announce__toggle { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .announce__toggle { display: none; }
+  .announce__track { animation: none; transform: none; }
+  .announce__group[aria-hidden="true"], .announce__item[aria-hidden="true"], .announce__item[aria-hidden="true"] + .announce__star { display: none; }
+  .announce__viewport { -webkit-mask: none; mask: none; }
+  .announce__item { white-space: normal; text-align: center; padding-block: 8px; }
+  .announce__group { justify-content: center; width: 100%; }
+  .announce__track { width: 100%; }
+}
+@media (max-width: 768px) { .announce__star { animation: none; } } /* the text still travels */

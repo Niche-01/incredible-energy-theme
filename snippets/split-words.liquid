@@ -1,0 +1,29 @@
+{%- comment -%}
+  Wraps each word of a heading in <span class="w"> with an index, so headings
+  can "dawn" word by word with no JS (spec §6.6). Text stays one accessible
+  string: screen readers read the words normally.
+  Params:
+    text     the heading text (plain)
+    grad     a word or phrase inside text to render with gradient text (optional)
+{%- endcomment -%}
+{%- liquid
+  assign words = text | strip | split: ' '
+  assign gwords = grad | default: '' | strip | split: ' '
+  assign gcount = gwords | size
+  assign gfirst = gwords | first
+  assign gstart = -1
+  if gcount > 0
+    for w in words
+      if w == gfirst and gstart == -1
+        assign gstart = forloop.index0
+      endif
+    endfor
+  endif
+  assign gend = gstart | plus: gcount
+-%}
+{%- for w in words -%}
+  {%- assign i = forloop.index0 -%}
+  <span class="w{% if gstart > -1 and i >= gstart and i < gend %} grad-text{% endif %}" style="--wi: {{ i }}">{{ w }}</span>
+  {%- comment -%} Shopify drops blocks that hold only whitespace, so the space must be an output. {%- endcomment -%}
+  {%- unless forloop.last -%}{{ ' ' }}{%- endunless -%}
+{%- endfor -%}

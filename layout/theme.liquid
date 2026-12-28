@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'en' }}" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="rgb(13, 6, 20)">
+    <meta name="color-scheme" content="light">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script>
+      /* Motion gates, set before first paint. Hidden-before-reveal styles are
+         scoped to html.js, so if scripts never run the page is fully visible. */
+      (function () {
+        var d = document.documentElement;
+        d.classList.remove('no-js');
+        d.classList.add('js');
+        var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (rm) d.classList.add('rm');
+        var phone = window.matchMedia('(max-width: 768px)').matches;
+        {%- if settings.motion_intensity == 'calm' %}
+        d.classList.add('calm');
+        {%- endif %}
+        {%- if settings.enable_signature and request.design_mode == false %}
+        try {
+          /* Never on phones, and only for visitors who followed a link: a direct
+             visit goes straight to the hero. Either way the session is marked, so
+             it cannot start on the second page. */
+          if (!rm && !phone && !sessionStorage.getItem('ie-ignited')) {
+            sessionStorage.setItem('ie-ignited', '1');
+            if (document.referrer) d.classList.add('ignite');
+            setTimeout(function () { d.classList.remove('ignite'); d.classList.add('ignited'); }, 2400);
+          }
+        } catch (e) {}
+        {%- endif %}
+        /* Quiet load: phones hold every CSS loop (critical.css) until the first
+           touch, scroll or key, or 4s after load. Desktop never pauses. */
+        d.classList.add('is-booting');
+        var wake = ['pointerdown', 'touchstart', 'scroll', 'keydown'];
+        var end = function () {
+          d.classList.remove('is-booting');
+          wake.forEach(function (e) { window.removeEventListener(e, end, true); });
+        };
+        var idle = function () { if ('requestIdleCallback' in window) requestIdleCallback(end, { timeout: 6000 }); else end(); };
+        wake.forEach(function (e) { window.addEventListener(e, end, { passive: true, capture: true }); });
+        window.addEventListener('load', function () { if (phone) setTimeout(idle, 4000); else idle(); });
+        setTimeout(end, 15000); /* a request that never finishes must not hold it */
+        /* Safety net: if motion.js has not booted in 4s, show everything. */
+        setTimeout(function () { if (!window.IEMotion) d.classList.add('motion-off'); }, 4000);
+      })();
+    </script>
+
+    {%- if template.name == 'index' or template.name == 'page' and template.suffix != blank %}
+    {%- comment -%} Phones: the first paint waits for the hero, so header and hero text arrive in one frame. Browsers without support ignore it. {%- endcomment %}
+    <link rel="expect" href="#Hero" blocking="render" media="(max-width: 768px)">
+    {%- endif %}
+    {%- render 'fonts' -%}
+    {{ 'critical.css' | asset_url | stylesheet_tag }}
+    <link rel="stylesheet" href="{{ 'ambient.css' | asset_url }}" media="print" onload="this.onload=null;this.media='all'">
+    <noscript>{{ 'ambient.css' | asset_url | stylesheet_tag }}</noscript>
+
+    {%- if settings.favicon != blank %}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 96, height: 96 }}">
+    {%- else %}
+      <link rel="icon" type="image/png" href="{{ 'favicon.png' | asset_url }}">
+    {%- endif %}
+    <link rel="apple-touch-icon" href="{{ 'apple-touch-icon.png' | asset_url }}">
+
+    {%- render 'meta-tags' -%}
+    {%- render 'schema-jsonld' -%}
+
+    {%- comment -%} GSAP drives desktop only. motion.js injects both files at 769px and wider; phones never request them. {%- endcomment %}
+    <script src="{{ 'ambient.js' | asset_url }}" defer></script>
+    <script src="{{ 'ui.js' | asset_url }}" defer></script>
+    <script src="{{ 'motion.js' | asset_url }}" defer></script>
+    <script>
+      window.IE = {
+        smooth: {{ settings.enable_smooth_scroll | json }},
+        lenis: {{ 'lenis.min.js' | asset_url | json }},
+        gsap: [{{ 'gsap.min.js' | asset_url | json }}, {{ 'ScrollTrigger.min.js' | asset_url | json }}],
+        cursor: {{ settings.enable_cursor_glow | json }},
+        calm: {% if settings.motion_intensity == 'calm' %}true{% else %}false{% endif %},
+        photonField: {{ 'photon-field.js' | asset_url | json }},
+        designMode: {{ request.design_mode | json }}
+      };
+    </script>
+    {%- if settings.ga4_id != blank %}
+    <script>window.IE_GA4 = {{ settings.ga4_id | strip | json }};</script>
+    <script src="{{ 'analytics.js' | asset_url }}" defer></script>
+    {%- endif %}
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name | handleize }}{% if template.suffix %} template-{{ template.name }}-{{ template.suffix | handleize }}{% endif %}">
+    <a class="skip-link" href="#MainContent">{{ 'general.skip' | t }}</a>
+    <div class="scroll-beam" aria-hidden="true"></div>
+    {%- if settings.enable_cursor_glow %}
+      <div class="cursor-photon" aria-hidden="true"><div class="cursor-photon__inner"></div></div>
+    {%- endif %}
+
+    {%- if settings.enable_signature and request.design_mode == false %}
+      <div class="ignite" aria-hidden="true">
+        <div class="ignite__bg"></div>
+        <div class="ignite__stage">
+          <img class="ignite__img" src="{{ 'logo-mark-192.webp' | asset_url }}" srcset="{{ 'logo-mark-96.webp' | asset_url }} 96w, {{ 'logo-mark-168.webp' | asset_url }} 168w, {{ 'logo-mark-192.webp' | asset_url }} 192w" sizes="96px" width="96" height="96" alt="" decoding="async">
+          <span class="ignite__bar"><span></span></span>
+        </div>
+      </div>
+    {%- endif %}
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" class="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+    {%- render 'sticky-shop' %}
+
+    {% sections 'footer-group' %}
+
+  </body>
+</html>

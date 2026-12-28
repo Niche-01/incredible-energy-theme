@@ -1,0 +1,71 @@
+/* Split feature (L2 technology, L3 X39 band, L6 chips, L7 podcast, L8 slim
+   external band, A4 approach). Copy reveals; visual scales in; each visual
+   loops on transform/opacity only. */
+.sf__grid { display: grid; gap: clamp(36px, 5vw, 80px); align-items: center; }
+.sf__copy { display: grid; gap: var(--s-3); justify-items: start; max-width: 640px; }
+.sf__copy .sec-title { max-width: 18ch; }
+.sf__body { display: grid; gap: var(--s-2); }
+.sf__p:first-child { font-size: var(--fs-lead); line-height: 1.6; color: var(--ink) !important; }
+.theme-night .sf__p:first-child { color: var(--white) !important; }
+.sf__ctas { margin-top: var(--s-1); }
+.sf__visual { width: 100%; max-width: 520px; justify-self: center; }
+@media (min-width: 900px) {
+  .sf--split .sf__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sf--reverse .sf__visual { order: -1; }
+  .sf--v-none .sf__grid, .sf--v-globe .sf__grid, .sf--v-compass .sf__grid, .sf--v-patch-icon .sf__grid, .sf--v-light .sf__grid { grid-template-columns: 1fr; }
+}
+/* Slim band (L8): one centred row */
+.sf--slim { padding-block: clamp(56px, 8vw, 96px); }
+.sf--slim .sf__grid { grid-template-columns: 1fr; }
+.sf--slim .sf__copy { max-width: 760px; margin-inline: auto; justify-items: center; text-align: center; }
+.sf--slim .sf__p:first-child { margin-inline: auto; }
+.sf--slim .sf__copy .sec-title { max-width: 24ch; }
+.sf--v-compass .sf__copy, .sf--v-none .sf__copy { max-width: 760px; }
+
+/* L6 chips drifting on a gentle carousel track (transform only, both ways) */
+.sf__chips { width: 100%; }
+.sf__chip-track { display: flex; flex-wrap: wrap; gap: 12px 14px; }
+.sf__chip-item { animation: chip-drift 9s var(--ease-soft) infinite alternate; animation-delay: calc(var(--ci) * -3s); }
+@keyframes chip-drift { from { transform: translate3d(-6px, 0, 0); } to { transform: translate3d(10px, -4px, 0); } }
+
+/* L3 X39 product image, only when one is uploaded */
+.sf__photo { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
+
+/* L7 podcast visual: microphone with sound rings + equalizer bars (scaleY) */
+.podcast { display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 4vw, 48px); align-items: center; padding: clamp(24px, 4vw, 48px); border-radius: calc(var(--radius-lg) + 8px); background: rgba(var(--white-rgb), .05); border: 1px solid var(--line-dark); }
+.podcast__mic { position: relative; width: clamp(88px, 12vw, 128px); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--fuchsia-rgb), .35), transparent); }
+.podcast__mic-ico { position: relative; width: 52%; height: 52%; color: var(--white); }
+.podcast__mic-ico .i-fill { opacity: .35; }
+.podcast__ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(var(--orchid-rgb), .7); animation: pod-ring 3.6s var(--ease-soft) infinite; }
+@keyframes pod-ring { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.6); } }
+.podcast__ring:nth-child(2) { animation-delay: 1.2s; }
+.podcast__ring:nth-child(3) { animation-delay: 2.4s; }
+.podcast__eq { display: flex; align-items: center; gap: clamp(4px, .8vw, 8px); height: clamp(90px, 12vw, 140px); }
+.podcast__eq span { flex: 1; height: 100%; border-radius: 6px; background: linear-gradient(180deg, var(--orchid-200), var(--fuchsia-500) 55%, var(--violet-600)); transform-origin: 50% 50%; animation: eq var(--eq-d) var(--ease-soft) var(--eq-del) infinite alternate; }
+@keyframes eq { 0% { transform: scaleY(.18); } 45% { transform: scaleY(.85); } 70% { transform: scaleY(.4); } 100% { transform: scaleY(1); } }
+.podcast { transition: border-color var(--dur-base), transform var(--dur-base) var(--ease-lux); }
+.podcast:hover { border-color: rgba(var(--orchid-rgb), .45); transform: translate3d(0, -4px, 0); }
+
+/* L3 advice card (paragraph 2 when there is no product photo) */
+.sf__note { display: grid; gap: var(--s-2); padding: clamp(24px, 3vw, 40px); border-radius: var(--radius-lg); background: rgba(var(--white-rgb), .06); border: 1px solid var(--line-dark); transition: border-color var(--dur-base); }
+.sf__note:hover { border-color: rgba(var(--orchid-rgb), .45); }
+.sf__note p { margin-block: 0; color: var(--mist); line-height: 1.7; }
+.sf__note-ico { width: 28px; height: 28px; color: var(--orchid-200); }
+.sf__note-ico .i-fill { opacity: .22; }
+
+/* L2 + L3 have no artwork. L2: heading left, text right.
+   L3: heading, text and button left, advice card right. */
+@media (min-width: 900px) {
+  .sf--v-patch-icon .sf__copy, .sf--v-light .sf__copy { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(36px, 5vw, 80px); align-items: start; }
+  .sf--v-light .sf__copy { grid-template-rows: auto 1fr; }
+  .sf--v-light .sf__body { grid-column: 2; grid-row: 1 / span 2; }
+  .sf--v-patch-icon .sf__copy > * { grid-column: 1; }
+  .sf--v-patch-icon .sf__copy > .sf__note { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+}
+
+/* Phones: centred content (wide layouts stay as above) */
+@media (max-width: 767px) {
+  .sf__copy, .sf__note { justify-items: center; }
+  .sf__copy { justify-self: center; }
+  .sf__chip-track { justify-content: center; }
+}

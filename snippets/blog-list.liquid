@@ -1,0 +1,33 @@
+{%- comment -%}
+  Article list for the blog page. Used by main-utility.liquid once the blog has
+  at least one published article; an empty blog keeps the storefront panel.
+{%- endcomment -%}
+<section class="mpage sec theme-pearl" aria-labelledby="H-{{ section.id }}">
+  {%- render 'ambient-bg', variants: 'mesh', tone: 'light', uid: section.id -%}
+  <div class="sec__inner container">
+    <div class="post__head">
+      {%- render 'icon-animated', icon: 'book-open', anim: 'breathe', seed: 89, size: '60px' -%}
+      <h1 id="H-{{ section.id }}" class="mpage__title dawn">{%- render 'split-words', text: blog.title -%}</h1>
+    </div>
+    {%- paginate blog.articles by 12 -%}
+      <ul class="posts" role="list" data-stagger>
+        {%- for article in blog.articles -%}
+          <li class="posts__item">
+            <article class="card posts__card">
+              <span class="card__glow" aria-hidden="true"></span>
+              {%- if article.image != blank -%}
+                <div class="posts__media">{%- render 'responsive-image', image: article.image, alt: '', max: 720, sizes: '(min-width: 1200px) 380px, (min-width: 600px) 46vw, 92vw', class: 'post__img' -%}</div>
+              {%- endif -%}
+              <p class="post__date"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%B %-d, %Y' }}</time></p>
+              <h2 class="posts__title"><a class="posts__link" href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+              <p class="posts__text">{{ article.excerpt_or_content | strip_html | truncate: 160 }}</p>
+            </article>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if paginate.pages > 1 -%}
+        <nav class="posts__pages" aria-label="{{ 'general.pagination' | t }}">{{ paginate | default_pagination }}</nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>

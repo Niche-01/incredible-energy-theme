@@ -1,0 +1,163 @@
+{%- comment -%}
+  robots.txt = Shopify's default groups + every rule of the file Shopify served on
+  2026-12-23 (robots.default_groups can be older than that file) + one group that
+  names the AI search crawlers with the same rules as "*".
+
+  A crawler follows only the most specific group that names it. That is why the
+  AI group repeats all the "*" rules: without them those crawlers would lose the
+  checkout and account rules.
+
+  AI TRAINING crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot,
+  Applebot-Extended) are allowed, because no group names them. The owner decides.
+  To block them, add these lines below the AI search group:
+    User-agent: GPTBot
+    User-agent: ClaudeBot
+    User-agent: Google-Extended
+    User-agent: CCBot
+    User-agent: Applebot-Extended
+    Disallow: /
+
+  /search and /policies/ are left out on purpose: the served file does not block
+  them, and crawlers must be able to read the noindex on /search. Do not block
+  /collections or /blogs here for the same reason.
+{%- endcomment -%}
+{%- capture served_all -%}
+Allow: /
+Allow: /products/account
+Allow: /products/orders
+Allow: /products/checkout
+Allow: /*/products/account
+Allow: /*/products/orders
+Allow: /*/products/checkout
+Allow: /collections/account
+Allow: /collections/orders
+Allow: /collections/checkout
+Allow: /*/collections/account
+Allow: /*/collections/orders
+Allow: /*/collections/checkout
+Allow: /pages/checkout
+Allow: /*/pages/checkout
+Allow: /blogs/*account
+Allow: /blogs/*orders
+Allow: /blogs/*checkout
+Allow: /*/blogs/*account
+Allow: /*/blogs/*orders
+Allow: /*/blogs/*checkout
+Disallow: /admin
+Disallow: /cart/
+Disallow: /*/cart/
+Disallow: /buy/
+Disallow: /checkout
+Disallow: /*/checkout
+Disallow: /checkouts/
+Disallow: /*/checkouts/
+Disallow: /orders
+Disallow: /*/orders
+Allow: /account/login
+Allow: /*/account/login
+Disallow: /account
+Disallow: /*/account
+Disallow: /101586239808
+Disallow: /cdn/wpm/*.js
+Disallow: /services
+Disallow: /sf_*
+Disallow: /.well-known/shopify/monorail
+Disallow: /cart.js
+Disallow: /*/cart.js
+Disallow: /recommendations/products
+Disallow: /*/recommendations/products
+Disallow: /collections/*sort_by*
+Disallow: /*/collections/*sort_by*
+Disallow: /collections/*+*
+Disallow: /collections/*%2B*
+Disallow: /collections/*%2b*
+Disallow: /*/collections/*+*
+Disallow: /*/collections/*%2B*
+Disallow: /*/collections/*%2b*
+Disallow: /collections/*filter*&*filter*
+Disallow: /*/collections/*filter*&*filter*
+Disallow: /blogs/*+*
+Disallow: /blogs/*%2B*
+Disallow: /blogs/*%2b*
+Disallow: /*/blogs/*+*
+Disallow: /*/blogs/*%2B*
+Disallow: /*/blogs/*%2b*
+Disallow: /*?*ls=*&ls=*
+Disallow: /*?*ls%3*ls%3*
+Disallow: /*?*oseid=*
+Disallow: /*?*preview_theme_id=*
+Disallow: /*?*preview_script_id=*
+{%- endcapture -%}
+{%- capture served_ads -%}
+Allow: /products/
+Allow: /*/products/
+Allow: /collections/
+Allow: /*/collections/
+Allow: /pages/
+Allow: /*/pages/
+Allow: /blogs/
+Allow: /*/blogs/
+Allow: /pages/checkout
+Allow: /*/pages/checkout
+Allow: /blogs/*checkout
+Allow: /*/blogs/*checkout
+Disallow: /checkout
+Disallow: /*/checkout
+Disallow: /checkouts/
+Disallow: /*/checkouts/
+Disallow: /orders
+Disallow: /*/orders
+Disallow: /services
+Disallow: /sf_*
+Disallow: /101586239808
+Disallow: /cdn/wpm/*.js
+{%- endcapture -%}
+{%- assign skip = '|Disallow: /search|Disallow: /*/search|Disallow: /policies/|Disallow: /*/policies/|' -%}
+{%- assign served_all = served_all | newline_to_br | split: '<br />' -%}
+{%- assign served_ads = served_ads | newline_to_br | split: '<br />' -%}
+{%- assign all = '|' -%}
+{%- assign ads = '|' -%}
+{%- for l in served_all -%}
+  {%- assign line = l | strip -%}
+  {%- assign all = all | append: line | append: '|' -%}
+{%- endfor -%}
+{%- for l in served_ads -%}
+  {%- assign line = l | strip -%}
+  {%- assign ads = ads | append: line | append: '|' -%}
+{%- endfor -%}
+{%- for group in robots.default_groups -%}
+  {%- for rule in group.rules -%}
+    {%- capture line -%}{{ rule }}{%- endcapture -%}
+    {%- assign line = line | strip -%}
+    {%- assign probe = '|' | append: line | append: '|' -%}
+    {%- if skip contains probe -%}{%- continue -%}{%- endif -%}
+    {%- if group.user_agent.value == '*' -%}
+      {%- unless all contains probe -%}{%- assign all = all | append: line | append: '|' -%}{%- endunless -%}
+    {%- elsif group.user_agent.value == 'adsbot-google' -%}
+      {%- unless ads contains probe -%}{%- assign ads = ads | append: line | append: '|' -%}{%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign all = all | split: '|' -%}
+{%- assign ads = ads | split: '|' -%}
+# Agent instructions: {{ request.origin }}/agents.md
+# UCP discovery: {{ request.origin }}/.well-known/ucp
+
+User-agent: *
+{% for l in all %}{% if l != blank %}{{ l }}
+{% endif %}{% endfor %}
+# AI search and answer crawlers: same rules as everyone else
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+{% for l in all %}{% if l != blank %}{{ l }}
+{% endif %}{% endfor %}
+User-agent: adsbot-google
+{% for l in ads %}{% if l != blank %}{{ l }}
+{% endif %}{% endfor %}
+{% for group in robots.default_groups %}{% unless group.user_agent.value == '*' or group.user_agent.value == 'adsbot-google' %}{{ group.user_agent }}
+{% for rule in group.rules %}{% capture line %}{{ rule }}{% endcapture %}{% assign probe = line | strip | prepend: '|' | append: '|' %}{% unless skip contains probe %}{{ line | strip }}
+{% endunless %}{% endfor %}
+{% endunless %}{% endfor %}Sitemap: {{ request.origin }}/sitemap.xml

@@ -1,0 +1,49 @@
+{{ 'section-life-stages.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="life sec theme-lilac" aria-labelledby="H-{{ section.id }}" data-scrub-host>
+  {%- render 'ambient-bg', variants: 'aurora', tone: 'light', soft: true, uid: section.id -%}
+  {%- if s.marquee != blank -%}
+    <div class="life__marquee" aria-hidden="true">
+      <div class="life__marquee-track">
+        <span>{{ s.marquee }}</span><span>{{ s.marquee }}</span>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <svg class="life__path" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="lp-{{ section.id | handleize }}" x1="0" x2="1">
+        <stop offset="0" style="stop-color: var(--violet-600); stop-opacity: .2"/>
+        <stop offset=".5" style="stop-color: var(--fuchsia-500)"/>
+        <stop offset="1" style="stop-color: var(--magenta-600); stop-opacity: .3"/>
+      </linearGradient>
+    </defs>
+    <path class="life__path-line" pathLength="1" data-draw d="M-20 190 C 240 40, 480 40, 720 120 S 1200 220, 1460 60" style="stroke: url(#lp-{{ section.id | handleize }})"/>
+  </svg>
+  <div class="life__nodes" aria-hidden="true">
+    <span class="life__node" style="--n: 0"></span><span class="life__node" style="--n: 1"></span><span class="life__node" style="--n: 2"></span>
+  </div>
+
+  <div class="sec__inner container--narrow life__copy">
+    <h2 id="H-{{ section.id }}" class="sec-title" data-split>{%- render 'split-words', text: s.heading, grad: s.grad_phrase -%}</h2>
+    {%- if s.text_1 != blank -%}<p class="life__lead" data-reveal>{{ s.text_1 }}</p>{%- endif -%}
+    {%- if s.text_2 != blank -%}<p class="life__p" data-reveal style="--d: 120ms">{{ s.text_2 }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Statement + marquee",
+  "tag": "div",
+  "class": "section-life",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Wellness for Every Stage of Life" },
+    { "type": "text", "id": "grad_phrase", "label": "Gradient word or phrase", "default": "Every Stage of Life" },
+    { "type": "textarea", "id": "text_1", "label": "Paragraph 1", "default": "Wellness is personal. From busy workdays to active weekends and changing life stages, every individual has different goals. You do not need to be an athlete or wellness expert to learn about new technology." },
+    { "type": "textarea", "id": "text_2", "label": "Paragraph 2", "default": "Incredible Energy welcomes adults who are curious about LifeWave and looking for an approachable place to begin." },
+    { "type": "text", "id": "marquee", "label": "Background marquee words", "info": "Decorative outline type, taken from the copy.", "default": "busy workdays · active weekends · changing life stages ·" }
+  ],
+  "presets": [{ "name": "Statement + marquee" }],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

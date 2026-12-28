@@ -1,0 +1,81 @@
+{{ 'section-cards.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign n = section.blocks.size
+-%}
+<section class="cards-sec sec theme-{{ s.surface }}" aria-labelledby="H-{{ section.id }}">
+  {%- if s.surface == 'night' -%}
+    {%- render 'ambient-bg', variants: 'aurora photons', count: 30, uid: section.id -%}
+  {%- else -%}
+    {%- render 'ambient-bg', variants: 'mesh', tone: 'light', uid: section.id -%}
+  {%- endif -%}
+  <div class="sec__inner container">
+    <div class="sec-head{% if s.center %} sec-head--center{% endif %}">
+      <h2 id="H-{{ section.id }}" class="sec-title" data-split>{%- render 'split-words', text: s.heading, grad: s.grad_phrase -%}</h2>
+      {%- if s.intro != blank -%}<div class="sec-body" data-reveal><p>{{ s.intro }}</p></div>{%- endif -%}
+    </div>
+    <ul class="cards cards--n{{ n }}" role="list" data-stagger>
+      {%- for block in section.blocks -%}
+        {%- assign sd = forloop.index | times: 3 | plus: s.seed_offset -%}
+        <li class="cards__item" {{ block.shopify_attributes }}>
+          <article class="card card--sweep ai-host cards__card" data-tilt>
+            <span class="card__glow" aria-hidden="true"></span>
+            {%- render 'icon-animated', icon: block.settings.icon, anim: block.settings.anim, seed: sd, size: '64px' -%}
+            <h3 class="cards__title">{{ block.settings.title }}</h3>
+            {%- if block.settings.text != blank -%}<p class="cards__text">{{ block.settings.text }}</p>{%- endif -%}
+          </article>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Icon card grid",
+  "tag": "div",
+  "class": "section-cards",
+  "settings": [
+    { "type": "select", "id": "surface", "label": "Surface", "default": "night", "options": [ { "value": "night", "label": "Night band" }, { "value": "pearl", "label": "Pearl" }, { "value": "lilac", "label": "Lilac" } ] },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Discover the Possibilities" },
+    { "type": "text", "id": "grad_phrase", "label": "Gradient word or phrase", "default": "Possibilities" },
+    { "type": "textarea", "id": "intro", "label": "Intro paragraph (optional)" },
+    { "type": "checkbox", "id": "center", "label": "Centre the heading", "default": false },
+    { "type": "range", "id": "seed_offset", "label": "Icon timing offset", "min": 0, "max": 20, "step": 1, "default": 0, "info": "Keeps icon loops out of sync with other sections." }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Card title" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "lightning", "options": [
+          { "value": "lightning", "label": "Lightning" }, { "value": "moon-stars", "label": "Moon and stars" }, { "value": "plant", "label": "Sprout" },
+          { "value": "scales", "label": "Balance" }, { "value": "lightbulb-filament", "label": "Lightbulb" }, { "value": "book-open", "label": "Book" },
+          { "value": "shield-check", "label": "Shield" }, { "value": "users-three", "label": "Community" }, { "value": "infinity", "label": "Infinity" },
+          { "value": "heartbeat", "label": "Heartbeat" }, { "value": "arrows-clockwise", "label": "Cycle" }, { "value": "seal-check", "label": "Seal" },
+          { "value": "sparkle", "label": "Sparkle" }, { "value": "target", "label": "Target" }, { "value": "sun-horizon", "label": "Horizon" }
+        ] },
+        { "type": "select", "id": "anim", "label": "Icon motion", "default": "sweep", "options": [
+          { "value": "sweep", "label": "Travelling highlight" }, { "value": "breathe twinkle", "label": "Breathe with stars" },
+          { "value": "grow", "label": "Grow" }, { "value": "tilt", "label": "Tilt" }, { "value": "ray", "label": "Ray pulse" },
+          { "value": "breathe", "label": "Breathe" }, { "value": "orbit", "label": "Orbit" }, { "value": "sway", "label": "Sway" }, { "value": "spin", "label": "Slow spin" }
+        ] }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Icon card grid",
+      "blocks": [
+        { "type": "card", "settings": { "title": "Energy and performance", "text": "Explore products marketed for people interested in daily energy and active lifestyles.", "icon": "lightning", "anim": "sweep" } },
+        { "type": "card", "settings": { "title": "Rest and recovery", "text": "Learn about wellness options intended to complement routines centred on rest and personal care.", "icon": "moon-stars", "anim": "breathe twinkle" } },
+        { "type": "card", "settings": { "title": "Vitality and healthy aging", "text": "Discover product information that reflects your changing interests and priorities throughout life.", "icon": "plant", "anim": "grow" } },
+        { "type": "card", "settings": { "title": "Resilience and balance", "text": "Make space for a well-rounded, sustainable approach to personal wellness.", "icon": "scales", "anim": "tilt" } }
+      ]
+    }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

@@ -1,0 +1,61 @@
+/* Home S4: mesh + orbits. Four panels in a 2x2 grid on desktop, a stack
+   below 1024px, each revealed with a stagger on scroll. No pinning: the page
+   keeps scrolling normally (operator call, 2026-12-21). */
+.hpt__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-3); }
+.hpt__head .sec-title { max-width: 720px; }
+.hpt__viewport { margin-top: clamp(32px, 4vw, 56px); }
+.hpt__track { display: grid; gap: var(--s-3); width: var(--container); margin-inline: auto; }
+.hpt__panel {
+  display: grid; gap: var(--s-3); align-items: center;
+  padding: clamp(16px, 2vw, 24px); border-radius: calc(var(--radius-lg) + 8px);
+  background: rgba(var(--white-rgb), .78); border: 1px solid var(--line-light); box-shadow: var(--shadow-soft);
+  transition: box-shadow var(--dur-base) var(--ease-lux), border-color var(--dur-base);
+}
+.hpt__panel:hover { box-shadow: var(--shadow-glow); border-color: rgba(var(--violet-rgb), .3); }
+.hpt__art { border-radius: var(--radius-lg); overflow: hidden; }
+.hpt__img-wrap { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-lg); }
+.hpt__img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease-lux); }
+.hpt__panel:hover .hpt__img { transform: scale(1.06); }
+.hpt__grain { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hpt__copy { display: grid; gap: var(--s-2); justify-items: start; padding: clamp(4px, 1vw, 12px); }
+.hpt__text { color: var(--slate); }
+.hpt__cta { margin-top: var(--s-1); }
+.hpt__disclosure { margin-top: var(--s-4); }
+@media (min-width: 600px) and (max-width: 1023px) {
+  .hpt__panel { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+}
+@media (min-width: 1024px) {
+  .hpt__track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 1.6vw, 24px); }
+  .hpt__panel { align-items: start; align-content: start; gap: var(--s-2); padding: 14px; transition: box-shadow var(--dur-base) var(--ease-lux), border-color var(--dur-base), transform var(--dur-base) var(--ease-lux); }
+  .hpt__panel:hover { transform: translate3d(0, -4px, 0); }
+  .hpt__art { aspect-ratio: 2 / 1; }
+  .hpt__art > .art { height: 100%; }
+  .hpt__panel { display: flex; flex-direction: column; align-items: stretch; }
+  .hpt__copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 4px 6px 6px; gap: 10px; }
+  .hpt__cta { margin-top: auto; padding-top: var(--s-1); width: 100%; }
+  .hpt__title { font-size: 1.2rem; }
+  .hpt__text { font-size: .95rem; line-height: 1.6; }
+  .hpt__cta .btn { width: 100%; justify-content: center; white-space: nowrap; min-height: 44px; padding-inline: 16px; font-size: .88rem; }
+}
+/* Wide screens: all four compact cards in one row */
+@media (min-width: 1360px) {
+  .hpt__track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hpt__art { aspect-ratio: 4 / 3; }
+}
+/* Laptops (two per row): art sits small on the left so the cards stay compact */
+@media (min-width: 1024px) and (max-width: 1359px) {
+  .hpt__panel { flex-direction: row; align-items: stretch; }
+  .hpt__art { flex: 0 0 38%; aspect-ratio: auto; min-height: 220px; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .hpt__art { flex-basis: 30%; }
+  .hpt__cta .btn { padding-inline: 12px; font-size: .82rem; }
+}
+
+/* Phones: centred content (wide layouts stay as above) */
+@media (max-width: 767px) {
+  .hpt__head { justify-content: center; }
+  .hpt__panel { grid-template-columns: 1fr; }
+  .hpt__copy { justify-items: center; }
+  .hpt__cta, .hpt__cta .btn { width: 100%; justify-content: center; }
+}

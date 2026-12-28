@@ -1,0 +1,62 @@
+{%- comment -%}
+  Designed fallback art for empty image slots (spec §3.2): brand mark, light
+  rays, orbit rings and the energy gradient. Never a stock photo, never a grey
+  box. Decorative (aria-hidden). Styles in assets/art.css.
+  Params:
+    art   'hero-mark' | 'orbit-star' | 'wearables' | 'nutrition' | 'hydration' | 'skincare'
+    uid   unique string
+{%- endcomment -%}
+{%- assign u = uid | default: art | handleize -%}
+{%- case art -%}
+  {%- when 'hero-mark' -%}
+    <div class="art art--hero-mark" aria-hidden="true">
+      <div class="art__glow"></div>
+      <span class="art__wave"></span>
+      <span class="art__wave"></span>
+      <span class="art__wave"></span>
+      <div class="art__mark">
+        <img class="art__mark-img" src="{{ 'logo-mark-640.webp' | asset_url }}" srcset="{{ 'logo-mark-320.webp' | asset_url }} 320w, {{ 'logo-mark-640.webp' | asset_url }} 640w" sizes="(min-width: 1024px) 440px, 60vw" width="640" height="640" alt="" loading="eager" decoding="async">
+        <span class="art__flare"></span>
+      </div>
+    </div>
+  {%- when 'orbit-star' -%}
+    <div class="art art--orbit-star" aria-hidden="true">
+      <div class="art__arch">
+        <div class="art__glow"></div>
+        <div class="art__ring art__ring--1"><span></span></div>
+        <div class="art__ring art__ring--2"><span></span></div>
+        <div class="art__ring art__ring--3"><span></span></div>
+        <svg class="art__star" viewBox="0 0 200 200" focusable="false"><path d="M100 30 C104 88 112 96 170 100 C112 104 104 112 100 170 C96 112 88 104 30 100 C88 96 96 88 100 30 Z"/></svg>
+      </div>
+    </div>
+  {%- when 'wearables' -%}
+    <div class="art art--scene art--wearables" aria-hidden="true">
+      <span class="scene__ring"></span><span class="scene__ring"></span><span class="scene__ring"></span>
+      <svg class="scene__hex" viewBox="0 0 200 200" focusable="false">
+        <defs><linearGradient id="hx-{{ u }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--orchid-200)"/><stop offset="1" style="stop-color: var(--fuchsia-500)"/></linearGradient></defs>
+        <polygon points="100,22 168,61 168,139 100,178 32,139 32,61" fill="url(#hx-{{ u }})" fill-opacity=".9"/>
+        <polygon points="100,52 142,76 142,124 100,148 58,124 58,76" fill="none" style="stroke: var(--white)" stroke-opacity=".7" stroke-width="2"/>
+        <circle cx="100" cy="100" r="12" style="fill: var(--white)"/>
+      </svg>
+    </div>
+  {%- when 'nutrition' -%}
+    <div class="art art--scene art--nutrition" aria-hidden="true">
+      <span class="scene__track"></span>
+      <div class="scene__center">{% render 'icon', name: 'leaf', class: 'scene__glyph' %}</div>
+      <div class="scene__orbit"><span class="scene__sat">{% render 'icon', name: 'pill' %}</span></div>
+    </div>
+  {%- when 'hydration' -%}
+    <div class="art art--scene art--hydration" aria-hidden="true">
+      <span class="scene__ripple"></span><span class="scene__ripple"></span><span class="scene__ripple"></span>
+      <div class="scene__center scene__center--drop">{% render 'icon', name: 'drop', class: 'scene__glyph' %}</div>
+    </div>
+  {%- when 'skincare' -%}
+    <div class="art art--scene art--skincare" aria-hidden="true">
+      <span class="scene__oval"></span>
+      <div class="scene__center">{% render 'icon', name: 'flower-lotus', class: 'scene__glyph' %}</div>
+      <span class="scene__spark scene__spark--1">{% render 'icon', name: 'sparkle' %}</span>
+      <span class="scene__spark scene__spark--2">{% render 'icon', name: 'star-four' %}</span>
+      <span class="scene__spark scene__spark--3">{% render 'icon', name: 'sparkle' %}</span>
+      <span class="scene__sheen"></span>
+    </div>
+{%- endcase -%}

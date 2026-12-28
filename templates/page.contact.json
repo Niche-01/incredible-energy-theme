@@ -1,0 +1,88 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Let's Talk About Your Wellness Journey",
+        "text_1": "Curious about LifeWave technology? Looking for information about wearable patches, nutritional products or how to place an order? We welcome your questions and can help you locate the information you need to get started."
+      }
+    },
+    "help": {
+      "type": "check-list",
+      "blocks": {
+        "h0": {
+          "type": "item",
+          "settings": {
+            "text": "General LifeWave product information and available product categories.",
+            "icon": "info",
+            "anim": "pulse"
+          }
+        },
+        "h1": {
+          "type": "item",
+          "settings": {
+            "text": "X39® product literature and manufacturer usage instructions.",
+            "icon": "file-text",
+            "anim": "bob"
+          }
+        },
+        "h2": {
+          "type": "item",
+          "settings": {
+            "text": "Finding the Incredible Energy LifeWave storefront and current product availability.",
+            "icon": "storefront",
+            "anim": "breathe"
+          }
+        },
+        "h3": {
+          "type": "item",
+          "settings": {
+            "text": "Questions about navigating the purchase process and official order resources.",
+            "icon": "path",
+            "anim": "sway"
+          }
+        },
+        "h4": {
+          "type": "item",
+          "settings": {
+            "text": "Information about the LifeWave community and independent business opportunity.",
+            "icon": "users-three",
+            "anim": "orbit"
+          }
+        }
+      },
+      "block_order": [
+        "h0",
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "settings": {
+        "surface": "pearl",
+        "ambient": "mesh",
+        "heading": "How Can We Help?",
+        "grad_phrase": "Help?"
+      }
+    },
+    "details": {
+      "type": "contact-details",
+      "settings": {}
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {}
+    },
+    "pair": {
+      "type": "cta-pair",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "help",
+    "details",
+    "form",
+    "pair"
+  ]
+}

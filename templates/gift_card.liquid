@@ -1,0 +1,36 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{ 'gift_card.title' | t }} | {{ shop.name }}</title>
+    {%- render 'fonts' -%}
+    {{ 'critical.css' | asset_url | stylesheet_tag }}
+    {{ 'section-utility.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+  <body class="template-gift-card">
+    <main class="util util--404 sec theme-night">
+      <div class="sec__inner container--narrow">
+        <div class="brand-panel util__panel">
+          <img class="util__logo" src="{{ 'logo-stacked-264.webp' | asset_url }}" srcset="{{ 'logo-stacked-176.webp' | asset_url }} 2x, {{ 'logo-stacked-264.webp' | asset_url }} 3x" alt="{{ shop.name | escape }}" width="264" height="295">
+          <h1 class="util__title">{{ 'gift_card.title' | t }}</h1>
+          <p class="util__text">{{ 'gift_card.balance' | t }}: <strong>{{ gift_card.balance | money }}</strong></p>
+          <p class="util__text">{{ 'gift_card.code' | t }}: <strong class="gc__code">{{ gift_card.code | format_code }}</strong></p>
+          {%- if gift_card.pass_url -%}<a href="{{ gift_card.pass_url }}"><img src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}" width="120" height="40" alt="Add to Apple Wallet" loading="lazy"></a>{%- endif -%}
+          <div id="QrCode" data-identifier="{{ gift_card.qr_identifier }}" aria-hidden="true"></div>
+          <button type="button" class="btn btn--ghost" onclick="window.print()"><span class="btn__label">{{ 'gift_card.print' | t }}</span></button>
+        </div>
+      </div>
+    </main>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var el = document.getElementById('QrCode');
+        if (window.QRCode && el) new QRCode(el, { text: el.dataset.identifier, width: 120, height: 120 });
+      });
+    </script>
+  </body>
+</html>

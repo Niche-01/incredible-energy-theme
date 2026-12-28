@@ -1,0 +1,71 @@
+{%- comment -%}
+  Moving background layer (spec §6.5). Decorative, aria-hidden, pointer-events none.
+  Params:
+    variants  space list: aurora mesh photons waves rays orbits grain shift mark
+    tone      'dark' (default) | 'light'
+    soft      true for a lighter aurora
+    count     photon count (18-40, default 24)
+    ox, oy    orbit centre (default 50%/50%)
+    rx, ry, rs  ray centre and size
+    uid       unique string for SVG gradient ids (use section.id)
+{%- endcomment -%}
+{%- liquid
+  assign v = variants | default: 'mesh' | split: ' '
+  assign t = tone | default: 'dark'
+  assign n = count | default: 24
+  assign u = uid | default: 'amb' | handleize
+-%}
+<div class="ambient ambient--{{ t }}{% if soft %} ambient--soft{% endif %}" aria-hidden="true" data-ambient>
+  {%- if v contains 'shift' -%}<div class="amb-shift"></div>{%- endif -%}
+  {%- if v contains 'aurora' -%}
+    <div class="amb-aurora__blob amb-aurora__blob--a"></div>
+    <div class="amb-aurora__blob amb-aurora__blob--b"></div>
+    <div class="amb-aurora__blob amb-aurora__blob--c"></div>
+  {%- endif -%}
+  {%- if v contains 'mesh' -%}
+    <div class="amb-mesh__blob amb-mesh__blob--a"></div>
+    <div class="amb-mesh__blob amb-mesh__blob--b"></div>
+  {%- endif -%}
+  {%- if v contains 'rays' -%}
+    <div class="amb-rays" style="--rx: {{ rx | default: '50%' }}; --ry: {{ ry | default: '50%' }}; --rs: {{ rs | default: '900px' }};"></div>
+  {%- endif -%}
+  {%- if v contains 'waves' -%}
+    <div class="amb-waves">
+      <svg class="amb-waves__a" viewBox="0 0 2880 200" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <linearGradient id="wg-{{ u }}" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" style="stop-color: var(--violet-600)"/><stop offset=".5" style="stop-color: var(--fuchsia-500)"/><stop offset="1" style="stop-color: var(--violet-600)"/>
+          </linearGradient>
+        </defs>
+        <path stroke="url(#wg-{{ u }})" d="M0 100 Q 90 30 180 100 T 360 100 T 540 100 T 720 100 T 900 100 T 1080 100 T 1260 100 T 1440 100 T 1620 100 T 1800 100 T 1980 100 T 2160 100 T 2340 100 T 2520 100 T 2700 100 T 2880 100"/>
+      </svg>
+      <svg class="amb-waves__b" viewBox="0 0 2880 200" preserveAspectRatio="none" focusable="false">
+        <path stroke="url(#wg-{{ u }})" d="M0 100 Q 120 160 240 100 T 480 100 T 720 100 T 960 100 T 1200 100 T 1440 100 T 1680 100 T 1920 100 T 2160 100 T 2400 100 T 2640 100 T 2880 100"/>
+      </svg>
+      <svg class="amb-waves__c" viewBox="0 0 2880 200" preserveAspectRatio="none" focusable="false">
+        <path stroke="url(#wg-{{ u }})" d="M0 100 Q 72 55 144 100 T 288 100 T 432 100 T 576 100 T 720 100 T 864 100 T 1008 100 T 1152 100 T 1296 100 T 1440 100 T 1584 100 T 1728 100 T 1872 100 T 2016 100 T 2160 100 T 2304 100 T 2448 100 T 2592 100 T 2736 100 T 2880 100"/>
+      </svg>
+    </div>
+  {%- endif -%}
+  {%- if v contains 'orbits' -%}
+    <div class="amb-orbits" style="--ox: {{ ox | default: '50%' }}; --oy: {{ oy | default: '50%' }};" data-parallax-layer>
+      <div class="amb-orb amb-orb--1"><div class="amb-orb__ring"></div><div class="amb-orb__spin"><span class="amb-orb__planet"></span></div></div>
+      <div class="amb-orb amb-orb--2"><div class="amb-orb__ring"></div><div class="amb-orb__spin"><span class="amb-orb__planet"></span></div></div>
+      <div class="amb-orb amb-orb--3"><div class="amb-orb__ring"></div><div class="amb-orb__spin"><span class="amb-orb__planet"></span></div></div>
+    </div>
+  {%- endif -%}
+  {%- if v contains 'mark' -%}
+    <div class="amb-mark">{% render 'logo-mark-svg', uid: u, variant: 'flat' %}</div>
+  {%- endif -%}
+  {%- if v contains 'photons' -%}
+    {%- for i in (1..n) -%}
+      {%- assign x = i | times: 37 | modulo: 97 | plus: 1 -%}
+      {%- assign y = i | times: 53 | modulo: 70 | plus: 30 -%}
+      {%- assign dur = i | times: 7 | modulo: 9 | plus: 10 -%}
+      {%- assign del = i | times: 13 | modulo: 17 -%}
+      {%- assign s = i | modulo: 3 | plus: 2 -%}
+      <span class="amb-ph" style="--x: {{ x }}%; --y: {{ y }}%; --dur: {{ dur }}s; --del: -{{ del }}s; --s: {{ s }}px;"></span>
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if v contains 'grain' -%}<div class="amb-grain"></div><div class="amb-sheen"></div>{%- endif -%}
+</div>

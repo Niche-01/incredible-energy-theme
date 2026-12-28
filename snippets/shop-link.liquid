@@ -1,0 +1,50 @@
+{%- comment -%}
+  THE ONLY way the theme links to LifeWave (spec §1.4; deep links asked for by
+  the operator, 2026-12-23).
+    settings.shop_url       storefront home (default)
+    settings.shop_all_url   all products: pass url: settings.shop_all_url
+    a section's shop_url    one category, e.g. the Explore cards
+  Every URL must contain /WiseYouth/ or the order is not credited; LifeWave's own
+  menu links contain /lifewaveinc/. Category pages only: product codes are per country.
+  Params:
+    label   visible text (required, from section settings)
+    style   'primary' (default) | 'ghost' | 'text' (inline link, e.g. announcement bar)
+    size    'sm' for the compact header button
+    class   extra classes
+    sheen   (no longer used; buttons have no idle animation)
+    block   true for full width
+    url       optional LifeWave page; empty = settings.shop_url
+    cta       analytics name when it should differ from the label (e.g. 'sticky-bar')
+    tabindex  pass -1 for duplicated decorative copies (marquee)
+{%- endcomment -%}
+{%- liquid
+  assign st = style | default: 'primary'
+  assign new_tab = settings.shop_new_tab
+  assign href = url | default: settings.shop_url | strip
+  if st == 'text'
+    assign cls = 'link'
+  else
+    assign cls = 'btn btn--' | append: st
+    if size == 'sm'
+      assign cls = cls | append: ' btn--sm'
+    endif
+    if block
+      assign cls = cls | append: ' btn--block'
+    endif
+  endif
+-%}
+<a href="{{ href | escape }}"
+  class="{{ cls }}{% if class %} {{ class }}{% endif %}"
+  rel="sponsored noopener"
+  {% if new_tab %}target="_blank"{% endif %}
+  {% if tabindex %}tabindex="{{ tabindex }}"{% endif %}
+  data-shop-link data-cta-label="{{ cta | default: label | strip_html | escape }}"
+  >
+  {%- if st == 'text' -%}
+    {{ label }}
+  {%- else -%}
+    <span class="btn__label">{{ label }}</span>
+  {%- endif -%}
+  {%- if new_tab -%}<span class="visually-hidden"> {{ 'general.opens_lifewave' | t }}</span>{%- endif -%}
+  {%- if st != 'text' -%}{%- render 'icon', name: 'arrow-up-right', class: 'btn__icon' -%}{%- endif -%}
+</a>

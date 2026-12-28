@@ -1,0 +1,8 @@
+{%- comment -%}
+  Relationship disclosure line, under the first commercial CTA on each page
+  (spec §4.1). Text from settings.disclosure_text; hidden if show_disclosure is off.
+  Params: class
+{%- endcomment -%}
+{%- if settings.show_disclosure and settings.disclosure_text != blank -%}
+  <p class="disclosure-line{% if class %} {{ class }}{% endif %}">{{ settings.disclosure_text | escape }}</p>
+{%- endif -%}

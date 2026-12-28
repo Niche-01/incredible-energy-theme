@@ -1,0 +1,12 @@
+{
+  "current": {
+    "shop_url": "https://www.lifewave.com/WiseYouth",
+    "shop_all_url": "https://www.lifewave.com/WiseYouth/store/products",
+    "shop_new_tab": true,
+    "show_disclosure": true,
+    "motion_intensity": "full",
+    "enable_signature": true,
+    "enable_cursor_glow": true,
+    "enable_smooth_scroll": true
+  }
+}

@@ -1,0 +1,23 @@
+{%- comment -%}
+  Light-wave section divider (spec §6.4): two sine paths drifting out of phase
+  (14s / 19s), drawn in left to right on enter. Decorative.
+  Params: uid
+{%- endcomment -%}
+{%- assign u = uid | default: 'wd' | handleize -%}
+<div class="wave-divider" aria-hidden="true" data-reveal-self>
+  <div class="wave-divider__clip">
+    <svg viewBox="0 0 2880 46" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="wd-grad-{{ u }}" x1="0" x2="1">
+          <stop offset="0" style="stop-color: var(--violet-600); stop-opacity: 0"/>
+          <stop offset=".25" style="stop-color: var(--violet-600)"/>
+          <stop offset=".5" style="stop-color: var(--fuchsia-500)"/>
+          <stop offset=".75" style="stop-color: var(--magenta-600)"/>
+          <stop offset="1" style="stop-color: var(--violet-600); stop-opacity: 0"/>
+        </linearGradient>
+      </defs>
+      <path class="wd-a" style="stroke: url(#wd-grad-{{ u }})" d="M0 23 Q 120 4 240 23 T 480 23 T 720 23 T 960 23 T 1200 23 T 1440 23 T 1680 23 T 1920 23 T 2160 23 T 2400 23 T 2640 23 T 2880 23"/>
+      <path class="wd-b" d="M0 23 Q 180 40 360 23 T 720 23 T 1080 23 T 1440 23 T 1800 23 T 2160 23 T 2520 23 T 2880 23"/>
+    </svg>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+{%- comment -%}
+  Self-hosted fonts (OFL), latin subset, woff2 only. Inlined in <head> rather
+  than a fonts.css file so the @font-face URLs carry the same ?v= query as the
+  preload links: a relative url() in a CSS asset would miss the versioned URL
+  and download each preloaded file twice.
+{%- endcomment -%}
+{{ 'urbanist-800.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{{ 'manrope-400.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+<style>
+  @font-face { font-family: 'Urbanist'; font-style: normal; font-weight: 600; font-display: swap; src: url('{{ 'urbanist-600.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Urbanist'; font-style: normal; font-weight: 800; font-display: swap; src: url('{{ 'urbanist-800.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400; font-display: swap; src: url('{{ 'manrope-400.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 500; font-display: swap; src: url('{{ 'manrope-500.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 700; font-display: swap; src: url('{{ 'manrope-700.woff2' | asset_url }}') format('woff2'); }
+</style>

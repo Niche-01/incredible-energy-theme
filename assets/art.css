@@ -1,0 +1,100 @@
+/* Designed fallback art (snippets/fallback-art.liquid). Loaded by the sections
+   that use it. Transform/opacity loops only; paused with their section. */
+.art { position: relative; width: 100%; aspect-ratio: 1; display: grid; place-items: center; }
+.art__glow { position: absolute; inset: 8%; border-radius: 50%; background: var(--grad-glow); animation: art-breathe 6s var(--ease-soft) infinite alternate; }
+@keyframes art-breathe { from { transform: scale(.94); opacity: .75; } to { transform: scale(1.04); opacity: 1; } }
+
+/* Hero mark: the logo stays still; its star glows and slow rings of light
+   radiate outward from it (LifeWave describes its technology as reflected
+   light). Three waves, 9s each, a third of a cycle apart. */
+.art--hero-mark .art__mark { position: relative; z-index: 1; width: 84%; aspect-ratio: 1; }
+.art__mark-img { width: 100%; height: 100%; filter: drop-shadow(0 0 40px rgba(var(--fuchsia-rgb), .35)); }
+.art__wave {
+  position: absolute; left: 50%; top: 50%; z-index: 0; width: 70%; aspect-ratio: 1; margin: -35% 0 0 -35%;
+  border-radius: 50%; border: 1.5px solid rgba(var(--orchid-rgb), .55);
+  box-shadow: 0 0 24px rgba(var(--fuchsia-rgb), .25), inset 0 0 24px rgba(var(--fuchsia-rgb), .15);
+  opacity: 0; transform: scale(1);
+  animation: art-wave 9s var(--ease-soft) infinite;
+}
+.art__wave:nth-of-type(2) { animation-delay: -3s; }
+.art__wave:nth-of-type(3) { animation-delay: -6s; }
+@keyframes art-wave { 0% { opacity: 0; transform: scale(1); } 12% { opacity: 1; } 100% { opacity: 0; transform: scale(1.75); } }
+@media (prefers-reduced-motion: reduce) { .art__wave { display: none; } }
+.art__flare { position: absolute; left: 50%; top: 50%; width: 30%; aspect-ratio: 1; margin: -15% 0 0 -15%; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--white-rgb), .95), rgba(var(--orchid-rgb), .5) 45%, transparent 100%); mix-blend-mode: screen; animation: flare 4s var(--ease-soft) infinite alternate; }
+@keyframes flare { from { transform: scale(.8); opacity: .55; } to { transform: scale(1.2); opacity: 1; } }
+
+/* About portrait fallback: arch with orbit rings and star */
+.art--orbit-star { aspect-ratio: 4 / 5; }
+.art__arch {
+  position: absolute; inset: 0; overflow: hidden;
+  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+  background: radial-gradient(90% 70% at 50% 35%, var(--violet-900) 0%, var(--night-900) 60%, var(--night-950) 100%);
+  box-shadow: 0 0 0 1px rgba(var(--orchid-rgb), .25), 0 40px 100px -40px rgba(var(--fuchsia-rgb), .6);
+}
+.art__arch .art__glow { inset: 18% 10% 30%; }
+.art__ring { position: absolute; left: 50%; top: 42%; border-radius: 50%; border: 1.5px solid rgba(var(--orchid-rgb), .4); transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scaleY(.4); }
+.art__ring span { position: absolute; inset: 0; animation: spin var(--t) linear infinite; }
+.art__ring span::before { content: ""; position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--white); box-shadow: 0 0 14px 4px rgba(var(--fuchsia-rgb), .7); }
+.art__ring--1 { width: 56%; aspect-ratio: 1; --r: -18deg; --t: 18s; }
+.art__ring--2 { width: 80%; aspect-ratio: 1; --r: 14deg; --t: 26s; }
+.art__ring--3 { width: 108%; aspect-ratio: 1; --r: -32deg; --t: 40s; }
+.art__ring--2 span { animation-direction: reverse; }
+.art__star { position: absolute; left: 50%; top: 42%; width: 34%; translate: -50% -50%; fill: var(--white); filter: drop-shadow(0 0 18px rgba(var(--orchid-rgb), .95)) drop-shadow(0 0 40px rgba(var(--fuchsia-rgb), .7)); animation: star-pulse 4s var(--ease-soft) infinite alternate; }
+@keyframes star-pulse { from { transform: scale(.9) rotate(0deg); opacity: .85; } to { transform: scale(1.06) rotate(8deg); opacity: 1; } }
+
+/* Category icon scenes (Home S4) */
+.art--scene { aspect-ratio: 4 / 3; border-radius: var(--radius-lg); overflow: hidden;
+  background: radial-gradient(80% 90% at 50% 45%, rgba(var(--orchid-rgb), .55), var(--lilac-050) 70%);
+  color: var(--violet-600);
+}
+.scene__glyph { width: 34%; height: auto; color: var(--violet-600); filter: drop-shadow(0 6px 18px rgba(var(--violet-rgb), .35)); }
+.scene__glyph .i-fill { color: var(--fuchsia-500); opacity: .3; }
+.scene__center { position: absolute; inset: 0; display: grid; place-items: center; }
+.scene__center .scene__glyph { animation: art-breathe 5s var(--ease-soft) infinite alternate; }
+
+.art--wearables .scene__hex { position: relative; width: 38%; animation: hex-turn 18s linear infinite; filter: drop-shadow(0 0 24px rgba(var(--fuchsia-rgb), .5)); }
+.scene__ring { position: absolute; left: 50%; top: 50%; width: 38%; aspect-ratio: 1; margin: -19% 0 0 -19%; border-radius: 50%; border: 2px solid rgba(var(--fuchsia-rgb), .5); opacity: 0; animation: scene-ring 4.5s var(--ease-soft) infinite; }
+.art--wearables .scene__ring { margin: 0; translate: -50% -50%; }
+.scene__ring:nth-child(2) { animation-delay: 1.5s; } .scene__ring:nth-child(3) { animation-delay: 3s; }
+@keyframes scene-ring { 0% { opacity: .9; transform: scale(.8); } 100% { opacity: 0; transform: scale(2.4); } }
+@keyframes hex-turn { 0%, 100% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(30deg) scale(1.04); } }
+
+.art--nutrition .scene__track { position: absolute; left: 50%; top: 50%; width: 62%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 1.5px dashed rgba(var(--violet-rgb), .3); transform: scaleY(.42) rotate(-12deg); }
+.scene__orbit { position: absolute; left: 50%; top: 50%; width: 62%; aspect-ratio: 1; translate: -50% -50%; transform: scaleY(.42) rotate(-12deg); }
+.scene__orbit::before { content: none; }
+.scene__sat { position: absolute; inset: 0; animation: spin 7s linear infinite; }
+.scene__sat .ico { position: absolute; left: 50%; top: 0; width: 22%; height: auto; translate: -50% -50%; color: var(--magenta-600); transform: scaleY(2.4); }
+.scene__sat .i-fill { opacity: .35; }
+
+.art--hydration .scene__ripple { position: absolute; left: 50%; top: 66%; width: 46%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 2px solid rgba(var(--violet-rgb), .45); transform: scaleY(.3); opacity: 0; animation: ripple 4s var(--ease-soft) infinite; }
+.art--hydration .scene__ripple:nth-child(2) { animation-delay: 1.33s; } .art--hydration .scene__ripple:nth-child(3) { animation-delay: 2.66s; }
+.scene__center--drop .scene__glyph { animation: drop-fall 4s var(--ease-soft) infinite; }
+@keyframes ripple { 0% { opacity: .9; transform: scaleY(.3) scale(.4); } 100% { opacity: 0; transform: scaleY(.3) scale(1.6); } }
+@keyframes drop-fall { 0%, 100% { transform: translate3d(0, -8px, 0); } 50% { transform: translate3d(0, 6px, 0); } }
+
+.art--skincare .scene__oval { position: absolute; left: 50%; top: 50%; width: 36%; aspect-ratio: 3 / 4; translate: -50% -50%; border-radius: 50%; border: 2px solid rgba(var(--violet-rgb), .45); box-shadow: 0 0 40px rgba(var(--orchid-rgb), .8), inset 0 0 30px rgba(var(--white-rgb), .8); animation: art-breathe 6s var(--ease-soft) infinite alternate; }
+.art--skincare .scene__glyph { width: 22%; }
+.scene__spark { position: absolute; width: 9%; color: var(--fuchsia-500); animation: ai-twinkle 4.4s var(--ease-soft) infinite; }
+.scene__spark .ico { width: 100%; height: auto; }
+.scene__spark--1 { left: 26%; top: 18%; } .scene__spark--2 { right: 24%; top: 30%; width: 7%; animation-delay: -1.6s; } .scene__spark--3 { right: 30%; bottom: 16%; width: 6%; animation-delay: -3s; }
+.scene__sheen { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(var(--white-rgb), .5) 50%, transparent 60%); animation: sheen-drift 8s var(--ease-soft) infinite; }
+
+.ai-host:hover .art--scene .scene__glyph, .ai-host:focus-within .art--scene .scene__glyph { animation-duration: 1.6s; }
+
+/* Phones: every scene rests; its main shape moves once on entry (perf round 3) */
+@media (max-width: 768px) {
+  .art .art__glow, .art .art__wave, .art .art__flare, .art .art__ring span, .art .art__star,
+  .art .scene__hex, .art .scene__ring, .art .scene__sat, .art .scene__ripple, .art .scene__oval, .art .scene__spark,
+  .art .scene__center .scene__glyph { animation: none; }
+  .art .scene__sheen { display: none; }
+  /* the pill rests upright beside the leaf; its own transform undoes the tilt of the orbit */
+  .art .scene__sat { transform: rotate(90deg); }
+  .art .scene__sat .ico { transform: rotate(-78deg) scaleY(2.4); }
+  .art .art__wave:nth-of-type(1), .art .scene__ring:nth-child(1) { opacity: .5; transform: scale(1.25); }
+  .art .scene__ring:nth-child(2) { opacity: .25; transform: scale(1.7); }
+  .art .scene__ripple:nth-child(1) { opacity: .6; transform: scaleY(.3) scale(.8); }
+  .art .scene__ripple:nth-child(2) { opacity: .3; transform: scaleY(.3) scale(1.25); }
+  .is-in .art .scene__hex, .is-in .art .scene__center .scene__glyph, .is-in .art .art__star { animation: ai-once 1.6s var(--ease-lux) .4s 1; }
+  .ai-host:hover .art .scene__hex, .ai-host:hover .art .scene__center .scene__glyph,
+  .ai-host:focus-within .art .scene__hex, .ai-host:focus-within .art .scene__center .scene__glyph { animation: ai-tap 900ms var(--ease-lux) 1; }
+}

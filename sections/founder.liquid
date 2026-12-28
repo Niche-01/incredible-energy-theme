@@ -1,0 +1,42 @@
+{%- comment -%}
+  Optional "Meet your guide" block (spec §4.3, round 2 FIX-14): renders nothing
+  at all until a photo, a name and a bio are supplied. Never invent people or credentials.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- if s.image != blank and s.name != blank and s.bio != blank -%}
+{{ 'section-about.css' | asset_url | stylesheet_tag }}
+<section class="founder sec theme-pearl" aria-labelledby="H-{{ section.id }}">
+  {%- render 'ambient-bg', variants: 'mesh', tone: 'light', uid: section.id -%}
+  <div class="sec__inner container founder__grid">
+    {%- if s.image != blank -%}
+      <div class="founder__photo" data-reveal="scale">
+        {%- render 'responsive-image', image: s.image, alt: s.image_alt, max: 900, sizes: '(min-width: 900px) 36vw, 80vw', class: 'founder__img' -%}
+      </div>
+    {%- endif -%}
+    <div class="founder__copy">
+      {%- if s.heading != blank -%}<h2 id="H-{{ section.id }}" class="sec-title" data-split>{%- render 'split-words', text: s.heading -%}</h2>{%- endif -%}
+      <p class="founder__name" data-reveal{% if s.heading == blank %} id="H-{{ section.id }}"{% endif %}>{{ s.name }}{% if s.role != blank %}<span class="founder__role">{{ s.role }}</span>{% endif %}</p>
+      <div class="founder__bio rte" data-reveal style="--d: 120ms">{{ s.bio }}</div>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Meet your guide",
+  "tag": "div",
+  "class": "section-founder",
+  "settings": [
+    { "type": "paragraph", "content": "Hidden until a photo, a name and a short bio are filled in. Use only supplied, approved text and photos." },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "name", "label": "Name" },
+    { "type": "text", "id": "role", "label": "Role" },
+    { "type": "richtext", "id": "bio", "label": "Bio" },
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "image_alt", "label": "Photo description (alt text)" }
+  ],
+  "presets": [{ "name": "Meet your guide" }],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

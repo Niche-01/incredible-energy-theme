@@ -1,0 +1,16 @@
+{%- comment -%}
+  Slim shop bar for phones (up to 768px). ui.js shows it once the hero has left
+  the screen and hides it while the footer is visible; CSS hides it while the
+  menu is open. Left out on Contact, where sending the form is the main action.
+  Text and on/off: Theme settings > Commerce.
+{%- endcomment -%}
+{%- if settings.sticky_shop and settings.sticky_shop_label != blank -%}
+  {%- if template.name == 'index' or template.name == 'page' -%}
+    {%- unless template.suffix == 'contact' %}
+    <aside class="sticky-shop" data-sticky-shop aria-label="{{ 'general.shop_bar' | t }}">
+      {%- if settings.sticky_shop_note != blank -%}<p class="sticky-shop__note">{{ settings.sticky_shop_note }}</p>{%- endif -%}
+      {%- render 'shop-link', label: settings.sticky_shop_label, url: settings.shop_all_url, size: 'sm', class: 'sticky-shop__btn', cta: 'sticky-bar' -%}
+    </aside>
+    {%- endunless -%}
+  {%- endif -%}
+{%- endif -%}

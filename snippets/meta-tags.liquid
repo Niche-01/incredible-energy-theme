@@ -1,0 +1,70 @@
+{%- comment -%}
+  Title, description, canonical, Open Graph and Twitter tags (spec §8.3).
+  page_title is used as-is: the admin's Search engine listing title already
+  carries the brand, so no " | Incredible Energy" suffix is appended. The
+  noindexed shop templates (collections, empty blog, cart, search) share one
+  title. An article without its own description uses the start of its text; any
+  other page uses the Home description.
+{%- endcomment -%}
+{%- liquid
+  assign home_desc = shop.description | default: 'Discover LifeWave wellness technology with Incredible Energy. Explore wearable patches, everyday wellness products and the personalized LifeWave storefront.'
+  assign own_desc = page_description
+  if own_desc == blank and template.name == 'article'
+    assign own_desc = article.excerpt_or_content | strip_html | strip_newlines | strip | truncate: 155
+  endif
+  assign og_desc = own_desc | default: home_desc | strip_html | strip | escape
+  if template.name == 'article' and article.image != blank
+    assign og_img = article.image | image_url: width: 1200, height: 630, crop: 'center'
+  elsif settings.og_image != blank
+    assign og_img = settings.og_image | image_url: width: 1200
+  else
+    assign og_img = 'og-default.png' | asset_url
+  endif
+  assign og_head = og_img | slice: 0, 2
+  if og_head == '//'
+    assign og_img_url = 'https:' | append: og_img
+  elsif og_head contains '/'
+    assign og_img_url = request.origin | append: og_img
+  else
+    assign og_img_url = og_img
+  endif
+  assign noindex = false
+  case template.name
+    when 'search', 'cart', 'password', 'gift_card', 'collection', 'list-collections'
+      assign noindex = true
+    when 'blog'
+      if blog.articles_count == 0
+        assign noindex = true
+      endif
+  endcase
+  if template.directory == 'customers'
+    assign noindex = true
+  endif
+  assign og_title = page_title | default: shop.name
+  if noindex and template.name != 'password' and template.name != 'gift_card' and template.directory != 'customers'
+    assign og_title = 'Shop LifeWave Products | ' | append: shop.name
+  endif
+  assign og_type = 'website'
+  if template.name == 'article'
+    assign og_type = 'article'
+  endif
+-%}
+<title>{{ og_title }}{% if current_page != 1 and current_page %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif %}</title>
+<meta name="description" content="{{ og_desc }}">
+<link rel="canonical" href="{{ canonical_url }}">
+{%- if noindex %}
+<meta name="robots" content="noindex, follow">
+{%- endif %}
+<meta property="og:site_name" content="{{ shop.name | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="{{ og_title | escape }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:description" content="{{ og_desc }}">
+<meta property="og:image" content="{{ og_img_url }}">
+<meta property="og:image:secure_url" content="{{ og_img_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ og_title | escape }}">
+<meta name="twitter:description" content="{{ og_desc }}">
+<meta name="twitter:image" content="{{ og_img_url }}">

@@ -1,0 +1,126 @@
+{{ 'section-contact.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'form.js' | asset_url }}" defer></script>
+{%- liquid
+  assign s = section.settings
+  assign success_link_href = s.success_link_url | default: '/pages/lifewavehealth'
+  assign interests = s.interests | newline_to_br | split: '<br />'
+-%}
+<section class="cform sec theme-lilac" id="contact-form" aria-labelledby="H-{{ section.id }}">
+  {%- render 'ambient-bg', variants: 'mesh', tone: 'light', uid: section.id -%}
+  <div class="sec__inner container cform__inner">
+    <div class="sec-head sec-head--center cform__head">
+      {%- render 'icon-animated', icon: 'envelope-simple', anim: 'breathe', seed: 61, size: '60px' -%}
+      <h2 id="H-{{ section.id }}" class="sec-title" data-split>{%- render 'split-words', text: s.heading, grad: s.grad_phrase -%}</h2>
+      {%- if s.intro != blank -%}<div class="sec-body" data-reveal><p>{{ s.intro }}</p></div>{%- endif -%}
+    </div>
+
+    <div class="cform__card" data-reveal="scale">
+      {%- form 'contact', id: 'ContactForm', class: 'cform__form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="cform__success" role="status" tabindex="-1" data-contact-success>
+            <span class="cform__burst" aria-hidden="true">
+              <span class="cform__burst-ring"></span>
+              {%- render 'icon', name: 'star-four', class: 'cform__burst-star' -%}
+            </span>
+            <p class="cform__success-text">{{ s.success }}</p>
+            {%- render 'button', label: s.success_link_label, url: success_link_href, style: 'ghost' -%}
+          </div>
+        {%- else -%}
+          {%- if form.errors -%}
+            <div class="cform__alert" role="alert" tabindex="-1" data-form-error>
+              {%- render 'icon', name: 'warning-circle', class: 'cform__alert-ico' -%}
+              <div>
+                <p class="cform__alert-title">{{ s.failure }}</p>
+                <div class="cform__alert-list">{{ form.errors | default_errors }}</div>
+              </div>
+            </div>
+          {%- endif -%}
+          <div class="cform__summary visually-hidden" role="alert" data-error-summary data-msg="{{ 'contact.error_summary' | t | escape }}"></div>
+
+          <div class="cform__grid">
+            <div class="field" data-field>
+              <label class="field__label" for="CF-first">{{ 'contact.first_name' | t }} <span class="field__req" aria-hidden="true">*</span><span class="visually-hidden"> ({{ 'contact.required' | t }})</span></label>
+              <input class="field__input" type="text" id="CF-first" name="contact[first_name]" autocomplete="given-name" required aria-describedby="CF-first-err" data-required>
+              <p class="field__error" id="CF-first-err" hidden>{%- render 'icon', name: 'warning-circle' -%}<span>{{ 'contact.error_required' | t }}</span></p>
+            </div>
+            <div class="field" data-field>
+              <label class="field__label" for="CF-last">{{ 'contact.last_name' | t }} <span class="field__opt">({{ 'contact.optional' | t }})</span></label>
+              <input class="field__input" type="text" id="CF-last" name="contact[last_name]" autocomplete="family-name">
+            </div>
+            <div class="field" data-field>
+              <label class="field__label" for="CF-email">{{ 'contact.email' | t }} <span class="field__req" aria-hidden="true">*</span><span class="visually-hidden"> ({{ 'contact.required' | t }})</span></label>
+              <input class="field__input" type="email" id="CF-email" name="contact[email]" autocomplete="email" spellcheck="false" required aria-describedby="CF-email-err" data-required data-email value="{{ form.email | escape }}"{% if form.errors contains 'email' %} aria-invalid="true"{% endif %}>
+              <p class="field__error" id="CF-email-err"{% unless form.errors contains 'email' %} hidden{% endunless %}>{%- render 'icon', name: 'warning-circle' -%}<span>{{ 'contact.error_email' | t }}</span></p>
+            </div>
+            <div class="field" data-field>
+              <label class="field__label" for="CF-phone">{{ 'contact.phone' | t }} <span class="field__opt">({{ 'contact.optional' | t }})</span></label>
+              <input class="field__input" type="tel" id="CF-phone" name="contact[phone]" autocomplete="tel" value="{{ form.phone | escape }}">
+            </div>
+            <div class="field field--full" data-field>
+              <label class="field__label" for="CF-interest">{{ 'contact.interest' | t }} <span class="field__req" aria-hidden="true">*</span><span class="visually-hidden"> ({{ 'contact.required' | t }})</span></label>
+              
+                <select class="field__input" id="CF-interest" name="contact[area_of_interest]" required aria-describedby="CF-interest-err" data-required data-interest-select>
+                  <option value="">{{ 'contact.interest_placeholder' | t }}</option>
+                  {%- for opt in interests -%}
+                    {%- assign o = opt | strip -%}
+                    {%- if o != blank -%}<option value="{{ o | escape }}"{% if o == s.business_option %} data-business{% endif %}>{{ o }}</option>{%- endif -%}
+                  {%- endfor -%}
+                </select>
+              <p class="field__error" id="CF-interest-err" hidden>{%- render 'icon', name: 'warning-circle' -%}<span>{{ 'contact.error_select' | t }}</span></p>
+            </div>
+            <div class="field field--full" data-field>
+              <label class="field__label" for="CF-body">{{ 'contact.message' | t }} <span class="field__req" aria-hidden="true">*</span><span class="visually-hidden"> ({{ 'contact.required' | t }})</span></label>
+              <textarea class="field__input field__input--area" id="CF-body" name="contact[body]" rows="4" required aria-describedby="{% if s.message_help != blank %}CF-body-help {% endif %}CF-body-err" data-required>{{ form.body }}</textarea>
+              {%- if s.message_help != blank -%}<p class="field__help" id="CF-body-help">{{ s.message_help }}</p>{%- endif -%}
+              <p class="field__error" id="CF-body-err" hidden>{%- render 'icon', name: 'warning-circle' -%}<span>{{ 'contact.error_required' | t }}</span></p>
+            </div>
+            {%- if s.show_consent -%}
+              <div class="field field--full field--check">
+                <input type="checkbox" id="CF-consent" name="contact[marketing_consent]" value="yes" class="field__checkbox">
+                <label for="CF-consent" class="field__check-label">{{ 'contact.consent' | t }}</label>
+              </div>
+            {%- endif -%}
+            <div class="cform__hp" aria-hidden="true">
+              <label for="CF-website">Website</label>
+              <input type="text" id="CF-website" name="contact[website]" tabindex="-1" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="cform__foot">
+            <p class="cform__privacy">{{ 'contact.privacy_before' | t }} <a class="link" href="{{ s.privacy_url | default: '/policies/privacy-policy' }}">{{ 'contact.privacy_link' | t }}</a>.</p>
+            <button type="submit" class="btn btn--primary cform__submit">
+              <span class="btn__label">{{ s.submit }}</span>
+              {%- render 'icon', name: 'arrow-right', class: 'btn__icon btn__icon--right' -%}
+            </button>
+          </div>
+          <p class="cform__fast field__error" data-fast-error hidden role="alert">{%- render 'icon', name: 'warning-circle' -%}<span>{{ 'contact.error_fast' | t }}</span></p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "tag": "div",
+  "class": "section-contact-form",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Send Us a Message" },
+    { "type": "text", "id": "grad_phrase", "label": "Gradient word or phrase", "default": "Message" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Complete the form below and let us know what you would like to learn. Please do not include medical records or other sensitive health information." },
+    { "type": "textarea", "id": "interests", "label": "Areas of interest (one per line)", "default": "General\nX39\nPerformance\nRecovery and wellness\nHealthy aging\nPurchasing\nBusiness opportunity\nOther" },
+    { "type": "text", "id": "business_option", "label": "Business-opportunity option", "info": "Preselected by ?interest=business and the Ask About the Opportunity button. Must match a line above.", "default": "Business opportunity" },
+    { "type": "text", "id": "message_help", "label": "Message help text", "default": "Please do not include medical records or other sensitive health information." },
+    { "type": "checkbox", "id": "show_consent", "label": "Show optional marketing-consent checkbox", "default": false },
+    { "type": "text", "id": "submit", "label": "Submit label", "default": "Submit Inquiry" },
+    { "type": "text", "id": "privacy_url", "label": "Privacy policy link", "default": "/policies/privacy-policy" },
+    { "type": "text", "id": "success", "label": "Success message", "default": "Thank you for contacting Incredible Energy. Your message has been sent." },
+    { "type": "text", "id": "failure", "label": "Failure message", "default": "We couldn't send your message. Please try again or use our contact information." },
+    { "type": "text", "id": "success_link_label", "label": "Link after success", "default": "Discover LifeWave Technology" },
+    { "type": "url", "id": "success_link_url", "label": "Link after success URL", "info": "Empty links to /pages/lifewavehealth" }
+  ],
+  "presets": [{ "name": "Contact form" }],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

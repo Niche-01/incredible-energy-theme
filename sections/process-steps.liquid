@@ -1,0 +1,81 @@
+{{ 'section-process-steps.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="steps sec theme-{{ s.surface }}" aria-labelledby="H-{{ section.id }}" data-scrub-host>
+  {%- render 'ambient-bg', variants: 'mesh', tone: 'light', uid: section.id -%}
+  <div class="sec__inner container">
+    <div class="sec-head sec-head--center">
+      <h2 id="H-{{ section.id }}" class="sec-title" data-split>{%- render 'split-words', text: s.heading, grad: s.grad_phrase -%}</h2>
+    </div>
+    <div class="steps__wrap">
+      <div class="steps__rail" aria-hidden="true">
+        <span class="steps__line steps__line--x" data-scrub-line="x"></span>
+        <span class="steps__line steps__line--y" data-scrub-line="y"></span>
+        <span class="steps__glow"></span>
+      </div>
+      <ol class="steps__list" role="list" data-stagger style="--stagger: 140ms">
+        {%- for block in section.blocks -%}
+          {%- assign sd = forloop.index | times: 7 | plus: 60 -%}
+          <li class="steps__item ai-host" data-step {{ block.shopify_attributes }}>
+            <span class="steps__node">
+              {%- render 'icon-animated', icon: block.settings.icon, anim: block.settings.anim, icon2: block.settings.icon2, seed: sd, size: '72px' -%}
+            </span>
+            <div class="steps__copy">
+              <h3 class="steps__title">{{ block.settings.title }}</h3>
+              {%- if block.settings.text != blank -%}<p class="steps__text">{{ block.settings.text }}</p>{%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+    {%- if s.note != blank -%}
+      <div class="steps__note" data-reveal="fade">
+        {%- render 'icon', name: 'info', class: 'steps__note-ico' -%}
+        <p>{{ s.note }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Process steps",
+  "tag": "div",
+  "class": "section-process-steps",
+  "settings": [
+    { "type": "select", "id": "surface", "label": "Surface", "default": "lilac", "options": [ { "value": "pearl", "label": "Pearl" }, { "value": "lilac", "label": "Lilac" } ] },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How the Wearable Patch Is Described" },
+    { "type": "text", "id": "grad_phrase", "label": "Gradient word or phrase", "default": "Wearable Patch" },
+    { "type": "textarea", "id": "note", "label": "Note paragraph", "default": "LifeWave products are not intended to replace medical treatment. If you have a medical concern or questions about whether a product is suitable for you, consult a qualified healthcare professional." }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Step" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "hand-tap", "options": [
+          { "value": "hand-tap", "label": "Hand (apply)" }, { "value": "sun-horizon", "label": "Light (reflect)" },
+          { "value": "calendar-check", "label": "Calendar (routine)" }, { "value": "wave-sine", "label": "Wave" }, { "value": "hexagon", "label": "Patch" }
+        ] },
+        { "type": "select", "id": "anim", "label": "Icon motion", "default": "bob", "options": [
+          { "value": "bob", "label": "Bob" }, { "value": "ray pulse", "label": "Light bounce" }, { "value": "spin", "label": "Ring loop" }, { "value": "breathe", "label": "Breathe" }, { "value": "orbit", "label": "Orbit" }
+        ] },
+        { "type": "text", "id": "icon2", "label": "Second icon (morph only)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Process steps",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Apply", "text": "Follow the manufacturer's current application guidance for the specific product.", "icon": "hand-tap", "anim": "bob" } },
+        { "type": "step", "settings": { "title": "Reflect", "text": "LifeWave describes the patch as reflecting selected wavelengths of light toward the skin.", "icon": "sun-horizon", "anim": "ray pulse" } },
+        { "type": "step", "settings": { "title": "Routine", "text": "Use only as directed and consider it within your existing wellness habits.", "icon": "calendar-check", "anim": "orbit" } }
+      ]
+    }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

@@ -1,0 +1,23 @@
+{%- comment -%}
+  Internal or non-sponsored external button. Shop links use shop-link.liquid.
+  Params: label, url, style ('ghost' default | 'primary'), external (true for
+  third-party sites: rel="noopener", new tab), class, size, data (extra attrs)
+{%- endcomment -%}
+{%- liquid
+  assign st = style | default: 'ghost'
+-%}
+{%- if label != blank and url != blank -%}
+<a href="{{ url | escape }}"
+  class="btn btn--{{ st }}{% if size == 'sm' %} btn--sm{% endif %}{% if class %} {{ class }}{% endif %}"
+ 
+  {% if external %}rel="noopener" target="_blank"{% endif %}
+  {% if data %}{{ data }}{% endif %}>
+  <span class="btn__label">{{ label }}</span>
+  {%- if external -%}
+    <span class="visually-hidden"> {{ 'general.opens_new_tab' | t }}</span>
+    {%- render 'icon', name: 'arrow-up-right', class: 'btn__icon' -%}
+  {%- else -%}
+    {%- render 'icon', name: 'arrow-right', class: 'btn__icon btn__icon--right' -%}
+  {%- endif -%}
+</a>
+{%- endif -%}

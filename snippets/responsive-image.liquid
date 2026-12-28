@@ -1,0 +1,30 @@
+{%- comment -%}
+  Uploaded image via image_url + image_tag, so Shopify generates the srcset.
+  Params:
+    image    image drop (required)
+    alt      alt text from the slot's settings field ('' = decorative)
+    max      max display width in px (spec §3.3)
+    sizes    sizes attribute
+    eager    true for an above-the-fold image (never inside a reveal wrapper)
+    class
+{%- endcomment -%}
+{%- liquid
+  assign mw = max | default: 1200
+  assign ws = '360, 540, 720, 900, 1080, 1200, 1440, 1600' | split: ', '
+  assign widths = ''
+  for w in ws
+    assign wn = w | plus: 0
+    if wn <= mw
+      assign widths = widths | append: w | append: ', '
+    endif
+  endfor
+  assign widths = widths | append: mw
+  assign alt_text = alt | default: ''
+-%}
+{%- if image != blank -%}
+  {%- if eager -%}
+    {{ image | image_url: width: mw | image_tag: widths: widths, sizes: sizes, alt: alt_text, class: class, loading: 'eager', fetchpriority: 'high', decoding: 'async' }}
+  {%- else -%}
+    {{ image | image_url: width: mw | image_tag: widths: widths, sizes: sizes, alt: alt_text, class: class, loading: 'lazy', decoding: 'async' }}
+  {%- endif -%}
+{%- endif -%}

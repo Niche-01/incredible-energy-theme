@@ -1,0 +1,16 @@
+/* CTA band (Home S7, About A7, Contact C5, LifeWaveHealth L10): energy
+   gradient shifting between two depths (12s), photons, slowly rotating mark
+   watermark or night rays; headline dawn; magnetic CTAs. A soft scrim keeps
+   text >= 4.5:1 at every frame. */
+.cta { text-align: center; background: var(--violet-900); }
+.cta__night { position: absolute; inset: 0; z-index: 0; background: var(--grad-night); }
+.cta .amb-mark { --mo: .07; color: var(--white); right: auto; left: 50%; margin-left: calc(min(1100px, 120vw) / -2); }
+.cta__scrim { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(60% 70% at 50% 50%, rgba(var(--night-rgb), .38), rgba(var(--night-rgb), 0) 100%); }
+.cta__inner { display: grid; justify-items: center; gap: var(--s-3); }
+.cta__title { font-size: var(--fs-h2); color: var(--white); max-width: 18ch; }
+.cta__text { color: var(--white) !important; font-size: var(--fs-lead); line-height: 1.6; max-width: 56ch; }
+.cta__btns { justify-content: center; margin-top: var(--s-1); }
+.cta__note { font-size: var(--fs-small); color: rgba(var(--white-rgb), .92) !important; }
+.cta .disclosure-line { margin-inline: auto; }
+.cta .ai { margin-bottom: var(--s-1); }
+@media (max-width: 429px) { .cta__btns { width: 100%; } }

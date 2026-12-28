@@ -1,0 +1,68 @@
+{{ 'section-cta-band.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  if s.background == 'rays'
+    assign amb = 'aurora rays photons'
+  elsif s.background == 'shift-mark'
+    assign amb = 'shift photons mark'
+  else
+    assign amb = 'shift photons'
+  endif
+-%}
+<section class="cta sec theme-glow cta--{{ s.background }}" aria-labelledby="H-{{ section.id }}">
+  {%- if s.background == 'rays' -%}<div class="cta__night" aria-hidden="true"></div>{%- endif -%}
+  {%- render 'ambient-bg', variants: amb, count: 28, rx: '50%', ry: '50%', rs: '1200px', uid: section.id -%}
+  <div class="cta__scrim" aria-hidden="true"></div>
+  <div class="sec__inner container--narrow cta__inner">
+    {%- if s.icon != 'none' -%}
+      {%- case s.icon -%}
+        {%- when 'chat' -%}{%- render 'icon-animated', icon: 'chat-circle-dots', anim: 'bob typing', seed: 23, size: '72px', class: 'ai--on-dark' -%}
+        {%- when 'bag' -%}{%- render 'icon-animated', icon: 'shopping-bag', anim: 'orbit breathe', seed: 29, size: '72px', class: 'ai--on-dark' -%}
+        {%- when 'sparkle' -%}{%- render 'icon-animated', icon: 'sparkle', anim: 'breathe twinkle ray', seed: 31, size: '72px', class: 'ai--on-dark' -%}
+        {%- when 'question' -%}{%- render 'icon-animated', icon: 'chat-circle-dots', anim: 'ray typing', seed: 37, size: '72px', class: 'ai--on-dark' -%}
+      {%- endcase -%}
+    {%- endif -%}
+    <h2 id="H-{{ section.id }}" class="cta__title" data-split>{%- render 'split-words', text: s.heading -%}</h2>
+    {%- if s.text != blank -%}<p class="cta__text" data-reveal>{{ s.text }}</p>{%- endif -%}
+    <div class="btn-row cta__btns" data-stagger style="--stagger: 120ms">
+      {%- if s.shop_first -%}
+        {%- if s.shop_label != blank -%}{%- render 'shop-link', label: s.shop_label, sheen: 1.8 -%}{%- endif -%}
+        {%- render 'button', label: s.link_label, url: s.link_url, style: 'ghost' -%}
+      {%- else -%}
+        {%- render 'button', label: s.link_label, url: s.link_url, style: 'solid' -%}
+        {%- if s.shop_label != blank -%}{%- render 'shop-link', label: s.shop_label, sheen: 1.8 -%}{%- endif -%}
+      {%- endif -%}
+    </div>
+    {%- if s.note != blank -%}<p class="cta__note" data-reveal="fade" style="--d: 500ms">{{ s.note }}</p>{%- endif -%}
+    {%- if s.show_disclosure -%}<div data-reveal="fade" style="--d: 600ms">{%- render 'disclosure' -%}</div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CTA band",
+  "tag": "div",
+  "class": "section-cta",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "default": "shift-mark", "options": [
+      { "value": "shift-mark", "label": "Energy gradient + photons + mark" },
+      { "value": "shift", "label": "Energy gradient + photons" },
+      { "value": "rays", "label": "Night with rotating light rays" }
+    ] },
+    { "type": "select", "id": "icon", "label": "Animated icon", "default": "none", "options": [
+      { "value": "none", "label": "None" }, { "value": "chat", "label": "Chat bubble with typing dots" },
+      { "value": "bag", "label": "Shopping bag with orbiting sparkle" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "question", "label": "Question bubble" }
+    ] },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your Wellness Journey Starts Here" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Discover the products, review their intended uses and take the next step when you are ready." },
+    { "type": "text", "id": "shop_label", "label": "Shop button label", "info": "Links to the LifeWave storefront. Leave empty for none.", "default": "Visit the Incredible Energy LifeWave Storefront" },
+    { "type": "checkbox", "id": "shop_first", "label": "Shop button first", "default": true },
+    { "type": "text", "id": "link_label", "label": "Other button label" },
+    { "type": "text", "id": "link_url", "label": "Other button link" },
+    { "type": "text", "id": "note", "label": "Small note", "default": "Orders are completed on LifeWave's website." },
+    { "type": "checkbox", "id": "show_disclosure", "label": "Show relationship disclosure", "default": false }
+  ],
+  "presets": [{ "name": "CTA band" }],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

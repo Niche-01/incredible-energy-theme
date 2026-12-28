@@ -1,0 +1,46 @@
+{%- comment -%}
+  Branded panel for every commerce/utility template this site does not use
+  (product, collection, list-collections, cart, search, empty blog,
+  customers/*). Purchases happen on LifeWave, so each points there and home.
+  Panel copy was written for this build (listed in HANDOFF.md).
+{%- endcomment -%}
+{{ 'section-utility.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+{%- if template.name == 'blog' and blog.articles_count > 0 -%}
+{%- render 'blog-list', blog: blog, section: section -%}
+{%- else -%}
+<section class="util sec theme-lilac" aria-labelledby="H-{{ section.id }}">
+  {%- render 'ambient-bg', variants: 'mesh', tone: 'light', uid: section.id -%}
+  <div class="sec__inner container--narrow">
+    <div class="brand-panel util__panel">
+      {%- render 'icon-animated', icon: s.icon, anim: 'orbit breathe', seed: 97, size: '76px' -%}
+      <h1 id="H-{{ section.id }}" class="util__title dawn">{%- render 'split-words', text: s.heading -%}</h1>
+      {%- if s.text != blank -%}<p class="util__text dawn-item" style="--di: 1">{{ s.text }}</p>{%- endif -%}
+      <div class="btn-row util__ctas dawn-item" style="--di: 2">
+        {%- if s.shop_label != blank -%}{%- render 'shop-link', label: s.shop_label, url: settings.shop_all_url, sheen: 1 -%}{%- endif -%}
+        {%- render 'button', label: s.home_label, url: routes.root_url, style: 'ghost' -%}
+      </div>
+      <p class="util__note dawn-item" style="--di: 3">{{ s.note }}</p>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Storefront redirect panel",
+  "tag": "div",
+  "class": "section-main-utility",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading (H1)", "default": "Shop LifeWave products on the Incredible Energy storefront." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Incredible Energy is a product-education website. Browsing, ordering and payment all take place on LifeWave's website." },
+    { "type": "text", "id": "shop_label", "label": "Shop button label", "default": "Shop LifeWave Products" },
+    { "type": "text", "id": "home_label", "label": "Home button label", "default": "Return to Home" },
+    { "type": "text", "id": "note", "label": "Small note", "default": "Orders are completed on LifeWave's website." },
+    { "type": "select", "id": "icon", "label": "Icon", "default": "storefront", "options": [
+      { "value": "storefront", "label": "Storefront" }, { "value": "shopping-bag", "label": "Shopping bag" }, { "value": "magnifying-glass", "label": "Search" },
+      { "value": "book-open", "label": "Book" }, { "value": "users-three", "label": "People" }, { "value": "seal-check", "label": "Seal" }
+    ] }
+  ]
+}
+{% endschema %}

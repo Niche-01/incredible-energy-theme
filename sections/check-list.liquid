@@ -1,0 +1,65 @@
+{{ 'section-about.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="clist sec theme-{{ s.surface }}" aria-labelledby="H-{{ section.id }}">
+  {%- if s.ambient == 'mesh' -%}
+    {%- render 'ambient-bg', variants: 'mesh', tone: 'light', uid: section.id -%}
+  {%- else -%}
+    {%- render 'ambient-bg', variants: 'waves', tone: 'light', uid: section.id -%}
+  {%- endif -%}
+  <div class="sec__inner container">
+    <div class="sec-head">
+      <h2 id="H-{{ section.id }}" class="sec-title" data-split>{%- render 'split-words', text: s.heading, grad: s.grad_phrase -%}</h2>
+      {%- if s.intro != blank -%}<div class="sec-body" data-reveal><p>{{ s.intro }}</p></div>{%- endif -%}
+    </div>
+    <ul class="checks clist__list" role="list" data-stagger style="--stagger: 90ms">
+      {%- for block in section.blocks -%}
+        {%- assign sd = forloop.index | times: 11 | plus: 100 -%}
+        {%- assign cdl = forloop.index0 | times: 1.6 -%}
+        <li class="checks__item ai-host" {{ block.shopify_attributes }}>
+          {%- if block.settings.icon == 'check' -%}
+            <span class="clist__check" aria-hidden="true" style="--cdl: {{ cdl }}s">
+              <svg viewBox="0 0 44 44" focusable="false"><circle cx="22" cy="22" r="20" class="clist__check-ring"/><path class="clist__check-tick" pathLength="1" d="M13 23 l6 6 l12 -13"/></svg>
+            </span>
+          {%- else -%}
+            {%- render 'icon-animated', icon: block.settings.icon, anim: block.settings.anim, seed: sd, size: '44px' -%}
+          {%- endif -%}
+          <p>{{ block.settings.text }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Icon list",
+  "tag": "div",
+  "class": "section-check-list",
+  "settings": [
+    { "type": "select", "id": "surface", "label": "Surface", "default": "pearl", "options": [ { "value": "pearl", "label": "Pearl" }, { "value": "lilac", "label": "Lilac" } ] },
+    { "type": "select", "id": "ambient", "label": "Moving background", "default": "waves", "options": [ { "value": "waves", "label": "Light waves" }, { "value": "mesh", "label": "Gradient mesh" } ] },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why Connect With Incredible Energy?" },
+    { "type": "text", "id": "grad_phrase", "label": "Gradient word or phrase", "default": "Incredible Energy?" },
+    { "type": "textarea", "id": "intro", "label": "Intro (optional)" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "textarea", "id": "text", "label": "Text", "default": "List item" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "check", "options": [
+          { "value": "check", "label": "Check (redraws)" }, { "value": "info", "label": "Info" }, { "value": "file-text", "label": "Document" },
+          { "value": "storefront", "label": "Storefront" }, { "value": "path", "label": "Route" }, { "value": "users-three", "label": "Community" },
+          { "value": "compass", "label": "Compass" }, { "value": "share-network", "label": "Network" }
+        ] },
+        { "type": "select", "id": "anim", "label": "Icon motion (non-check)", "default": "breathe", "options": [
+          { "value": "breathe", "label": "Breathe" }, { "value": "bob", "label": "Bob" }, { "value": "sway", "label": "Sway" }, { "value": "pulse", "label": "Glow pulse" }, { "value": "orbit", "label": "Orbit" }
+        ] }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Icon list", "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }] }],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

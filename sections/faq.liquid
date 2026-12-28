@@ -1,0 +1,83 @@
+{{ 'section-faq.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+{%- assign link_href = s.link_url | default: '/pages/contact' -%}
+<section class="faq sec theme-{{ s.surface }}" aria-labelledby="H-{{ section.id }}">
+  {%- render 'ambient-bg', variants: 'mesh', tone: 'light', uid: section.id -%}
+  <div class="faq__orb" aria-hidden="true"></div>
+  <div class="sec__inner container--narrow faq__inner">
+    <div class="sec-head sec-head--center">
+      {%- render 'icon-animated', icon: 'question', anim: 'breathe ray', seed: 71, size: '60px' -%}
+      <h2 id="H-{{ section.id }}" class="sec-title" data-split>{%- render 'split-words', text: s.heading, grad: s.grad_phrase -%}</h2>
+    </div>
+    <div class="faq__list" {% if s.single %}data-accordion="single"{% else %}data-accordion{% endif %} data-stagger style="--stagger: 70ms">
+      {%- for block in section.blocks -%}
+        <div class="acc-item faq__item" data-accordion-item {{ block.shopify_attributes }}>
+          <h3 class="faq__q">
+            <button type="button" class="faq__btn" id="FQ-{{ block.id }}" aria-expanded="false" aria-controls="FA-{{ block.id }}" data-accordion-trigger>
+              <span class="faq__q-text">{{ block.settings.question }}</span>
+              <span class="faq__plus" aria-hidden="true"><span></span><span></span></span>
+            </button>
+          </h3>
+          <div class="faq__panel" id="FA-{{ block.id }}" role="region" aria-labelledby="FQ-{{ block.id }}">
+            <div class="faq__panel-inner">
+              <div class="faq__a rte">{{ block.settings.answer }}</div>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if s.shop_label != blank or s.link_label != blank -%}
+      <div class="btn-row faq__ctas" data-reveal>
+        {%- if s.shop_label != blank -%}{%- render 'shop-link', label: s.shop_label, url: settings.shop_all_url, sheen: 3.1 -%}{%- endif -%}
+        {%- render 'button', label: s.link_label, url: link_href, style: 'ghost' -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{%- if s.faq_jsonld and section.blocks.size > 0 -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": {{ canonical_url | append: '#faq' | json }},
+    "isPartOf": { "@id": {{ canonical_url | append: '#webpage' | json }} },
+    "mainEntity": [
+      {%- for block in section.blocks -%}
+        {%- comment -%} The visible text: tags out, paragraphs kept apart, entities decoded (&amp; last). {%- endcomment -%}
+        {%- assign a = block.settings.answer | replace: '</p>', ' ' | replace: '<br>', ' ' | strip_html | replace: '&nbsp;', ' ' | replace: '&#39;', "'" | replace: '&rsquo;', '’' | replace: '&quot;', '"' | replace: '&reg;', '®' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | strip -%}
+        { "@type": "Question", "name": {{ block.settings.question | strip | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ a | json }} } }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "div",
+  "class": "section-faq",
+  "settings": [
+    { "type": "select", "id": "surface", "label": "Surface", "default": "pearl", "options": [ { "value": "pearl", "label": "Pearl" }, { "value": "lilac", "label": "Lilac" } ] },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently Asked Questions" },
+    { "type": "text", "id": "grad_phrase", "label": "Gradient word or phrase", "default": "Questions" },
+    { "type": "checkbox", "id": "faq_jsonld", "label": "Add FAQPage structured data", "info": "Built from the questions below, so it always matches the visible text. Use one FAQ section per page.", "default": true },
+    { "type": "checkbox", "id": "single", "label": "Keep only one answer open at a time", "default": false },
+    { "type": "text", "id": "shop_label", "label": "Shop button label", "default": "Shop LifeWave Products" },
+    { "type": "text", "id": "link_label", "label": "Other button label", "default": "Contact Incredible Energy" },
+    { "type": "url", "id": "link_url", "label": "Other button link", "info": "Empty links to /pages/contact" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "FAQ", "blocks": [{ "type": "question" }, { "type": "question" }] }],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

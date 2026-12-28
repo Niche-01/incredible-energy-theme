@@ -1,0 +1,79 @@
+{
+  "general": {
+    "skip": "Skip to content",
+    "opens_lifewave": "(opens LifeWave in a new tab)",
+    "opens_new_tab": "(opens in a new tab)",
+    "page": "Page {{ page }}",
+    "home_label": "Incredible Energy home",
+    "shop_bar": "Shop",
+    "pagination": "Pages"
+  },
+  "header": {
+    "nav_label": "Main",
+    "menu_open": "Open menu",
+    "menu_close": "Close menu",
+    "shop_short": "Shop Now"
+  },
+  "announcement": {
+    "label": "Announcement",
+    "pause": "Pause announcements",
+    "play": "Play announcements"
+  },
+  "footer": {
+    "quick_links": "Quick links",
+    "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "rights": "All rights reserved.",
+    "back_to_top": "Back to top",
+    "social": "Follow Incredible Energy",
+    "email_label": "Email",
+    "phone_label": "Phone",
+    "area_label": "Service area",
+    "whatsapp_label": "WhatsApp"
+  },
+  "testimonials": {
+    "label": "Testimonials"
+  },
+  "contact": {
+    "first_name": "First name",
+    "last_name": "Last name",
+    "email": "Email",
+    "phone": "Phone",
+    "interest": "Area of interest",
+    "interest_placeholder": "Choose one",
+    "message": "Message",
+    "required": "required",
+    "optional": "optional",
+    "consent": "I would like to receive occasional emails from Incredible Energy.",
+    "privacy_before": "By submitting, you agree to our",
+    "privacy_link": "Privacy Policy",
+    "error_summary": "Please check the fields marked below.",
+    "error_required": "Please fill in this field.",
+    "error_email": "Please enter an email address, like name@example.com.",
+    "error_select": "Please choose an area of interest.",
+    "error_fast": "That was quicker than expected. Please wait a moment and send again.",
+    "sending": "Sending"
+  },
+  "faq": {
+    "toggle": "Show answer"
+  },
+  "utility": {
+    "search_label": "Search",
+    "password_label": "Password",
+    "password_submit": "Enter",
+    "password_owner": "Store owner?",
+    "password_login": "Log in here"
+  },
+  "gift_card": {
+    "title": "Your gift card",
+    "code": "Gift card code",
+    "balance": "Balance",
+    "print": "Print"
+  },
+  "nav": {
+    "fallback_1": "Home",
+    "fallback_2": "About Us",
+    "fallback_3": "Contact Us",
+    "fallback_4": "LifeWaveHealth"
+  }
+}

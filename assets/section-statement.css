@@ -1,0 +1,15 @@
+/* Home S2: waves + mesh, asymmetric split, five floating chips, clip-wipe lines */
+.statement__grid { display: grid; gap: clamp(36px, 5vw, 72px); align-items: center; }
+.statement__chips { display: flex; flex-wrap: wrap; gap: 12px 14px; margin-top: var(--s-4); }
+.statement__p { font-size: var(--fs-lead); line-height: 1.6; color: var(--ink) !important; font-weight: 500; }
+.statement__p + .statement__p { color: var(--slate) !important; font-size: var(--fs-body); font-weight: 400; line-height: 1.7; }
+@media (min-width: 900px) {
+  .statement__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .statement__body { padding-left: clamp(0px, 3vw, 48px); border-left: 1px solid var(--line-light); }
+}
+
+/* Phones: centred content (wide layouts stay as above) */
+@media (max-width: 767px) {
+  .statement__grid { justify-items: center; }
+  .statement__chips { justify-content: center; }
+}

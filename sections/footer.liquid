@@ -1,0 +1,119 @@
+{{ 'section-footer.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign menu = section.settings.menu | default: 'footer'
+  assign has_social = false
+  assign social_keys = 'social_instagram,social_facebook,social_youtube,social_tiktok,social_linkedin,social_x' | split: ','
+  for key in social_keys
+    if settings[key] != blank
+      assign has_social = true
+    endif
+  endfor
+  assign has_contact = has_social
+  assign wa = settings.contact_whatsapp | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | remove: '.' | strip
+  if settings.contact_email != blank or settings.contact_phone != blank or wa != blank or settings.service_area != blank
+    assign has_contact = true
+  endif
+-%}
+<footer class="site-footer sec theme-night" aria-labelledby="FooterHeading">
+  {%- render 'ambient-bg', variants: 'aurora mark', uid: 'footer' -%}
+  <h2 id="FooterHeading" class="visually-hidden">{{ shop.name }}</h2>
+  <div class="sec__inner container">
+    <div class="site-footer__grid{% unless has_contact %} site-footer__grid--3{% endunless %}" data-stagger>
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="{{ routes.root_url }}" aria-label="{{ 'general.home_label' | t }}">
+          {%- if settings.logo_stacked != blank -%}
+            {{ settings.logo_stacked | image_url: width: 400 | image_tag: alt: shop.name, loading: 'lazy', widths: '200, 300, 400', sizes: '180px' }}
+          {%- else -%}
+            <img src="{{ 'logo-stacked-light-280.webp' | asset_url }}" srcset="{{ 'logo-stacked-light-140.webp' | asset_url }} 1x, {{ 'logo-stacked-light-280.webp' | asset_url }} 2x" alt="{{ shop.name | escape }}" width="280" height="313" loading="lazy" decoding="async">
+          {%- endif -%}
+        </a>
+        {%- if section.settings.about != blank -%}<p class="site-footer__about">{{ section.settings.about }}</p>{%- endif -%}
+        {%- if section.settings.tagline != blank -%}<p class="site-footer__tagline">{{ section.settings.tagline }}</p>{%- endif -%}
+      </div>
+
+      <nav class="site-footer__col" aria-labelledby="FooterLinks">
+        <h3 id="FooterLinks" class="site-footer__title eyebrow">{{ 'footer.quick_links' | t }}</h3>
+        <ul class="site-footer__links" role="list">
+          {%- render 'nav-links', menu: menu, cls: 'site-footer__link', mode: 'footer' -%}
+        </ul>
+      </nav>
+
+      {%- if has_contact -%}
+      <div class="site-footer__col">
+        <h3 class="site-footer__title eyebrow">{{ 'footer.contact' | t }}</h3>
+        <ul class="site-footer__links" role="list">
+          {%- if settings.contact_email != blank -%}
+            <li><a class="site-footer__link" href="mailto:{{ settings.contact_email | strip }}"><span class="visually-hidden">{{ 'footer.email_label' | t }}: </span>{{ settings.contact_email }}</a></li>
+          {%- endif -%}
+          {%- if settings.contact_phone != blank -%}
+            <li><a class="site-footer__link" href="tel:{{ settings.contact_phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | remove: '.' }}"><span class="visually-hidden">{{ 'footer.phone_label' | t }}: </span>{{ settings.contact_phone }}</a></li>
+          {%- endif -%}
+          {%- if wa != blank -%}
+            <li><a class="site-footer__link" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">{{ 'footer.whatsapp_label' | t }}<span class="visually-hidden"> {{ 'general.opens_new_tab' | t }}</span></a></li>
+          {%- endif -%}
+          {%- if settings.service_area != blank -%}
+            <li class="site-footer__plain"><span class="visually-hidden">{{ 'footer.area_label' | t }}: </span>{{ settings.service_area }}</li>
+          {%- endif -%}
+        </ul>
+        {%- if has_social -%}
+          <ul class="site-footer__social" role="list" aria-label="{{ 'footer.social' | t }}">
+            {%- assign social_keys = 'social_instagram,social_facebook,social_youtube,social_tiktok,social_linkedin,social_x' | split: ',' -%}{%- for key in social_keys -%}
+              {%- if settings[key] != blank -%}
+                {%- assign nm = key | remove: 'social_' -%}
+                {%- assign ic = nm | append: '-logo' -%}
+                <li><a href="{{ settings[key] }}" target="_blank" rel="noopener" class="site-footer__soc">{% render 'icon', name: ic %}<span class="visually-hidden">{{ nm | capitalize }} {{ 'general.opens_new_tab' | t }}</span></a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+      {%- endif -%}
+
+      <div class="site-footer__cta">
+        {%- if section.settings.shop_label != blank -%}
+          {%- render 'shop-link', label: section.settings.shop_label, url: settings.shop_all_url, sheen: 3.5 -%}
+          {%- if section.settings.shop_note != blank -%}<p class="shop-note">{{ section.settings.shop_note }}</p>{%- endif -%}
+        {%- endif -%}
+        <button type="button" class="to-top" data-to-top>
+          <span class="to-top__ring" aria-hidden="true"><span class="to-top__dot"></span></span>
+          {%- render 'icon', name: 'arrow-up', class: 'to-top__icon' -%}
+          <span class="visually-hidden">{{ 'footer.back_to_top' | t }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="site-footer__legal" data-reveal="fade">
+      {%- if settings.footer_notice != blank -%}<p class="site-footer__notice">{{ settings.footer_notice | escape }}</p>{%- endif -%}
+      {%- if settings.show_disclosure and settings.disclosure_text != blank -%}<p class="site-footer__notice">{{ settings.disclosure_text | escape }}</p>{%- endif -%}
+      <div class="site-footer__bottom">
+        <p>&copy; {{ 'now' | date: '%Y' }} {{ settings.legal_name | default: shop.name }}. {{ 'footer.rights' | t }}</p>
+        <a class="site-footer__link" href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">{{ 'footer.privacy' | t }}</a>
+        {%- if shop.terms_of_service -%}<a class="site-footer__link" href="{{ shop.terms_of_service.url }}">{{ shop.terms_of_service.title }}</a>{%- endif -%}
+      </div>
+      {%- if section.settings.credit_name != blank -%}
+        <p class="site-footer__credit">{{ section.settings.credit_text }} {% if section.settings.credit_url != blank %}<a class="link" href="{{ section.settings.credit_url }}" target="_blank" rel="noopener">{{ section.settings.credit_name }}<span class="visually-hidden"> {{ 'general.opens_new_tab' | t }}</span></a>{% else %}{{ section.settings.credit_name }}{% endif %}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "div",
+  "class": "section-footer",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Quick links menu", "default": "footer" },
+    { "type": "textarea", "id": "about", "label": "About text", "default": "Incredible Energy makes it easier to discover LifeWave products, learn about wearable wellness technology, and explore an informed approach to personal well-being." },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Unlock Your Potential. Embrace Lifelong Wellness." },
+    { "type": "text", "id": "shop_label", "label": "Shop button label", "default": "Shop LifeWave Products" },
+    { "type": "text", "id": "shop_note", "label": "Purchase note", "default": "Orders are completed on LifeWave's website." },
+    { "type": "header", "content": "Website credit" },
+    { "type": "text", "id": "credit_text", "label": "Credit text", "default": "Website by" },
+    { "type": "text", "id": "credit_name", "label": "Credit name", "default": "Photon Motion" },
+    { "type": "text", "id": "credit_url", "label": "Credit link", "default": "https://www.photonmotion.com/" }
+  ],
+  "presets": [{ "name": "Footer" }],
+  "enabled_on": { "groups": ["footer"] }
+}
+{% endschema %}

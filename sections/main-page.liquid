@@ -1,0 +1,19 @@
+{{ 'section-utility.css' | asset_url | stylesheet_tag }}
+<section class="mpage sec theme-pearl" aria-labelledby="H-{{ section.id }}">
+  {%- render 'ambient-bg', variants: 'mesh', tone: 'light', uid: section.id -%}
+  <div class="sec__inner container--narrow">
+    <h1 id="H-{{ section.id }}" class="mpage__title dawn">{%- render 'split-words', text: page.title -%}</h1>
+    {%- if page.content != blank -%}
+      <div class="mpage__body rte dawn-item" style="--di: 1">{{ page.content }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page content",
+  "tag": "div",
+  "class": "section-main-page",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "hero": { "type": "hero-home", "settings": {} },
+    "redefining": {
+      "type": "statement",
+      "blocks": {
+        "c1": { "type": "chip", "settings": { "label": "Movement", "icon": "person-simple-walk", "anim": "bob" } },
+        "c2": { "type": "chip", "settings": { "label": "Nutrition", "icon": "bowl-food", "anim": "breathe" } },
+        "c3": { "type": "chip", "settings": { "label": "Hydration", "icon": "drop", "anim": "ripple" } },
+        "c4": { "type": "chip", "settings": { "label": "Rest", "icon": "moon-stars", "anim": "breathe twinkle" } },
+        "c5": { "type": "chip", "settings": { "label": "Personal care", "icon": "hand-heart", "anim": "pulse" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5"],
+      "settings": { "surface": "pearl", "divider": false }
+    },
+    "possibilities": {
+      "type": "possibilities-cards",
+      "blocks": {
+        "p1": { "type": "card", "settings": { "title": "Energy and performance", "text": "Explore products marketed for people interested in daily energy and active lifestyles.", "icon": "lightning", "anim": "sweep" } },
+        "p2": { "type": "card", "settings": { "title": "Rest and recovery", "text": "Learn about wellness options intended to complement routines centred on rest and personal care.", "icon": "moon-stars", "anim": "breathe twinkle" } },
+        "p3": { "type": "card", "settings": { "title": "Vitality and healthy aging", "text": "Discover product information that reflects your changing interests and priorities throughout life.", "icon": "plant", "anim": "grow" } },
+        "p4": { "type": "card", "settings": { "title": "Resilience and balance", "text": "Make space for a well-rounded, sustainable approach to personal wellness.", "icon": "scales", "anim": "tilt" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4"],
+      "settings": { "surface": "night", "heading": "Discover the Possibilities", "grad_phrase": "Possibilities", "seed_offset": 2 }
+    },
+    "hpt": {
+      "type": "hpt-panels",
+      "blocks": {
+        "w": { "type": "panel", "settings": { "title": "Wearable wellness technology", "text": "Start with a convenient introduction to LifeWave's wearable patch category. Browse current product information, intended uses and manufacturer instructions to understand what each product is designed for.", "shop_label": "Explore Wearable Products", "shop_url": "https://www.lifewave.com/WiseYouth/store/products/pc-27ba661c-c897-43ed-aba7-1bc658731d1e", "art": "wearables" } },
+        "n": { "type": "panel", "settings": { "title": "Nutritional solutions", "text": "Discover products within the LifeWave nutrition category and consider how they fit alongside your existing diet and routine. Review labels, ingredients and applicable precautions before making a selection.", "shop_label": "Explore Nutritional Solutions", "shop_url": "https://www.lifewave.com/WiseYouth/store/products/pc-07313368-0a60-42e3-b1e1-b5dea0c6fdb9", "art": "nutrition" } },
+        "h": { "type": "panel", "settings": { "title": "Hydration solutions", "text": "Learn about LifeWave's hydration-related product offerings and their place in the wider wellness portfolio. Visit the storefront for the current range and availability.", "shop_label": "Explore Hydration Solutions", "shop_url": "https://www.lifewave.com/WiseYouth/store/products/pc-864793ea-d13f-41e5-9652-1d69f95d0664", "art": "hydration" } },
+        "s": { "type": "panel", "settings": { "title": "Performance skincare", "text": "Explore personal care innovations developed for people interested in skincare and everyday wellness. Review the product details and directions to find out more.", "shop_label": "Explore Skincare Products", "shop_url": "https://www.lifewave.com/WiseYouth/store/products/pc-dea89722-4658-4dc3-9bbb-53d0a579dbd8", "art": "skincare" } }
+      },
+      "block_order": ["w", "n", "h", "s"],
+      "settings": { "surface": "lilac" }
+    },
+    "stages": { "type": "life-stages", "settings": {} },
+    "start": { "type": "start-here", "settings": {} },
+    "journey": {
+      "type": "cta-band",
+      "settings": { "background": "shift-mark", "icon": "sparkle", "heading": "Your Wellness Journey Starts Here", "text": "Discover the products, review their intended uses and take the next step when you are ready.", "shop_label": "Visit the Incredible Energy LifeWave Storefront", "shop_first": true, "note": "Orders are completed on LifeWave's website." }
+    }
+  },
+  "order": ["hero", "redefining", "possibilities", "hpt", "stages", "start", "journey"]
+}

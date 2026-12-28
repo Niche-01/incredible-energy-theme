@@ -1,0 +1,176 @@
+{{ 'section-split-feature.css' | asset_url | stylesheet_tag }}
+{{ 'art.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign tone = 'light'
+  if s.surface == 'night'
+    assign tone = 'dark'
+  endif
+  case s.ambient
+    when 'grain'
+      assign amb = 'aurora grain'
+    when 'mesh'
+      assign amb = 'mesh'
+    else
+      assign amb = 'waves'
+  endcase
+  comment
+    A patch section without a product photo is one centred column with an icon
+  endcomment
+  assign visual = s.visual
+  if visual == 'patch' and s.image == blank
+    assign visual = 'patch-icon'
+  endif
+  assign has_chips = false
+  for b in section.blocks
+    if b.type == 'chip'
+      assign has_chips = true
+    endif
+  endfor
+-%}
+<section class="sf sec theme-{{ s.surface }} sf--{{ s.layout }} sf--v-{{ visual }}{% if s.reverse %} sf--reverse{% endif %}"
+  {% if s.anchor != blank %}id="{{ s.anchor | handleize }}"{% endif %}
+  aria-labelledby="H-{{ section.id }}">
+  {%- if tone == 'dark' -%}
+    {%- render 'ambient-bg', variants: amb, uid: section.id -%}
+  {%- else -%}
+    {%- render 'ambient-bg', variants: amb, tone: 'light', uid: section.id -%}
+  {%- endif -%}
+
+  <div class="sec__inner container sf__grid">
+    <div class="sf__copy">
+      {%- if visual == 'globe' or visual == 'compass' or visual == 'patch-icon' or visual == 'light' -%}
+        {%- if visual == 'patch-icon' -%}
+          {%- render 'icon-animated', icon: 'hexagon', anim: 'breathe', seed: 41, size: '64px' -%}
+        {%- elsif visual == 'light' -%}
+          {%- render 'icon-animated', icon: 'wave-sine', anim: 'breathe', seed: 37, size: '64px' -%}
+        {%- elsif visual == 'globe' -%}
+          {%- render 'icon-animated', icon: 'globe', anim: 'spin pulse', seed: 43, size: '64px' -%}
+        {%- else -%}
+          {%- render 'icon-animated', icon: 'compass', anim: 'sway ray', seed: 47, size: '64px' -%}
+        {%- endif -%}
+      {%- endif -%}
+      <h2 id="H-{{ section.id }}" class="sec-title" data-split>{%- render 'split-words', text: s.heading, grad: s.grad_phrase -%}</h2>
+      <div class="sf__body sec-body" data-stagger style="--stagger: 100ms">
+        {%- if s.text_1 != blank -%}<p class="sf__p">{{ s.text_1 }}</p>{%- endif -%}
+        {%- if s.text_2 != blank and visual != 'patch-icon' -%}<p class="sf__p">{{ s.text_2 }}</p>{%- endif -%}
+      </div>
+      {%- if s.text_2 != blank and visual == 'patch-icon' -%}
+        <div class="sf__note" data-reveal style="--d: 120ms">
+          {%- render 'icon', name: 'info', class: 'sf__note-ico' -%}
+          <p>{{ s.text_2 }}</p>
+        </div>
+      {%- endif -%}
+      {%- if has_chips -%}
+        <div class="sf__chips" aria-label="{{ s.chips_label | escape }}" role="group">
+          <ul class="sf__chip-track" role="list" data-stagger style="--stagger: 120ms">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'chip' -%}
+                {%- assign sd = forloop.index | times: 5 | plus: 50 -%}
+                <li class="sf__chip-item" style="--ci: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
+                  <span class="chip ai-host">
+                    {%- render 'icon-animated', icon: block.settings.icon, anim: block.settings.anim, seed: sd, size: '40px' -%}
+                    <span>{{ block.settings.label }}</span>
+                  </span>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+      {%- if s.shop_label != blank or s.link_label != blank -%}
+        <div class="btn-row sf__ctas" data-reveal style="--d: 160ms">
+          {%- assign shop_to = s.shop_url | default: settings.shop_all_url -%}
+          {%- if s.shop_label != blank -%}{%- render 'shop-link', label: s.shop_label, url: shop_to, sheen: 2.4 -%}{%- endif -%}
+          {%- if s.link_label != blank -%}
+            {%- if s.link_external -%}
+              {%- render 'button', label: s.link_label, url: s.link_url, style: 'ghost', external: true -%}
+            {%- else -%}
+              {%- render 'button', label: s.link_label, url: s.link_url, style: 'ghost' -%}
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+        {%- if s.show_disclosure -%}<div data-reveal="fade" style="--d: 260ms">{%- render 'disclosure' -%}</div>{%- endif -%}
+      {%- endif -%}
+    </div>
+
+    {%- unless visual == 'none' or visual == 'globe' or visual == 'compass' or visual == 'patch-icon' or visual == 'light' -%}
+      <div class="sf__visual" data-reveal="scale">
+        {%- case visual -%}
+          {%- when 'patch' -%}
+            {%- render 'responsive-image', image: s.image, alt: s.image_alt, max: 900, sizes: '(min-width: 900px) 40vw, 80vw', class: 'sf__photo' -%}
+          {%- when 'podcast' -%}
+            <div class="podcast" aria-hidden="true">
+              <div class="podcast__mic">
+                <span class="podcast__ring"></span><span class="podcast__ring"></span><span class="podcast__ring"></span>
+                {%- render 'icon', name: 'microphone', class: 'podcast__mic-ico' -%}
+              </div>
+              <div class="podcast__eq">
+                {%- for i in (1..14) -%}
+                  {%- assign d = i | times: 37 | modulo: 12 | divided_by: 10.0 | plus: 1.6 -%}
+                  {%- assign dl = i | times: 53 | modulo: 20 | divided_by: 10.0 -%}
+                  <span style="--eq-d: {{ d }}s; --eq-del: -{{ dl }}s;"></span>
+                {%- endfor -%}
+              </div>
+            </div>
+        {%- endcase -%}
+      </div>
+    {%- endunless -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Split feature",
+  "tag": "div",
+  "class": "section-split-feature",
+  "settings": [
+    { "type": "select", "id": "surface", "label": "Surface", "default": "pearl", "options": [ { "value": "pearl", "label": "Pearl" }, { "value": "lilac", "label": "Lilac" }, { "value": "night", "label": "Night band" } ] },
+    { "type": "select", "id": "ambient", "label": "Moving background", "default": "waves", "options": [
+      { "value": "waves", "label": "Light waves" }, { "value": "mesh", "label": "Gradient mesh" },
+      { "value": "grain", "label": "Aurora + film grain (night)" }
+    ] },
+    { "type": "select", "id": "layout", "label": "Layout", "default": "split", "options": [ { "value": "split", "label": "Copy beside visual" }, { "value": "slim", "label": "Slim band" } ] },
+    { "type": "checkbox", "id": "reverse", "label": "Visual on the left", "default": false },
+    { "type": "text", "id": "anchor", "label": "Anchor id", "info": "Lets other pages link to this section, e.g. x39 for /pages/lifewavehealth#x39." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Section heading" },
+    { "type": "text", "id": "grad_phrase", "label": "Gradient word or phrase" },
+    { "type": "textarea", "id": "text_1", "label": "Paragraph 1" },
+    { "type": "textarea", "id": "text_2", "label": "Paragraph 2" },
+    { "type": "text", "id": "shop_label", "label": "Shop button label", "info": "Links to the LifeWave storefront. Leave empty for none." },
+    { "type": "text", "id": "shop_url", "label": "Shop button link", "info": "Optional LifeWave page for this button. The link must keep the WiseYouth referral, or the order is not credited. Empty: uses the all products URL in Theme settings > Commerce." },
+    { "type": "text", "id": "link_label", "label": "Other button label" },
+    { "type": "text", "id": "link_url", "label": "Other button link" },
+    { "type": "checkbox", "id": "show_disclosure", "label": "Show relationship disclosure under the buttons", "default": false },
+    { "type": "checkbox", "id": "link_external", "label": "Other button opens a third-party site in a new tab", "default": false },
+    { "type": "header", "content": "Visual" },
+    { "type": "select", "id": "visual", "label": "Visual", "default": "none", "options": [
+      { "value": "none", "label": "None" }, { "value": "light", "label": "Light wave icon" },
+      { "value": "patch", "label": "Patch icon (or product image)" }, { "value": "podcast", "label": "Podcast equalizer + microphone" },
+      { "value": "globe", "label": "Rotating globe icon" }, { "value": "compass", "label": "Compass icon" }
+    ] },
+    { "type": "image_picker", "id": "image", "label": "Product image (optional)", "info": "Authorized product image only, up to 900px wide." },
+    { "type": "text", "id": "image_alt", "label": "Image description (alt text)" },
+    { "type": "text", "id": "chips_label", "label": "Chip group label (screen readers)", "default": "Product categories" }
+  ],
+  "blocks": [
+    {
+      "type": "chip",
+      "name": "Category chip",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Nutrition" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "bowl-food", "options": [
+          { "value": "bowl-food", "label": "Nutrition" }, { "value": "drop", "label": "Hydration" }, { "value": "flower-lotus", "label": "Skincare" },
+          { "value": "leaf", "label": "Leaf" }, { "value": "pill", "label": "Capsule" }, { "value": "hexagon", "label": "Patch" }
+        ] },
+        { "type": "select", "id": "anim", "label": "Icon motion", "default": "breathe", "options": [
+          { "value": "breathe", "label": "Breathe" }, { "value": "ripple", "label": "Ripple" }, { "value": "breathe twinkle", "label": "Twinkle" },
+          { "value": "bob", "label": "Bob" }, { "value": "orbit", "label": "Orbit" }
+        ] }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Split feature" }],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

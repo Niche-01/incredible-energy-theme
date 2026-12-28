@@ -1,0 +1,56 @@
+{{ 'section-about.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="story sec theme-lilac" aria-labelledby="H-{{ section.id }}" data-scrub-host>
+  {%- render 'ambient-bg', variants: 'waves', tone: 'light', uid: section.id -%}
+  <div class="sec__inner container story__grid">
+    <div class="story__copy">
+      {%- render 'icon-animated', icon: 'file-text', anim: 'breathe twinkle', seed: 91, size: '64px' -%}
+      <h2 id="H-{{ section.id }}" class="sec-title" data-split>{%- render 'split-words', text: s.heading, grad: s.grad_phrase -%}</h2>
+      {%- if s.text_1 != blank -%}<p class="story__lead" data-reveal>{{ s.text_1 }}</p>{%- endif -%}
+    </div>
+    <div class="story__line-wrap">
+      <div class="story__rail" aria-hidden="true">
+        <span class="story__line" data-scrub-line="y"></span>
+        <span class="story__glow"></span>
+      </div>
+      <dl class="story__figures">
+        {%- if s.fig_1 != blank -%}
+          <div class="story__fig" data-step data-reveal>
+            <dt class="story__fig-label">{{ s.fig_1_label }}</dt>
+            <dd class="story__num" data-count="{{ s.fig_1 }}" data-count-from="{{ s.fig_1_from }}">{{ s.fig_1 }}</dd>
+          </div>
+        {%- endif -%}
+        {%- if s.fig_2 != blank -%}
+          <div class="story__fig" data-step data-reveal style="--d: 120ms">
+            <dt class="story__fig-label">{{ s.fig_2_label }}</dt>
+            <dd class="story__num" data-count="{{ s.fig_2 }}" data-count-suffix="{{ s.fig_2_suffix }}">{{ s.fig_2 }}{{ s.fig_2_suffix }}</dd>
+          </div>
+        {%- endif -%}
+      </dl>
+      {%- if s.text_2 != blank -%}<p class="story__disclaimer" data-reveal="fade" style="--d: 300ms">{{ s.text_2 }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Story timeline",
+  "tag": "div",
+  "class": "section-story",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The Story Behind LifeWave" },
+    { "type": "text", "id": "grad_phrase", "label": "Gradient word or phrase", "default": "LifeWave" },
+    { "type": "textarea", "id": "text_1", "label": "Paragraph 1", "default": "LifeWave was established in 2004 by David Schmidt. Its technology and product development centre on the wellness sector, including externally worn patches. The company reports a worldwide patent portfolio exceeding 200 patents." },
+    { "type": "textarea", "id": "text_2", "label": "Paragraph 2 (stays beside the figures)", "default": "Incredible Energy introduces this product portfolio to individuals who are interested in learning about the company's approach and products. Patent counts and product-development history are not evidence of clinical benefit." },
+    { "type": "header", "content": "Figures (only numbers stated in the copy)" },
+    { "type": "text", "id": "fig_1", "label": "Figure 1", "default": "2004" },
+    { "type": "text", "id": "fig_1_label", "label": "Figure 1 label", "default": "LifeWave established" },
+    { "type": "text", "id": "fig_1_from", "label": "Figure 1 count starts at", "default": "1990" },
+    { "type": "text", "id": "fig_2", "label": "Figure 2", "default": "200" },
+    { "type": "text", "id": "fig_2_suffix", "label": "Figure 2 suffix", "default": "+" },
+    { "type": "text", "id": "fig_2_label", "label": "Figure 2 label", "default": "patents reported by LifeWave" }
+  ],
+  "presets": [{ "name": "Story timeline" }],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

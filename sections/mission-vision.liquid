@@ -1,0 +1,36 @@
+{{ 'section-about.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="mv sec theme-pearl" aria-label="{{ s.label | escape }}">
+  {%- render 'ambient-bg', variants: 'mesh', tone: 'light', uid: section.id -%}
+  <div class="sec__inner container mv__grid">
+    <article class="card card--glass card--sweep mv__card ai-host" data-reveal="left" data-tilt>
+      <span class="card__glow" aria-hidden="true"></span>
+      {%- render 'icon-animated', icon: 'target', anim: 'ray pulse', seed: 81, size: '72px' -%}
+      <h2 class="mv__title">{{ s.mission_heading }}</h2>
+      <p class="mv__text">{{ s.mission_text }}</p>
+    </article>
+    <article class="card card--glass card--sweep mv__card ai-host" data-reveal="right" style="--d: 120ms" data-tilt>
+      <span class="card__glow" aria-hidden="true"></span>
+      {%- render 'icon-animated', icon: 'sun-horizon', anim: 'bob ray', seed: 86, size: '72px' -%}
+      <h2 class="mv__title">{{ s.vision_heading }}</h2>
+      <p class="mv__text">{{ s.vision_text }}</p>
+    </article>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Mission and vision",
+  "tag": "div",
+  "class": "section-mission-vision",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Section label (screen readers)", "default": "Mission and vision" },
+    { "type": "text", "id": "mission_heading", "label": "Mission heading", "default": "Our Mission" },
+    { "type": "textarea", "id": "mission_text", "label": "Mission text", "default": "To make wellness innovation more accessible by connecting individuals with LifeWave product education, useful resources and a straightforward path to explore the manufacturer's current offerings." },
+    { "type": "text", "id": "vision_heading", "label": "Vision heading", "default": "Our Vision" },
+    { "type": "textarea", "id": "vision_text", "label": "Vision text", "default": "A future in which people feel confident asking questions, making informed choices and pursuing their individual wellness interests at every stage of adult life." }
+  ],
+  "presets": [{ "name": "Mission and vision" }],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

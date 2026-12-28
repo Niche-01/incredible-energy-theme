@@ -1,0 +1,15 @@
+/* Home S6: a calm centred panel over a soft mesh: the question mark morphs to
+   a star (6s), heading, text and two links. Panel lifts on hover. */
+.start__panel {
+  position: relative; max-width: 880px; margin-inline: auto; text-align: center;
+  display: grid; justify-items: center; gap: var(--s-3);
+  padding: clamp(32px, 5vw, 64px) clamp(20px, 5vw, 72px);
+  border-radius: calc(var(--radius-lg) + 8px);
+  background: rgba(var(--white-rgb), .72); border: 1px solid var(--line-light); box-shadow: var(--shadow-soft);
+  transition: box-shadow var(--dur-base) var(--ease-lux), transform var(--dur-base) var(--ease-lux), border-color var(--dur-base);
+}
+.start__panel::before { content: ""; position: absolute; left: 50%; top: -1px; width: 96px; height: 3px; margin-left: -48px; border-radius: 3px; background: var(--grad-energy); }
+.start__panel:hover { transform: translate3d(0, -3px, 0); box-shadow: var(--shadow-glow); border-color: rgba(var(--violet-rgb), .3); }
+.start__p { color: var(--slate); font-size: var(--fs-lead); line-height: 1.6; max-width: 62ch; }
+.start__ctas { justify-content: center; margin-top: var(--s-1); }
+@media (prefers-reduced-motion: reduce) { .start__panel { transition: none; } }

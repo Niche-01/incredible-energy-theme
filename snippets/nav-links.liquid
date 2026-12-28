@@ -1,0 +1,19 @@
+{%- comment -%}
+  Primary navigation links from a Shopify menu, with a fallback to the four
+  core pages if the menu has not been created yet.
+  Params: menu (handle), cls (link class), mode ('header' | 'drawer' | 'footer')
+{%- endcomment -%}
+{%- assign m = linklists[menu] -%}
+{%- if m and m.links.size > 0 -%}
+  {%- for link in m.links -%}
+    {%- assign is_current = false -%}
+    {%- if link.current or link.url == request.path -%}{%- assign is_current = true -%}{%- endif -%}
+    <li style="--i: {{ forloop.index0 }}"><a class="{{ cls }}" href="{{ link.url }}"{% if is_current %} aria-current="page"{% endif %}>{% if mode == 'drawer' %}<span>{{ link.title }}</span>{% render 'icon', name: 'arrow-right', class: 'drawer__arrow' %}{% else %}{{ link.title }}{% endif %}</a></li>
+  {%- endfor -%}
+{%- else -%}
+  {%- assign urls = '/,/pages/about,/pages/contact,/pages/lifewavehealth' | split: ',' -%}
+  {%- for u in urls -%}
+    {%- assign key = 'nav.fallback_' | append: forloop.index -%}
+    <li style="--i: {{ forloop.index0 }}"><a class="{{ cls }}" href="{{ u }}"{% if request.path == u %} aria-current="page"{% endif %}>{% if mode == 'drawer' %}<span>{{ key | t }}</span>{% render 'icon', name: 'arrow-right', class: 'drawer__arrow' %}{% else %}{{ key | t }}{% endif %}</a></li>
+  {%- endfor -%}
+{%- endif -%}

@@ -1,0 +1,65 @@
+{%- comment -%}
+  Optional testimonials. A block is shown only when it has a quote, a first
+  name and the permission box ticked; with none, the section renders nothing.
+  Never write quotes for people. No review or rating structured data.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign shown = 0
+  for block in section.blocks
+    if block.settings.permission and block.settings.quote != blank and block.settings.first_name != blank
+      assign shown = shown | plus: 1
+    endif
+  endfor
+-%}
+{%- if shown > 0 -%}
+{{ 'section-testimonials.css' | asset_url | stylesheet_tag }}
+<section class="tst sec theme-{{ s.surface }}" {% if s.heading != blank %}aria-labelledby="H-{{ section.id }}"{% else %}aria-label="{{ 'testimonials.label' | t }}"{% endif %}>
+  {%- render 'ambient-bg', variants: 'mesh', tone: 'light', uid: section.id -%}
+  <div class="sec__inner container">
+    <div class="sec-head sec-head--center">
+      {%- render 'icon-animated', icon: 'chat-circle-dots', anim: 'breathe', seed: 83, size: '60px' -%}
+      {%- if s.heading != blank -%}<h2 id="H-{{ section.id }}" class="sec-title" data-split>{%- render 'split-words', text: s.heading -%}</h2>{%- endif -%}
+    </div>
+    <ul class="tst__list" role="list" data-stagger style="--stagger: 110ms">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.permission and block.settings.quote != blank and block.settings.first_name != blank -%}
+          <li class="tst__item" {{ block.shopify_attributes }}>
+            <figure class="tst__card">
+              <blockquote class="tst__quote"><p>{{ block.settings.quote | escape }}</p></blockquote>
+              <figcaption class="tst__name">{{ block.settings.first_name | escape }}</figcaption>
+            </figure>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+    <p class="tst__note" data-reveal="fade">Individual experiences may vary.</p>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "div",
+  "class": "section-testimonials",
+  "settings": [
+    { "type": "paragraph", "content": "Hidden until at least one testimonial has a quote, a first name and the permission box ticked. Use only real, supplied words. The line \"Individual experiences may vary.\" is always shown underneath." },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "select", "id": "surface", "label": "Surface", "default": "pearl", "options": [ { "value": "pearl", "label": "Pearl" }, { "value": "lilac", "label": "Lilac" } ] }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote", "info": "Exactly as the person gave it. No medical or earnings claims." },
+        { "type": "text", "id": "first_name", "label": "First name" },
+        { "type": "checkbox", "id": "permission", "label": "This person gave written permission to publish the quote", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Testimonials", "blocks": [{ "type": "testimonial" }] }],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

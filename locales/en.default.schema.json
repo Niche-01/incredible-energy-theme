@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "common": {
+      "heading": "Heading",
+      "text": "Text",
+      "button_label": "Button label",
+      "button_link": "Button link"
+    }
+  }
+}

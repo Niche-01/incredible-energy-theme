@@ -1,0 +1,125 @@
+/* Ambient background library (spec §6.5), rendered by snippets/ambient-bg.liquid.
+   CSS only, transform/opacity only. Pre-blurred radial gradients, never
+   filter: blur() on large layers. Paused offscreen by ambient.js; static (the
+   gradients stay, the motion stops) under reduced motion. */
+.ambient {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  contain: strict;
+  opacity: 1; transition: opacity var(--dur-slow) var(--ease-lux);
+}
+.ambient.is-paused *, .ambient.is-paused *::before, .ambient.is-paused *::after,
+html.is-hidden .ambient *, html.is-hidden .ambient *::before { animation-play-state: paused !important; }
+
+/* ---- aurora: three drifting glow blobs (dark bands, heroes) ---- */
+.amb-aurora__blob {
+  position: absolute; border-radius: 50%;
+  width: 70vmax; height: 70vmax; max-width: 1400px; max-height: 1400px;
+  will-change: transform;
+}
+.amb-aurora__blob--a { left: -18%; top: -30%; background: radial-gradient(closest-side, rgba(var(--violet-rgb), .55), rgba(var(--violet-rgb), .16) 55%, transparent 100%); animation: aur-a 22s var(--ease-soft) infinite alternate; }
+.amb-aurora__blob--b { right: -22%; top: 5%; background: radial-gradient(closest-side, rgba(var(--fuchsia-rgb), .34), rgba(var(--fuchsia-rgb), .1) 55%, transparent 100%); animation: aur-b 28s var(--ease-soft) infinite alternate; }
+.amb-aurora__blob--c { left: 18%; bottom: -45%; background: radial-gradient(closest-side, rgba(var(--orchid-rgb), .26), rgba(var(--orchid-rgb), .07) 55%, transparent 100%); animation: aur-c 34s var(--ease-soft) infinite alternate; }
+.ambient--soft .amb-aurora__blob { opacity: .6; }
+.ambient--light .amb-aurora__blob--a { background: radial-gradient(closest-side, rgba(var(--orchid-rgb), .55), transparent 100%); }
+.ambient--light .amb-aurora__blob--b { background: radial-gradient(closest-side, rgba(var(--rose-rgb), .22), transparent 100%); }
+.ambient--light .amb-aurora__blob--c { background: radial-gradient(closest-side, rgba(var(--violet-rgb), .14), transparent 100%); }
+@keyframes aur-a { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(12%, 10%, 0) rotate(25deg); } }
+@keyframes aur-b { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(-14%, 12%, 0) rotate(-30deg); } }
+@keyframes aur-c { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(10%, -16%, 0) rotate(20deg); } }
+
+/* ---- mesh: two low-opacity blobs (light sections) ---- */
+.amb-mesh__blob { position: absolute; border-radius: 50%; width: 60vmax; height: 60vmax; max-width: 1100px; max-height: 1100px; }
+.amb-mesh__blob--a { left: -20%; top: -25%; background: radial-gradient(closest-side, rgba(var(--orchid-rgb), .5), transparent 100%); opacity: .7; animation: mesh-a 20s var(--ease-soft) infinite alternate; }
+.amb-mesh__blob--b { right: -20%; bottom: -30%; background: radial-gradient(closest-side, rgba(var(--rose-rgb), .22), transparent 100%); animation: mesh-b 28s var(--ease-soft) infinite alternate; }
+@keyframes mesh-a { to { transform: translate3d(16%, 14%, 0) scale(1.1); } }
+@keyframes mesh-b { to { transform: translate3d(-14%, -10%, 0) scale(.92); } }
+
+/* ---- photons: tiny glowing dots rising and twinkling (dark bands) ---- */
+.amb-ph {
+  position: absolute; left: var(--x); top: var(--y);
+  width: var(--s, 3px); height: var(--s, 3px); border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 0 6px 1px rgba(var(--orchid-rgb), .9), 0 0 14px 3px rgba(var(--fuchsia-rgb), .35);
+  opacity: 0;
+  animation: ph-rise var(--dur, 12s) linear var(--del, 0s) infinite;
+}
+.ambient--light .amb-ph { background: var(--fuchsia-500); box-shadow: 0 0 8px 2px rgba(var(--fuchsia-rgb), .4); }
+@keyframes ph-rise {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(.6); }
+  15% { opacity: .9; }
+  50% { opacity: .35; transform: translate3d(8px, -22vh, 0) scale(1); }
+  70% { opacity: .85; }
+  100% { opacity: 0; transform: translate3d(-6px, -44vh, 0) scale(.7); }
+}
+
+/* ---- waves: three flowing sine lines (light sections about light/technology) ---- */
+.amb-waves { position: absolute; left: 0; right: 0; top: 50%; height: 60%; transform: translateY(-50%); }
+.amb-waves svg { position: absolute; left: 0; width: 200%; height: 100%; overflow: visible; }
+.amb-waves path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.amb-waves__a { top: -10%; opacity: .14; animation: wave-flow 16s linear infinite; }
+.amb-waves__b { top: 8%; opacity: .1; animation: wave-flow 21s linear infinite reverse; }
+.amb-waves__c { top: 26%; opacity: .12; animation: wave-flow 27s linear infinite; }
+.theme-night .amb-waves__a, .theme-night .amb-waves__b, .theme-night .amb-waves__c { opacity: .2; }
+@keyframes wave-flow { to { transform: translate3d(-50%, 0, 0); } }
+
+/* ---- rays: slowly rotating conic ray halo, masked to a circle ---- */
+.amb-rays {
+  position: absolute; left: var(--rx, 50%); top: var(--ry, 50%);
+  width: var(--rs, 900px); aspect-ratio: 1; margin: calc(var(--rs, 900px) / -2) 0 0 calc(var(--rs, 900px) / -2);
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(var(--orchid-rgb), .3) 0deg 1.4deg, transparent 1.4deg 9deg);
+  -webkit-mask: radial-gradient(closest-side, black 12%, rgba(0, 0, 0, .55) 45%, transparent 100%);
+  mask: radial-gradient(closest-side, black 12%, rgba(0, 0, 0, .55) 45%, transparent 100%);
+  animation: spin 60s linear infinite;
+}
+.ambient--light .amb-rays { background: repeating-conic-gradient(from 0deg, rgba(var(--violet-rgb), .12) 0deg 1.2deg, transparent 1.2deg 9deg); }
+
+/* ---- orbits: thin elliptical rings, a photon travelling each ring ---- */
+.amb-orbits { position: absolute; left: var(--ox, 50%); top: var(--oy, 50%); width: 0; height: 0; }
+.amb-orb { position: absolute; left: 0; top: 0; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); transform: rotate(var(--tilt, -18deg)) scaleY(.36); }
+.amb-orb__ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(var(--orchid-rgb), .35); }
+.ambient--light .amb-orb__ring { border-color: rgba(var(--violet-rgb), .16); }
+.amb-orb__spin { position: absolute; inset: 0; animation: spin var(--t, 18s) linear infinite; }
+.amb-orb__planet {
+  position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+  background: var(--white); box-shadow: 0 0 14px 4px rgba(var(--fuchsia-rgb), .6);
+}
+.ambient--light .amb-orb__planet { background: var(--fuchsia-500); }
+.amb-orb--1 { --d: min(560px, 80vw); --t: 18s; --tilt: -16deg; }
+.amb-orb--2 { --d: min(820px, 120vw); --t: 26s; --tilt: 12deg; }
+.amb-orb--3 { --d: min(1120px, 160vw); --t: 40s; --tilt: -28deg; }
+.amb-orb--2 .amb-orb__spin { animation-direction: reverse; }
+.amb-orbits[data-parallax-layer] { transition: translate 1.2s var(--ease-lux); translate: var(--px, 0px) var(--py, 0px); }
+
+/* ---- grain: fine noise + slow diagonal sheen (over photos) ---- */
+.amb-grain { position: absolute; inset: -50%; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(4) infinite;
+}
+.amb-sheen { position: absolute; inset: -20%; background: linear-gradient(115deg, transparent 40%, rgba(var(--white-rgb), .08) 50%, transparent 60%); animation: sheen-drift 14s var(--ease-soft) infinite; }
+@keyframes grain { 0% { transform: translate3d(0, 0, 0); } 25% { transform: translate3d(-4%, 3%, 0); } 50% { transform: translate3d(3%, -4%, 0); } 75% { transform: translate3d(-2%, -2%, 0); } }
+@keyframes sheen-drift { from { transform: translate3d(-40%, 0, 0); } to { transform: translate3d(40%, 0, 0); } }
+
+/* ---- gradient shift (CTA bands): two energy depths crossfading over 12s ---- */
+.amb-shift { position: absolute; inset: 0; background: var(--grad-cta-a); }
+.amb-shift::after { content: ""; position: absolute; inset: 0; background: var(--grad-cta-b); animation: shift-x 12s var(--ease-soft) infinite alternate; }
+@keyframes shift-x { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- mark watermark: oversized rotating mark at 4-6% ---- */
+.amb-mark { position: absolute; right: var(--mx, -12%); top: 50%; width: min(1100px, 120vw); aspect-ratio: 1; margin-top: calc(min(1100px, 120vw) / -2); opacity: var(--mo, .05); animation: spin 120s linear infinite; }
+.amb-mark svg { width: 100%; height: 100%; }
+
+@media (forced-colors: active) { .ambient { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ambient *, .ambient *::before, .ambient *::after { animation: none !important; } .amb-ph { opacity: .6; } }
+
+/* Paused while offscreen (ambient.js) or the tab is hidden */
+.is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
+html.is-hidden *, html.is-hidden *::before, html.is-hidden *::after { animation-play-state: paused !important; }
+/* Mobile / low-power: lower intensity (particles / 3) */
+@media (max-width: 768px) {
+  .amb-ph:not(:nth-of-type(3n+1)), .amb-ph:nth-of-type(n+23) { display: none; } /* 8 at most */
+  .amb-waves__b, .amb-waves__c { animation: none; } /* one line travels, two rest */
+  .amb-aurora__blob--c { animation: none; } /* two moving blobs per section */
+}
+html.calm .amb-ph:not(:nth-child(3n+1)) { display: none; }
+html.calm { --dur-slow: 720ms; --dur-base: 520ms; }

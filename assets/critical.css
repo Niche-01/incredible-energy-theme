@@ -1,0 +1,800 @@
+/* Incredible Energy — the one blocking stylesheet: tokens, base, components, in
+   that order (FIX-08). Part 1 is the only place colours are defined. */
+/* ==========================================================================
+   PART 1: TOKENS (was tokens.css)
+   ========================================================================== */
+/* Incredible Energy — design tokens. THE ONLY PLACE COLOUR LIVES.
+   Spec §2.2 values verbatim, sampled from the logo (brand/PALETTE.json).
+   Additions below the spec block were added here first, then used (spec §2.2). */
+:root {
+  /* Brand (sampled) */
+  --violet-900: #490971;     /* headings on light, deep bands */
+  --violet-600: #851DAE;     /* secondary headings, links on light */
+  --magenta-600: #E00B6F;    /* PRIMARY ACCENT: CTA fill, key highlights */
+  --magenta-ink: #B8085B;    /* derived: magenta TEXT on light (6.19:1 on pearl) */
+  --fuchsia-500: #E726A0;    /* gradient stop, star flare */
+  --rose-400: #E068A5;       /* gradient stop, hairlines; text only on dark */
+  --orchid-200: #EBB9E5;     /* glow, halo; text only on dark */
+
+  /* Neutrals (derived, cooled toward violet) */
+  --night-950: #0D0614;      /* darkest band / hero background */
+  --night-900: #170A24;      /* dark surface, cards on dark */
+  --ink: #1E1428;            /* body text on light (16.8:1 on pearl) */
+  --slate: #4E4459;          /* secondary text on light (8.7:1 on pearl) */
+  --mist: #B9ADC6;           /* secondary text on dark (9.4:1 on night) */
+  --lilac-050: #F3ECF8;      /* tinted light band */
+  --lilac-100: color-mix(in srgb, var(--orchid-200) 45%, var(--lilac-050));
+  --pearl: #FBF8FD;          /* page background */
+  --white: #FFFFFF;
+
+  /* RGB triplets for rgba() glows */
+  --magenta-rgb: 224, 11, 111;
+  --violet-rgb: 133, 29, 174;
+  --orchid-rgb: 235, 185, 229;
+  --fuchsia-rgb: 231, 38, 160;
+
+  /* Signature gradients (the logo's own sweep) */
+  --grad-energy: linear-gradient(115deg, var(--violet-900) 0%, var(--violet-600) 35%, var(--fuchsia-500) 70%, var(--magenta-600) 100%);
+  --grad-glow: radial-gradient(closest-side, rgba(var(--orchid-rgb), .55), rgba(var(--fuchsia-rgb), .18) 55%, transparent 100%);
+
+  /* Type */
+  --font-display: 'Urbanist', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --fs-hero: clamp(2.6rem, 7.2vw, 6.75rem);
+  --fs-h1: clamp(2.25rem, 5vw, 4.25rem);
+  --fs-h2: clamp(1.85rem, 3.6vw, 3rem);
+  --fs-h3: clamp(1.25rem, 2vw, 1.6rem);
+  --fs-body: clamp(1rem, 1.05vw, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.75rem;
+
+  /* Space (8px scale) and shape */
+  --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-6: 48px;
+  --s-8: 64px; --s-12: 96px; --s-16: 128px; --s-20: 160px;
+  --section-pad: clamp(5rem, 12vw, 10rem);
+  --container: min(1240px, 100% - 2 * clamp(1.25rem, 5vw, 3rem));
+  --radius-pill: 999px;   /* buttons, chips: echoes the logo's round forms */
+  --radius-lg: 28px;      /* cards, glass panels */
+  --radius-md: 16px;      /* inputs */
+
+  /* Motion */
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-hover: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 350ms; --dur-base: 650ms; --dur-slow: 900ms;
+
+  /* ---- Additions (added here first, then used) ---- */
+  --white-rgb: 255, 255, 255;
+  --night-rgb: 13, 6, 20;
+  --pearl-rgb: 251, 248, 253;
+  --violet-900-rgb: 73, 9, 113;
+  --rose-rgb: 224, 104, 165;
+  --ink-rgb: 30, 20, 40;
+
+  --fs-lead: clamp(1.125rem, 1.5vw, 1.35rem);   /* hero sublines */
+  --fs-mega: clamp(4rem, 14vw, 13rem);          /* outline marquee type, stat numerals */
+  --container-narrow: min(860px, 100% - 2 * clamp(1.25rem, 5vw, 3rem));
+  --header-clear: calc(clamp(8px, 1.2vw, 16px) + 62px); /* hero top to nav pill bottom */
+  --hero-gap: clamp(48px, 4vw + 24px, 96px);     /* space between nav and first hero content */
+  --header-h: 72px;                              /* pill height incl. top gap, for scroll-margin */
+  --radius-sm: 10px;
+  --tap: 48px;                                   /* minimum touch target */
+
+  /* Surfaces */
+  --glass-pearl: rgba(var(--pearl-rgb), .78);
+  --glass-dark: rgba(var(--white-rgb), .055);
+  --line-light: rgba(var(--violet-900-rgb), .12);
+  --line-dark: rgba(var(--orchid-rgb), .18);
+  --shadow-soft: 0 24px 60px -28px rgba(var(--violet-900-rgb), .35);
+  --shadow-glow: 0 0 0 1px rgba(var(--orchid-rgb), .25), 0 18px 50px -18px rgba(var(--fuchsia-rgb), .45);
+  --grad-night: radial-gradient(120% 80% at 70% 10%, var(--night-900) 0%, var(--night-950) 60%);
+  --grad-cta-a: linear-gradient(120deg, var(--violet-900) 0%, var(--violet-600) 60%, var(--fuchsia-500) 130%);
+  --grad-cta-b: linear-gradient(120deg, var(--night-900) 0%, var(--violet-900) 50%, var(--magenta-600) 120%);
+
+  /* Focus (spec §2.3) */
+  --focus-light: var(--violet-600);
+  --focus-dark: var(--orchid-200);
+
+  /* Layers */
+  --z-content: 1;
+  --z-header: 50;
+  --z-drawer: 60;
+  --z-beam: 70;
+  --z-cursor: 80;
+  --z-ignite: 90;
+  --z-skip: 100;
+}
+
+/* ==========================================================================
+   PART 2: BASE (was base.css)
+   ========================================================================== */
+/* Incredible Energy — base: reset, type, layout primitives, reveal states.
+   Colour comes only from the tokens in part 1. Mobile-first; breakpoints 600/900/1200/1600. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: auto; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--pearl);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+img, svg, video { display: block; max-width: 100%; height: auto; }
+svg { overflow: visible; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+:where(ul[role="list"], ol[role="list"]) { list-style: none; margin: 0; padding: 0; }
+:where(h1, h2, h3, h4, p, figure, blockquote, dl, dd) { margin: 0; }
+[hidden] { display: none !important; }
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4, .h1, .h2, .h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--violet-900);
+  text-wrap: balance;
+}
+h1, .h1 { font-size: var(--fs-h1); font-weight: 800; }
+h2, .h2 { font-size: var(--fs-h2); font-weight: 800; }
+h3, .h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.h-hero { font-size: var(--fs-hero); }
+p { max-width: 68ch; text-wrap: pretty; }
+.lead { font-size: var(--fs-lead); line-height: 1.55; font-weight: 500; }
+.small, small { font-size: var(--fs-small); line-height: 1.6; }
+.muted { color: var(--slate); }
+strong, b { font-weight: 700; }
+
+/* Tracked uppercase: exactly three uses sitewide (spec §2.4):
+   section eyebrows, the announcement bar, footer column titles. */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Gradient text: display headings only, one phrase per section (spec §2.3) */
+.grad-text {
+  background: var(--grad-energy);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-bottom: 0.08em;
+}
+.theme-night .grad-text, .theme-glow .grad-text {
+  background: linear-gradient(115deg, var(--orchid-200) 0%, var(--rose-400) 45%, var(--fuchsia-500) 100%);
+  -webkit-background-clip: text; background-clip: text;
+}
+@media (forced-colors: active) {
+  .grad-text { background: none; color: CanvasText; }
+}
+
+/* ---------- Layout ---------- */
+.container { width: var(--container); margin-inline: auto; }
+.container--narrow { width: var(--container-narrow); margin-inline: auto; }
+.sec {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--section-pad);
+  overflow: hidden;
+  overflow: clip;
+}
+.sec__inner { position: relative; z-index: var(--z-content); }
+.stack > * + * { margin-top: var(--s-3); }
+.stack-lg > * + * { margin-top: var(--s-4); }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+@media (max-width: 429px) {
+  .btn-row { flex-direction: column; align-items: stretch; }
+  .btn-row > .btn { width: 100%; }
+}
+
+/* Policy pages (/policies/...) are built by Shopify, not by a template: give
+   them the same space under the floating navbar as every other page. */
+.main > .shopify-policy__container { padding-block: calc(var(--header-clear) + var(--hero-gap)) var(--section-pad); }
+.main .shopify-policy__title { padding-bottom: var(--s-4); }
+
+/* ---------- Surface themes ---------- */
+.theme-pearl { background: var(--pearl); color: var(--ink); }
+.theme-lilac { background: var(--lilac-050); color: var(--ink); }
+.theme-night { background: var(--night-950); color: var(--white); }
+.theme-night :where(h1, h2, h3, h4, .h1, .h2, .h3) { color: var(--white); }
+.theme-night .muted, .theme-night p { color: var(--mist); }
+.theme-night .lead { color: var(--white); }
+.theme-glow { color: var(--white); }
+.theme-glow :where(h1, h2, h3, h4) { color: var(--white); }
+.theme-glow p { color: rgba(var(--white-rgb), .92); }
+
+/* ---------- Links ---------- */
+.link {
+  color: var(--violet-600);
+  font-weight: 600;
+  text-decoration: none;
+  background-image: var(--grad-energy);
+  background-size: 100% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  position: relative;
+}
+.link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px;
+  background: var(--grad-energy);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--dur-fast) var(--ease-lux);
+}
+.link:hover::after, .link:focus-visible::after { transform: scaleX(1); }
+.theme-night .link, .theme-glow .link { color: var(--orchid-200); }
+.rte a { color: var(--violet-600); text-underline-offset: 3px; }
+.theme-night .rte a { color: var(--orchid-200); }
+
+/* ---------- Focus (spec §2.3) ---------- */
+:focus-visible { outline: 3px solid var(--focus-light); outline-offset: 3px; border-radius: 6px; }
+.theme-night :focus-visible, .theme-glow :focus-visible, .on-dark:focus-visible { outline-color: var(--focus-dark); }
+:focus:not(:focus-visible) { outline: none; }
+
+/* ---------- Accessibility helpers ---------- */
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; top: 12px; left: 12px; z-index: var(--z-skip);
+  padding: 12px 20px; min-height: var(--tap);
+  background: var(--violet-900); color: var(--white); border-radius: var(--radius-pill);
+  font-weight: 700; text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform var(--dur-fast) var(--ease-lux);
+}
+.skip-link:focus { transform: none; outline: 3px solid var(--orchid-200); outline-offset: 3px; }
+[id] { scroll-margin-top: calc(var(--header-h) + 24px); }
+
+/* ---------- Reveal system (only when JS is running: html.js) ----------
+   motion.js adds .is-in via IntersectionObserver. JS failure = visible page,
+   because nothing is hidden without html.js, and html.motion-off undoes it. */
+html.js [data-reveal]:not(.is-in) { opacity: 0; transform: translate3d(0, 28px, 0); filter: blur(6px); }
+html.js [data-reveal="left"]:not(.is-in) { transform: translate3d(-40px, 0, 0); }
+html.js [data-reveal="right"]:not(.is-in) { transform: translate3d(40px, 0, 0); }
+html.js [data-reveal="scale"]:not(.is-in) { transform: scale(.9); }
+html.js [data-reveal="fade"]:not(.is-in) { transform: none; }
+html.js [data-reveal="clip"]:not(.is-in) { clip-path: inset(0 0 100% 0); transform: translate3d(0, 18px, 0); }
+html.js [data-reveal] {
+  transition:
+    opacity var(--dur-slow) var(--ease-lux) var(--d, 0ms),
+    transform var(--dur-slow) var(--ease-lux) var(--d, 0ms),
+    filter var(--dur-base) var(--ease-lux) var(--d, 0ms),
+    clip-path var(--dur-slow) var(--ease-lux) var(--d, 0ms);
+}
+html.js [data-reveal].is-in { filter: none; }
+html.js [data-reveal].is-done { transition: none; }
+
+html.js [data-stagger]:not(.is-in) > * { opacity: 0; transform: translate3d(0, 32px, 0); }
+html.js [data-stagger] > * {
+  transition: opacity var(--dur-slow) var(--ease-lux), transform var(--dur-slow) var(--ease-lux);
+  transition-delay: calc(var(--i, 0) * var(--stagger, 100ms));
+}
+
+/* Split headings: words wrapped in Liquid (snippets/split-words.liquid) */
+.w { display: inline-block; white-space: nowrap; }
+html.js [data-split]:not(.is-in) .w { opacity: 0; transform: translate3d(0, .35em, 0); filter: blur(8px); }
+html.js [data-split] .w {
+  transition: opacity var(--dur-slow) var(--ease-lux), transform var(--dur-slow) var(--ease-lux), filter var(--dur-base) var(--ease-lux);
+  transition-delay: calc(var(--wi, 0) * 70ms);
+}
+html.js [data-split].is-in .w { filter: none; }
+
+/* Hero dawn: CSS-only, runs at first paint (no JS wait). Starts at a
+   near-zero but non-zero opacity so the hero H1 stays a valid LCP candidate. */
+@keyframes dawn {
+  from { opacity: .01; transform: translate3d(0, .4em, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dawn-fade { from { opacity: .01; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+.dawn .w { animation: dawn var(--dur-slow) var(--ease-lux) both; animation-delay: calc(var(--dawn-base, 120ms) + var(--wi, 0) * 70ms); }
+.dawn-item { animation: dawn-fade var(--dur-slow) var(--ease-lux) both; animation-delay: calc(var(--dawn-base, 120ms) + var(--di, 0) * 110ms + 420ms); }
+/* Phones: the whole hero is there at the first paint, nothing waits or moves. */
+@media (max-width: 768px) { .dawn .w, .dawn-item { animation: none; } }
+
+/* Safety net: if motion.js never boots, show everything */
+html.motion-off [data-reveal], html.motion-off [data-stagger] > *, html.motion-off [data-split] .w {
+  opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important;
+}
+
+/* ---------- Reduced motion: complete static page (spec §1.8) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  html.js [data-reveal], html.js [data-stagger] > *, html.js [data-split] .w, .dawn .w, .dawn-item {
+    opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important;
+  }
+}
+
+/* ---------- Rich text ---------- */
+.rte > * + * { margin-top: 1em; }
+.rte h2 { font-size: var(--fs-h3); margin-top: 1.6em; }
+.rte ul, .rte ol { padding-left: 1.2em; }
+
+/* ---------- View transitions (progressive enhancement) ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out 380ms var(--ease-soft) both; }
+::view-transition-new(root) { animation: vt-in 520ms var(--ease-lux) both; }
+@keyframes vt-out { to { opacity: 0; transform: scale(.985); } }
+@keyframes vt-in { from { opacity: 0; transform: scale(1.01); } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+/* Revealed by keyboard focus: show at once, no transition */
+html.js .is-in-now, html.js .is-in-now > * { transition: none !important; }
+
+/* Phones: centred content (wide layouts stay as above) */
+@media (max-width: 767px) {
+  /* Left on purpose: form fields, long policy text, the phone menu */
+  .main { text-align: center; }
+  .main p { margin-inline: auto; }
+  .main .btn-row { justify-content: center; }
+  .main .field, .main .mpage__body { text-align: left; }
+  .main .field p, .main .mpage__body p { margin-inline: 0; }
+}
+
+/* ==========================================================================
+   PART 3: COMPONENTS (was components.css)
+   ========================================================================== */
+/* Incredible Energy — components: buttons, chips, cards, fields, animated
+   icons, dividers, global live layers. Token colours only. */
+
+/* =========================================================== Buttons */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 28px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  font-family: var(--font-body); font-size: 1rem; font-weight: 700; line-height: 1.2;
+  text-decoration: none; text-align: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-hover), box-shadow var(--dur-fast) var(--ease-hover),
+              background-color var(--dur-fast) var(--ease-hover), border-color var(--dur-fast) var(--ease-hover), color var(--dur-fast) var(--ease-hover);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn__label { position: relative; z-index: 2; }
+.btn__icon { position: relative; z-index: 2; width: 18px; height: 18px; flex: none; transition: transform var(--dur-fast) var(--ease-lux); }
+.btn:hover .btn__icon, .btn:focus-visible .btn__icon { transform: translate3d(3px, -3px, 0); }
+.btn:hover .btn__icon--right, .btn:focus-visible .btn__icon--right { transform: translate3d(4px, 0, 0); }
+
+/* Primary: filled magenta means "act" (spec §2.3). Calm hover: the button
+   lifts 2px, the fill deepens, the glow grows, the arrow nudges. No idle motion. */
+.btn--primary {
+  background-color: var(--magenta-600);
+  color: var(--white);
+  box-shadow: 0 12px 30px -14px rgba(var(--magenta-rgb), .7);
+}
+.btn--primary:hover, .btn--primary:focus-visible {
+  background-color: var(--magenta-ink);
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 18px 40px -14px rgba(var(--magenta-rgb), .85);
+}
+
+/* Ghost: outline; on hover a soft tint fades in and the border firms up */
+.btn--ghost {
+  background-color: transparent;
+  color: var(--violet-900);
+  border-color: rgba(var(--violet-rgb), .45);
+}
+.btn--ghost:hover, .btn--ghost:focus-visible {
+  background-color: rgba(var(--violet-rgb), .08);
+  border-color: var(--violet-600);
+  transform: translate3d(0, -2px, 0);
+}
+.theme-night .btn--ghost, .theme-glow .btn--ghost, .btn--ghost.on-dark {
+  color: var(--white); border-color: rgba(var(--orchid-rgb), .55);
+}
+.theme-night .btn--ghost:hover, .theme-glow .btn--ghost:hover, .btn--ghost.on-dark:hover,
+.theme-night .btn--ghost:focus-visible, .theme-glow .btn--ghost:focus-visible { background-color: rgba(var(--white-rgb), .1); border-color: var(--orchid-200); }
+.theme-glow .btn--primary { box-shadow: 0 16px 40px -14px rgba(var(--night-rgb), .7); }
+.btn:active { transform: translate3d(0, 0, 0) scale(.98); }
+
+.btn--sm { min-height: var(--tap); padding: 0 20px; font-size: .9375rem; }
+.btn--block { width: 100%; }
+
+.shop-note { font-size: var(--fs-small); color: var(--slate); margin-top: var(--s-2); }
+.theme-night .shop-note, .theme-glow .shop-note { color: var(--mist); }
+.theme-glow .shop-note { color: rgba(var(--white-rgb), .9); }
+
+/* Relationship disclosure line (under first commercial CTA, spec §4.1) */
+.disclosure-line {
+  font-size: var(--fs-small); line-height: 1.6; color: var(--slate);
+  max-width: 60ch; margin-top: var(--s-2);
+}
+.theme-night .disclosure-line { color: var(--mist); }
+.theme-glow .disclosure-line { color: rgba(var(--white-rgb), .9); }
+
+/* =========================================================== Chips */
+.chip {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: var(--tap); padding: 6px 18px 6px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(var(--white-rgb), .82);
+  border: 1px solid var(--line-light);
+  box-shadow: 0 10px 30px -18px rgba(var(--violet-900-rgb), .45);
+  color: var(--violet-900); font-weight: 700; font-size: .9375rem;
+  transition: transform var(--dur-fast) var(--ease-lux), box-shadow var(--dur-fast) var(--ease-lux), border-color var(--dur-fast);
+}
+.chip .ai { --ai-size: 34px; }
+.chip:hover { border-color: rgba(var(--violet-rgb), .35); box-shadow: var(--shadow-glow); }
+.theme-night .chip { background: var(--glass-dark); border-color: var(--line-dark); color: var(--white); box-shadow: none; }
+.float-loop { animation: float-y var(--float-dur, 6s) var(--ease-soft) infinite alternate; animation-delay: var(--float-delay, 0s); }
+@keyframes float-y { from { transform: translate3d(0, -5px, 0); } to { transform: translate3d(0, 5px, 0); } }
+
+/* =========================================================== Cards */
+.card {
+  position: relative; isolation: isolate;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  border: 1px solid var(--line-light);
+  box-shadow: var(--shadow-soft);
+  padding: clamp(24px, 3vw, 36px);
+  transition: transform var(--dur-base) var(--ease-lux), box-shadow var(--dur-base) var(--ease-lux), border-color var(--dur-base);
+}
+.card--glass {
+  background: rgba(var(--white-rgb), .66);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+.theme-night .card, .card--dark {
+  background: rgba(var(--white-rgb), .045);
+  border-color: var(--line-dark);
+  box-shadow: inset 0 1px 0 rgba(var(--white-rgb), .08);
+  color: var(--white);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card--glass { background: rgba(var(--white-rgb), .94); }
+}
+/* Conic light sweep around the border (hover), plus pointer glow */
+.card--sweep { overflow: hidden; }
+.card--sweep::before {
+  content: ""; position: absolute; z-index: -2; left: 50%; top: 50%;
+  width: 180%; aspect-ratio: 1; translate: -50% -50%;
+  background: conic-gradient(from 0deg, transparent 0 62%, rgba(var(--orchid-rgb), .9) 72%, rgba(var(--fuchsia-rgb), .95) 78%, transparent 86% 100%);
+  opacity: 0; transition: opacity var(--dur-base) var(--ease-lux);
+  animation: spin 5s linear infinite; animation-play-state: paused;
+}
+.card--sweep::after {
+  content: ""; position: absolute; inset: 1px; z-index: -1; border-radius: calc(var(--radius-lg) - 1px);
+  background: var(--white);
+}
+.theme-night .card--sweep::after, .card--dark.card--sweep::after { background: var(--night-900); }
+.card--sweep:hover::before, .card--sweep:focus-within::before { opacity: 1; animation-play-state: running; }
+.card__glow {
+  position: absolute; z-index: -1; left: 0; top: 0; width: 320px; height: 320px; margin: -160px 0 0 -160px;
+  border-radius: 50%; pointer-events: none;
+  background: var(--grad-glow); opacity: 0;
+  transform: translate3d(var(--gx, 50%), var(--gy, 50%), 0);
+  transition: opacity var(--dur-base) var(--ease-lux);
+}
+.card:hover .card__glow { opacity: .55; }
+.card[data-tilt] { transform-style: preserve-3d; will-change: auto; }
+.card:hover { box-shadow: 0 30px 70px -30px rgba(var(--violet-900-rgb), .45); }
+.theme-night .card:hover { box-shadow: 0 30px 70px -30px rgba(var(--fuchsia-rgb), .35); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* =========================================================== Animated icons
+   snippets/icon-animated.liquid. Every icon loops continuously (4-7s,
+   desynchronised by --ai-dur/--ai-delay) and plays a fuller "hero" move on
+   entry and on hover/focus of its host card (.ai-host). */
+.ai {
+  --ai-size: 56px; --ai-dur: 5s; --ai-delay: 0s;
+  --ai-c: var(--violet-600); --ai-fill: var(--fuchsia-500);
+  position: relative; display: inline-grid; place-items: center; flex: none;
+  width: var(--ai-size); height: var(--ai-size);
+  color: var(--ai-c);
+}
+.ai .ico { position: relative; z-index: 2; width: 62%; height: 62%; }
+.ai .i-fill { color: var(--ai-fill); opacity: .22; }
+.ai__well {
+  position: absolute; inset: 0; border-radius: 50%; z-index: 0;
+  background: radial-gradient(circle at 35% 30%, rgba(var(--white-rgb), .9), rgba(var(--orchid-rgb), .35) 70%);
+  border: 1px solid rgba(var(--violet-rgb), .16);
+}
+.theme-night .ai, .theme-glow .ai, .ai--on-dark { --ai-c: var(--orchid-200); --ai-fill: var(--fuchsia-500); }
+.theme-night .ai__well, .theme-glow .ai__well, .ai--on-dark .ai__well {
+  background: radial-gradient(circle at 35% 30%, rgba(var(--white-rgb), .14), rgba(var(--violet-rgb), .22) 70%);
+  border-color: rgba(var(--orchid-rgb), .22);
+}
+.ai__halo {
+  position: absolute; inset: -30%; z-index: 1; border-radius: 50%; pointer-events: none;
+  background: var(--grad-glow); opacity: .0;
+  transform: scale(.7);
+}
+.ai__body { position: relative; z-index: 2; display: grid; place-items: center; width: 100%; height: 100%; }
+.ai__body > .ico { grid-area: 1 / 1; }
+
+/* loops (on the body; the halo carries the hero move) */
+.ai--breathe .ai__body { animation: ai-breathe var(--ai-dur) var(--ease-soft) var(--ai-delay) infinite alternate; }
+.ai--breathe .i-fill { animation: ai-fill var(--ai-dur) var(--ease-soft) var(--ai-delay) infinite alternate; }
+.ai--tilt .ai__body { animation: ai-tilt var(--ai-dur) var(--ease-soft) var(--ai-delay) infinite alternate; }
+.ai--sway .ai__body { animation: ai-sway var(--ai-dur) var(--ease-soft) var(--ai-delay) infinite alternate; }
+.ai--bob .ai__body { animation: ai-bob var(--ai-dur) var(--ease-soft) var(--ai-delay) infinite alternate; }
+.ai--spin .ai__body { animation: spin calc(var(--ai-dur) * 4) linear var(--ai-delay) infinite; }
+.ai--grow .ai__body { transform-origin: 50% 85%; animation: ai-grow var(--ai-dur) var(--ease-soft) var(--ai-delay) infinite alternate; }
+.ai--ray .ai__halo { animation: ai-ray var(--ai-dur) var(--ease-soft) var(--ai-delay) infinite; }
+.ai--pulse .ai__halo { animation: ai-ray calc(var(--ai-dur) * .8) var(--ease-soft) var(--ai-delay) infinite; }
+@keyframes ai-breathe { from { transform: scale(.96); } to { transform: scale(1.06); } }
+@keyframes ai-fill { from { opacity: .16; } to { opacity: .5; } }
+@keyframes ai-tilt { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes ai-sway { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+@keyframes ai-bob { from { transform: translate3d(0, -3px, 0); } to { transform: translate3d(0, 3px, 0); } }
+@keyframes ai-grow { from { transform: scale(.9, .84); } to { transform: scale(1.02, 1.06); } }
+@keyframes ai-ray { 0%, 100% { opacity: 0; transform: scale(.7); } 50% { opacity: .75; transform: scale(1); } }
+
+/* orbit: a small photon travelling around the icon */
+.ai__orbit { position: absolute; inset: -8%; z-index: 3; pointer-events: none; animation: spin calc(var(--ai-dur) * 1.3) linear var(--ai-delay) infinite; }
+.ai__planet {
+  position: absolute; top: 0; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%;
+  background: var(--fuchsia-500); box-shadow: 0 0 10px 2px rgba(var(--fuchsia-rgb), .65);
+}
+.theme-night .ai__planet, .theme-glow .ai__planet { background: var(--orchid-200); }
+
+/* sweep: a travelling highlight across the glyph (transform-only window) */
+.ai__sweep { position: absolute; inset: 19%; z-index: 3; overflow: hidden; pointer-events: none; }
+.ai__sweep-win { position: absolute; inset: 0; width: 38%; overflow: hidden; animation: ai-sweep var(--ai-dur) var(--ease-soft) var(--ai-delay) infinite; }
+.ai__sweep-win > .ico { position: absolute; top: 0; left: 0; width: calc(100% / .38); height: 100%; max-width: none; color: var(--white); animation: ai-sweep-counter var(--ai-dur) var(--ease-soft) var(--ai-delay) infinite; }
+.ai__sweep-win > .ico .i-fill { opacity: 0; }
+.ai__sweep-win > .ico .i-line { filter: drop-shadow(0 0 3px rgba(var(--orchid-rgb), .9)); }
+@keyframes ai-sweep { 0% { transform: translate3d(-110%, 0, 0); } 55%, 100% { transform: translate3d(270%, 0, 0); } }
+@keyframes ai-sweep-counter { 0% { transform: translate3d(110%, 0, 0); } 55%, 100% { transform: translate3d(-270%, 0, 0); } }
+
+/* twinkle: three tiny four-point stars around the glyph */
+.ai__stars { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.ai .ai__star { position: absolute; width: 22%; height: 22%; color: var(--fuchsia-500); animation: ai-twinkle var(--ai-dur) var(--ease-soft) infinite; }
+.theme-night .ai .ai__star, .theme-glow .ai .ai__star { color: var(--orchid-200); }
+.ai .ai__star:nth-child(1) { top: -4%; right: 2%; animation-delay: calc(var(--ai-delay) - .4s); }
+.ai .ai__star:nth-child(2) { bottom: 8%; left: -6%; width: 16%; height: 16%; animation-delay: calc(var(--ai-delay) - 2.1s); }
+.ai .ai__star:nth-child(3) { top: 22%; left: -10%; width: 13%; height: 13%; animation-delay: calc(var(--ai-delay) - 3.3s); }
+@keyframes ai-twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); } 40%, 55% { opacity: 1; transform: scale(1) rotate(45deg); } }
+
+/* ripple: light rings leaving the icon */
+.ai__ring { position: absolute; inset: 6%; z-index: 1; border-radius: 50%; border: 1.5px solid rgba(var(--fuchsia-rgb), .55); opacity: 0; animation: ai-ring calc(var(--ai-dur) * .9) var(--ease-soft) infinite; pointer-events: none; }
+.ai__ring + .ai__ring { animation-delay: calc(var(--ai-dur) * .45); }
+.theme-night .ai__ring, .theme-glow .ai__ring { border-color: rgba(var(--orchid-rgb), .6); }
+@keyframes ai-ring { 0% { opacity: .8; transform: scale(.7); } 100% { opacity: 0; transform: scale(1.5); } }
+
+/* morph: question mark resolves into a star and back (6s) */
+.ai--morph .ai__body > .ico:first-child { animation: ai-morph-a 6s var(--ease-soft) var(--ai-delay) infinite; }
+.ai--morph .ai__body > .ico:last-child { animation: ai-morph-b 6s var(--ease-soft) var(--ai-delay) infinite; }
+@keyframes ai-morph-a { 0%, 38% { opacity: 1; transform: scale(1) rotate(0); } 50%, 88% { opacity: 0; transform: scale(.5) rotate(-90deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes ai-morph-b { 0%, 38% { opacity: 0; transform: scale(.4) rotate(90deg); } 50%, 88% { opacity: 1; transform: scale(1) rotate(0); } 100% { opacity: 0; transform: scale(.4) rotate(90deg); } }
+
+/* typing dots (chat bubble) */
+.ai__dots { position: absolute; z-index: 3; left: 50%; top: 47%; display: flex; gap: 7%; width: 34%; translate: -50% -50%; }
+.ai__dots i { flex: 1; aspect-ratio: 1; border-radius: 50%; background: currentColor; animation: ai-dot 1.8s var(--ease-soft) infinite; }
+.ai__dots i:nth-child(2) { animation-delay: .25s; } .ai__dots i:nth-child(3) { animation-delay: .5s; }
+@keyframes ai-dot { 0%, 100% { opacity: .25; transform: translate3d(0, 0, 0); } 40% { opacity: 1; transform: translate3d(0, -30%, 0); } }
+
+/* hero move: once on entry, again on host hover/focus */
+.is-in .ai .ai__halo, .is-in.ai .ai__halo { animation: ai-hero 1.4s var(--ease-lux) calc(var(--d, 0ms) + 300ms) 1 both; }
+.is-in .ai--ray .ai__halo, .is-in .ai--pulse .ai__halo { animation: ai-hero 1.4s var(--ease-lux) 300ms 1 both, ai-ray var(--ai-dur) var(--ease-soft) 1.7s infinite; }
+.ai-host:hover .ai .ai__halo, .ai-host:focus-within .ai .ai__halo { animation: ai-hero2 1.2s var(--ease-lux) 1 both; }
+.ai-host:hover .ai, .ai-host:focus-within .ai { transform: scale(1.08); }
+.ai { transition: transform var(--dur-base) var(--ease-lux); }
+.ai-host:hover .ai__sweep-win, .ai-host:hover .ai__sweep-win > .ico { animation-duration: 1.6s; }
+@keyframes ai-hero { 0% { opacity: 0; transform: scale(.5); } 45% { opacity: .95; transform: scale(1.1); } 100% { opacity: .25; transform: scale(1); } }
+@keyframes ai-hero2 { 0% { opacity: .2; transform: scale(.8); } 45% { opacity: 1; transform: scale(1.15); } 100% { opacity: .35; transform: scale(1); } }
+
+/* =========================================================== Check list */
+.checks { display: grid; gap: var(--s-2); }
+.checks__item {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--s-2); align-items: start;
+  padding: var(--s-3); border-radius: var(--radius-md);
+  background: rgba(var(--white-rgb), .7); border: 1px solid var(--line-light);
+  transition: transform var(--dur-base) var(--ease-lux), border-color var(--dur-base), box-shadow var(--dur-base);
+}
+.checks__item:hover { transform: translate3d(4px, 0, 0); border-color: rgba(var(--violet-rgb), .3); box-shadow: var(--shadow-soft); }
+.checks__item p { margin: 0; color: var(--ink); font-weight: 500; }
+.checks__item .ai { --ai-size: 44px; }
+
+/* =========================================================== Fields */
+.field { position: relative; display: grid; gap: 6px; }
+.field__label { font-size: .9375rem; font-weight: 700; color: var(--violet-900); transition: transform var(--dur-fast) var(--ease-lux), color var(--dur-fast); transform-origin: left bottom; }
+.field__req { color: var(--magenta-ink); }
+.field__input {
+  width: 100%; min-height: 56px; padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid rgba(var(--violet-900-rgb), .22);
+  background: var(--white); color: var(--ink);
+  font-size: 1rem; line-height: 1.5;
+  transition: border-color var(--dur-fast) var(--ease-hover), box-shadow var(--dur-fast) var(--ease-hover);
+  appearance: none; -webkit-appearance: none;
+}
+textarea.field__input { min-height: 160px; resize: vertical; }
+select.field__input {
+  padding-right: 48px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 24px) 52%, calc(100% - 18px) 52%;
+  background-size: 6px 6px, 6px 6px; background-repeat: no-repeat;
+}
+.field__input:hover { border-color: rgba(var(--violet-rgb), .5); }
+.field__input:focus { outline: none; border-color: var(--violet-600); box-shadow: 0 0 0 4px rgba(var(--violet-rgb), .18); }
+.field:focus-within .field__label { transform: translate3d(0, -2px, 0); color: var(--violet-600); }
+.field__help { font-size: var(--fs-small); color: var(--slate); }
+.field__error { font-size: var(--fs-small); font-weight: 700; color: var(--magenta-ink); display: flex; gap: 6px; align-items: center; }
+.field__error .i-fill { opacity: .22; }
+.field__error .ico { width: 16px; height: 16px; flex: none; }
+.field__input[aria-invalid="true"] { border-color: var(--magenta-ink); }
+.theme-night .field__label { color: var(--white); }
+.theme-night .field__help { color: var(--mist); }
+.theme-night .field:focus-within .field__label { color: var(--orchid-200); }
+.theme-night .field__req, .theme-night .field__error { color: var(--orchid-200); }
+.checkbox { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; min-height: var(--tap); cursor: pointer; }
+.checkbox input { width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--violet-600); }
+
+/* =========================================================== Light-wave divider */
+.wave-divider { position: relative; z-index: var(--z-content); height: 46px; overflow: hidden; pointer-events: none; }
+.wave-divider svg { position: absolute; left: 0; top: 0; width: 200%; height: 100%; }
+.wave-divider path { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.wave-divider .wd-a { animation: wd-drift 14s linear infinite; }
+.wave-divider .wd-b { stroke: rgba(var(--orchid-rgb), .9); opacity: .7; animation: wd-drift 19s linear infinite reverse; }
+.wave-divider__clip { position: absolute; inset: 0; transform-origin: left; }
+html.js .wave-divider:not(.is-in) .wave-divider__clip { transform: scaleX(0); }
+.wave-divider__clip { transition: transform 1.6s var(--ease-lux); }
+@keyframes wd-drift { to { transform: translate3d(-50%, 0, 0); } }
+
+/* =========================================================== Global live layers */
+.scroll-beam {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: var(--z-beam); pointer-events: none;
+  transform-origin: 0 50%; transform: scaleX(0);
+  background: var(--grad-energy);
+}
+.scroll-beam::after {
+  content: ""; position: absolute; top: -2px; bottom: -2px; width: 120px; left: 0;
+  background: linear-gradient(90deg, transparent, rgba(var(--white-rgb), .85), transparent);
+  animation: beam-travel 3.2s var(--ease-soft) infinite;
+}
+@keyframes beam-travel { from { transform: translate3d(-120px, 0, 0); } to { transform: translate3d(100vw, 0, 0); } }
+@supports (animation-timeline: scroll()) {
+  .scroll-beam { animation: beam-grow linear both; animation-timeline: scroll(root block); }
+  @keyframes beam-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+.cursor-photon {
+  position: fixed; left: 0; top: 0; z-index: var(--z-cursor); pointer-events: none;
+  width: 280px; height: 280px; margin: -140px 0 0 -140px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(var(--orchid-rgb), .38), rgba(var(--fuchsia-rgb), .12) 55%, transparent 100%);
+  mix-blend-mode: multiply;
+  opacity: 0; transition: opacity var(--dur-base) var(--ease-lux);
+}
+.cursor-photon__inner { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--magenta-rgb), .28), transparent 70%); opacity: 0; transform: scale(.8); transition: opacity var(--dur-fast), transform var(--dur-base) var(--ease-lux); }
+.cursor-photon.is-on { opacity: 1; }
+.cursor-photon.is-dark { mix-blend-mode: screen; }
+.cursor-photon.is-link .cursor-photon__inner { opacity: 1; transform: scale(1.4); }
+@media (pointer: coarse), (max-width: 768px) { .cursor-photon { display: none; } }
+
+/* =========================================================== Panels for utility templates */
+.brand-panel { text-align: center; display: grid; justify-items: center; gap: var(--s-3); }
+.brand-panel p { margin-inline: auto; }
+
+/* =========================================================== SVG mark (snippets/logo-mark-svg.liquid) */
+.lm { display: block; width: 100%; height: auto; }
+.lm-rays path { fill: rgba(var(--orchid-rgb), .75); }
+.lm--flat { color: currentColor; }
+.lm-swooshes, .lm-star, .lm-rays, .lm-halo { transform-box: view-box; transform-origin: 50% 50%; }
+.lm--live .lm-swooshes { animation: spin 90s linear infinite; }
+.lm--live .lm-star { animation: lm-pulse 4s var(--ease-soft) infinite alternate; }
+.lm--live .lm-rays { animation: spin 140s linear infinite reverse; }
+.lm--live .lm-halo { animation: lm-halo 6s var(--ease-soft) infinite alternate; }
+@keyframes lm-pulse { from { transform: scale(.92); opacity: .85; } to { transform: scale(1.08); opacity: 1; } }
+@keyframes lm-halo { from { transform: scale(.96); opacity: .8; } to { transform: scale(1.03); opacity: 1; } }
+
+/* =========================================================== Ignition (spec §6.3)
+   Once per session, <= 2.4s, CSS-driven, pointer-events none, never blocks
+   focus or clicks. html.ignite is set inline in <head>; skipped under reduced motion. */
+div.ignite { display: none; }
+html.ignite div.ignite {
+  display: block; position: fixed; inset: 0; z-index: var(--z-ignite); pointer-events: none;
+  animation: ig-gone 2.4s linear forwards;
+}
+.ignite__bg { position: absolute; inset: 0; background: var(--grad-night); animation: ig-out 2.4s var(--ease-soft) forwards; }
+/* Simple loader: the mark fades in, a thin line fills beneath it, then all fades. */
+.ignite__stage { position: absolute; left: 50%; top: 50%; width: 120px; margin: -80px 0 0 -60px; display: grid; justify-items: center; gap: 22px; animation: ig-out 2.4s var(--ease-soft) forwards; }
+.ignite__img { width: 96px; height: 96px; opacity: 0; transform: scale(.94); animation: ig-in .7s var(--ease-lux) .1s forwards; }
+.ignite__bar { position: relative; width: 120px; height: 2px; border-radius: 2px; overflow: hidden; background: rgba(var(--orchid-rgb), .18); }
+.ignite__bar span { position: absolute; inset: 0; background: var(--grad-energy); transform: scaleX(0); transform-origin: left; animation: ig-fill 1.3s var(--ease-soft) .3s forwards; }
+@keyframes ig-in { to { opacity: 1; transform: none; } }
+@keyframes ig-fill { to { transform: scaleX(1); } }
+@keyframes ig-out { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ig-gone { 0%, 99% { visibility: visible; } 100% { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { html.ignite div.ignite { display: none; } }
+
+/* =========================================================== Section heads */
+.sec-head { max-width: 780px; }
+.sec-head--center { margin-inline: auto; text-align: center; }
+.sec-head--center p { margin-inline: auto; }
+.sec-head > * + * { margin-top: var(--s-3); }
+.sec-title { font-size: var(--fs-h2); }
+.sec-body > * + * { margin-top: var(--s-2); }
+.sec-body p { color: var(--slate); }
+.theme-night .sec-body p { color: var(--mist); }
+.sec__divider { position: absolute; left: 0; right: 0; top: 0; z-index: var(--z-content); }
+
+/* Solid violet: primary INTERNAL action (magenta stays reserved for shop/submit) */
+.btn--solid { background-color: var(--violet-900); color: var(--white); box-shadow: 0 14px 34px -16px rgba(var(--violet-900-rgb), .8); }
+.btn--solid:hover, .btn--solid:focus-visible { background-color: var(--violet-600); transform: translate3d(0, -2px, 0); box-shadow: 0 18px 40px -16px rgba(var(--violet-900-rgb), .85); }
+.theme-night .btn--solid, .theme-glow .btn--solid { background-color: var(--white); color: var(--violet-900); }
+.theme-night .btn--solid:hover, .theme-glow .btn--solid:hover, .theme-night .btn--solid:focus-visible, .theme-glow .btn--solid:focus-visible { background-color: var(--lilac-050); }
+
+/* Phones: centred content (wide layouts stay as above) */
+@media (max-width: 767px) {
+  .sec-head { margin-inline: auto; }
+}
+
+/* =========================================================== Shop bar on phones (snippets/sticky-shop.liquid) */
+.sticky-shop { display: none; }
+@media (max-width: 768px) {
+  .sticky-shop {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: calc(var(--z-header) - 1);
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: var(--night-950); border-top: 1px solid var(--line-dark);
+    transform: translate3d(0, 101%, 0);
+    transition: transform var(--dur-base) var(--ease-lux);
+  }
+  /* Off screen it stays in the tab order (after the page, before the footer) and slides in when focused. */
+  .sticky-shop.is-on, .sticky-shop:focus-within { transform: none; }
+  html.scroll-locked .sticky-shop { transform: translate3d(0, 101%, 0); visibility: hidden; }
+  .sticky-shop__note { flex: 1 1 0; min-width: 0; margin: 0; font-size: 12px; line-height: 1.35; color: var(--mist); }
+  .sticky-shop__btn { flex: none; min-height: var(--tap); padding-inline: 18px; }
+  .sticky-shop__btn .btn__icon { display: none; }
+  /* Room under the page while the bar is up, so it never covers the last content. */
+  .sticky-shop { min-height: calc(65px + env(safe-area-inset-bottom, 0px)); }
+  html.has-sticky-shop { scroll-padding-bottom: 80px; }
+  html.has-sticky-shop body { padding-bottom: calc(65px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 359px) { .sticky-shop__note { display: none; } .sticky-shop__btn { flex: 1; justify-content: center; } }
+
+/* Ambient layers: ambient.css arrives without blocking. Until it does the layer
+   is out of the flow and invisible, so nothing shifts and nothing flashes. */
+.ambient { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: strict; opacity: 0; }
+
+/* Phones: no CSS loop runs while the page loads (is-booting: inline script in
+   theme.liquid). Entrances are transitions, so they still play. */
+@media (max-width: 768px) {
+  html.is-booting *, html.is-booting *::before, html.is-booting *::after { animation-play-state: paused !important; }
+}
+
+/* Phones: sections below the first screen are laid out only as they come near
+   the viewport (audit PERF-01). The size is a stand-in until first render. */
+@media (max-width: 768px) {
+  #MainContent > .shopify-section:nth-child(n + 2) { content-visibility: auto; contain-intrinsic-size: auto 1100px; }
+}
+
+/* Phones: icons move once as they come into view and again on tap or focus,
+   then rest. No icon loops (perf round 3). */
+@media (max-width: 768px) {
+  .ai .ai__body, .ai .ai__halo, .ai .i-fill, .ai .ai__orbit, .ai .ai__star, .ai .ai__star:nth-child(n), .ai .ai__ring, .ai .ai__dots i, .ai--morph .ai__body > .ico:nth-child(n) { animation: none; }
+  .ai__sweep { display: none; }
+  .ai--morph .ai__body > .ico:last-child { opacity: 0; }
+  .is-in .ai .ai__halo, .is-in.ai .ai__halo { animation: none; opacity: .25; transform: none; } /* where the glow comes to rest */
+  .is-in .ai .ai__body, .is-in.ai .ai__body { animation: ai-once 1.4s var(--ease-lux) calc(var(--d, 0ms) + 300ms) 1; }
+  .ai-host:hover .ai .ai__body, .ai-host:focus-within .ai .ai__body { animation: ai-tap 900ms var(--ease-lux) 1; }
+  .is-in .ai--morph .ai__body > .ico:first-child { animation: ai-morph-a 6s var(--ease-soft) .6s 1; }
+  .is-in .ai--morph .ai__body > .ico:last-child { animation: ai-morph-b 6s var(--ease-soft) .6s 1; }
+  .scroll-beam::after { display: none; }
+  .card--glass { background: rgba(var(--white-rgb), .94); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@keyframes ai-once { 0%, 100% { transform: none; } 45% { transform: scale(1.12) rotate(-6deg); } }
+@keyframes ai-tap { 0%, 100% { transform: none; } 45% { transform: scale(1.14) rotate(6deg); } }

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-utility",
+      "settings": {
+        "icon": "shopping-bag"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

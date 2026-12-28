@@ -1,0 +1,181 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Empowering People Through Wellness Innovation",
+        "text_1": "At Incredible Energy, we believe wellness should be approachable, informed and relevant to your everyday life. We recognize that everyone has unique interests, routines and goals. Our role is to help you discover LifeWave products, understand their intended purpose and find reliable product information before deciding what is right for you.",
+        "text_2": "We are interested in making new wellness technologies easier to understand without overcomplicating the experience. From your first questions about wearable patches to exploring other wellness product categories, we aim to provide a welcoming starting point."
+      }
+    },
+    "mission": {
+      "type": "mission-vision",
+      "settings": {}
+    },
+    "story": {
+      "type": "story-timeline",
+      "settings": {}
+    },
+    "approach": {
+      "type": "split-feature",
+      "settings": {
+        "surface": "pearl",
+        "ambient": "mesh",
+        "layout": "split",
+        "heading": "Our Approach",
+        "grad_phrase": "Approach",
+        "text_1": "We believe personal wellness is not a one-size-fits-all solution. We encourage visitors to explore official product directions, understand any limitations and consider their personal circumstances. We focus on education and access to information rather than making promises about outcomes.",
+        "shop_label": "Explore LifeWave Products",
+        "link_label": "Learn More About LifeWave",
+        "link_url": "/pages/lifewavehealth",
+        "visual": "compass",
+        "show_disclosure": true
+      }
+    },
+    "values": {
+      "type": "possibilities-cards",
+      "blocks": {
+        "v0": {
+          "type": "card",
+          "settings": {
+            "title": "Innovation",
+            "text": "We welcome new ideas and take an interest in the evolving world of wellness technology. Our goal is to help people explore innovations thoughtfully and with access to product information.",
+            "icon": "lightbulb-filament",
+            "anim": "ray pulse"
+          }
+        },
+        "v1": {
+          "type": "card",
+          "settings": {
+            "title": "Education",
+            "text": "We believe informed choices begin with clear explanations. We encourage visitors to ask questions, read product labels and understand the information available from the manufacturer.",
+            "icon": "book-open",
+            "anim": "sway"
+          }
+        },
+        "v2": {
+          "type": "card",
+          "settings": {
+            "title": "Integrity",
+            "text": "We value transparency, realistic expectations and responsible communication about wellness products. We do not promise a particular result or position wellness products as medical treatment.",
+            "icon": "shield-check",
+            "anim": "sweep"
+          }
+        },
+        "v3": {
+          "type": "card",
+          "settings": {
+            "title": "Community",
+            "text": "We welcome people with a shared interest in personal wellness and a desire to learn. Every conversation begins with respect for individual goals and preferences.",
+            "icon": "users-three",
+            "anim": "orbit"
+          }
+        },
+        "v4": {
+          "type": "card",
+          "settings": {
+            "title": "Lifelong Wellness",
+            "text": "People's wellness priorities evolve throughout their lives. We believe curiosity, informed decisions and a balanced lifestyle are worth embracing at any age.",
+            "icon": "infinity",
+            "anim": "orbit breathe"
+          }
+        }
+      },
+      "block_order": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "settings": {
+        "surface": "night",
+        "heading": "Our Core Values",
+        "grad_phrase": "Core Values",
+        "center": true,
+        "seed_offset": 7
+      }
+    },
+    "why": {
+      "type": "check-list",
+      "blocks": {
+        "w0": {
+          "type": "item",
+          "settings": {
+            "text": "A straightforward introduction to LifeWave and its wellness product categories.",
+            "icon": "check"
+          }
+        },
+        "w1": {
+          "type": "item",
+          "settings": {
+            "text": "Help locating official product information and usage guidance.",
+            "icon": "check"
+          }
+        },
+        "w2": {
+          "type": "item",
+          "settings": {
+            "text": "A convenient path to explore availability and purchasing through LifeWave.",
+            "icon": "check"
+          }
+        },
+        "w3": {
+          "type": "item",
+          "settings": {
+            "text": "A welcoming place to ask general questions about products and the community.",
+            "icon": "check"
+          }
+        },
+        "w4": {
+          "type": "item",
+          "settings": {
+            "text": "Information about LifeWave's business opportunity, if you are interested in exploring it.",
+            "icon": "check"
+          }
+        }
+      },
+      "block_order": [
+        "w0",
+        "w1",
+        "w2",
+        "w3",
+        "w4"
+      ],
+      "settings": {
+        "surface": "lilac",
+        "ambient": "waves",
+        "heading": "Why Connect With Incredible Energy?",
+        "grad_phrase": "Incredible Energy?"
+      }
+    },
+    "founder": {
+      "type": "founder",
+      "settings": {}
+    },
+    "talk": {
+      "type": "cta-band",
+      "settings": {
+        "background": "shift",
+        "icon": "chat",
+        "heading": "Let's Begin a Conversation",
+        "text": "If you would like to learn more about Incredible Energy, LifeWave or the products available through our storefront, we would love to hear from you. You can browse first, or contact us with your questions.",
+        "shop_first": false,
+        "link_label": "Contact Incredible Energy",
+        "link_url": "/pages/contact",
+        "shop_label": "Shop With Incredible Energy",
+        "note": ""
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "mission",
+    "story",
+    "approach",
+    "values",
+    "why",
+    "founder",
+    "talk"
+  ]
+}

@@ -1,0 +1,50 @@
+/* Shared hero structure for every page ("horizon"): one centred column
+   (headline, optional subline, text, buttons, disclosure) over the night
+   background, with a glowing horizon arc rising at the bottom like a sunrise.
+   Transform and opacity only; reduced motion gets the arc at rest. */
+.hz {
+  position: relative; overflow: hidden; background: var(--grad-night);
+  padding-block: calc(var(--header-clear) + var(--hero-gap)) clamp(150px, 15vw, 250px);
+}
+.hz__inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hz__title { max-width: 26ch; color: var(--white); text-wrap: balance; font-size: clamp(2.35rem, 5vw, 4.75rem); }
+.hz__sub { margin-top: var(--s-3); max-width: 48ch; text-wrap: balance; }
+.hz__body { margin-top: var(--s-3); max-width: 70ch; display: grid; gap: var(--s-2); }
+.hz__body p { color: var(--mist); }
+.hz__body p:first-child { color: var(--white); }
+.hz__ctas { margin-top: var(--s-4); justify-content: center; }
+.hz .disclosure-line { margin-top: var(--s-3); max-width: 60ch; margin-inline: auto; }
+
+/* Horizon: a huge circle whose top cap shows at the bottom of the hero */
+.hz__horizon { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: clamp(120px, 13vw, 220px); pointer-events: none; }
+.hz__glow {
+  position: absolute; left: 50%; bottom: 0; width: min(1500px, 130%); height: 260%; margin-left: max(-750px, -65%);
+  background: radial-gradient(50% 50% at 50% 100%, rgba(var(--fuchsia-rgb), .42) 0%, rgba(var(--violet-rgb), .22) 45%, transparent 75%);
+  transform-origin: 50% 100%; animation: hz-breathe 8s var(--ease-soft) infinite alternate;
+}
+.hz__arc {
+  position: absolute; left: 50%; top: 38%; width: max(1800px, 190%); aspect-ratio: 1; margin-left: min(-900px, -95%);
+  border-radius: 50%; background: var(--night-950);
+  border-top: 1.5px solid rgba(var(--orchid-rgb), .85);
+  box-shadow: 0 -2px 18px rgba(var(--white-rgb), .25), 0 -18px 60px rgba(var(--fuchsia-rgb), .45), inset 0 18px 50px -20px rgba(var(--fuchsia-rgb), .55);
+  animation: hz-rise 2.2s var(--ease-lux) .3s both;
+}
+.hz__flare {
+  position: absolute; left: 50%; top: 38%; width: 34%; height: 3px; margin: -1px 0 0 -17%; border-radius: 3px;
+  background: linear-gradient(90deg, transparent, rgba(var(--white-rgb), .95), transparent);
+  filter: blur(.5px); animation: hz-flare 8s var(--ease-soft) infinite alternate;
+}
+@keyframes hz-breathe { from { opacity: .7; transform: scale(.94); } to { opacity: 1; transform: scale(1.04); } }
+@keyframes hz-rise { from { transform: translate3d(0, 40px, 0); opacity: 0; } to { transform: translate3d(0, 0, 0); opacity: 1; } }
+@keyframes hz-flare { from { opacity: .55; transform: scaleX(.8); } to { opacity: 1; transform: scaleX(1.1); } }
+@media (prefers-reduced-motion: reduce) { .hz__glow, .hz__arc, .hz__flare { animation: none; } }
+@media (max-width: 768px) { .hz__arc { animation: none; } } /* at rest from the first paint */
+@media (forced-colors: active) { .hz__arc { border-top-color: CanvasText; } }
+
+@media (max-width: 767px) {
+  .hz { padding-bottom: clamp(110px, 30vw, 150px); }
+  .hz__title { font-size: clamp(2.1rem, 9vw, 2.75rem); }
+  .hz__horizon { height: 96px; }
+  .hz__flare { width: 60%; margin-left: -30%; }
+}
+@media (max-width: 768px) { .hz__flare { filter: none; } }

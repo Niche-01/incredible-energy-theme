@@ -1,0 +1,66 @@
+/* L5 orbit diagram that mirrors the logo: three swoosh arcs (Performance,
+   Recovery, Resilience) slowly orbit a central star (60s); node dots pulse out
+   of sync; focusing/hovering a node or card brightens its arc + card. */
+.orbit__layout { display: grid; gap: clamp(36px, 5vw, 72px); align-items: center; margin-top: clamp(36px, 5vw, 64px); }
+.orbit__diagram { width: min(78vw, 360px); justify-self: center; }
+.orbit__stage { position: relative; aspect-ratio: 1; container-type: inline-size; }
+.orbit__spin { position: absolute; inset: 0; animation: spin 60s linear infinite; }
+.orbit__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.orbit__ring { fill: none; stroke: rgba(var(--orchid-rgb), .22); stroke-width: .6; stroke-dasharray: 2 3; }
+.orbit__ring--2 { stroke: rgba(var(--orchid-rgb), .12); stroke-dasharray: none; }
+.orbit__arc { opacity: .78; transform-box: fill-box; transform-origin: 50% 50%; transition: opacity var(--dur-base) var(--ease-lux), transform var(--dur-slow) var(--ease-lux); }
+.orbit__core { transform-box: view-box; transform-origin: 100px 100px; animation: orbit-pulse 4s var(--ease-soft) infinite alternate; }
+.orbit__star { fill: var(--white); transform-box: view-box; transform-origin: 100px 100px; animation: orbit-pulse 4s var(--ease-soft) infinite alternate; }
+
+/* Arcs sweep in like the logo on entry */
+html.js .orbit__diagram:not(.is-in) .orbit__arc { transform: rotate(-60deg) scale(.6); opacity: 0; }
+.orbit__diagram.is-in .orbit__arc--2 { transition-delay: 120ms; }
+.orbit__diagram.is-in .orbit__arc--3 { transition-delay: 240ms; }
+
+.orbit__node { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)) translateX(47cqi) rotate(calc(var(--a) * -1)); text-decoration: none; }
+.orbit__node-inner { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; transform: translate(-7px, -50%); }
+.orbit__node--left .orbit__node-inner { flex-direction: row-reverse; transform: translate(calc(-100% + 7px), -50%); }
+.orbit__dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 4px rgba(var(--fuchsia-rgb), .3), 0 0 16px 4px rgba(var(--fuchsia-rgb), .6); animation: dot-pulse var(--pd, 3s) var(--ease-soft) infinite alternate; }
+@keyframes dot-pulse { from { transform: scale(.8); opacity: .75; } to { transform: scale(1.15); opacity: 1; } }
+.orbit__label { padding: 4px 12px; border-radius: var(--radius-pill); background: rgba(var(--night-rgb), .78); border: 1px solid var(--line-dark); color: var(--white); font-family: var(--font-display); font-weight: 600; font-size: .875rem; white-space: nowrap; transition: background var(--dur-base), border-color var(--dur-base); }
+.orbit__node:focus-visible { outline: none; }
+.orbit__node:focus-visible .orbit__label { outline: 2px solid var(--focus-dark); outline-offset: 3px; }
+
+.orbit__cards { display: grid; gap: var(--s-2); }
+.orbit__card { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s-2); row-gap: 6px; align-items: center; transition: transform var(--dur-base) var(--ease-lux), border-color var(--dur-base), box-shadow var(--dur-base); }
+.orbit__card .orbit__text { grid-column: 1 / -1; color: var(--mist); }
+.orbit__title { color: var(--white); }
+.orbit__card:focus { outline: none; }
+.orbit__swatch { width: 14px; height: 14px; border-radius: 50%; }
+.orbit__swatch--1 { background: linear-gradient(135deg, var(--violet-900), var(--violet-600)); box-shadow: 0 0 0 2px rgba(var(--orchid-rgb), .4); }
+.orbit__swatch--2 { background: linear-gradient(135deg, var(--violet-600), var(--fuchsia-500)); }
+.orbit__swatch--3 { background: linear-gradient(135deg, var(--rose-400), var(--magenta-600)); }
+
+/* Active highlight (set by ui.js on hover/focus) */
+[data-orbit][data-active] .orbit__arc { opacity: .35; }
+[data-orbit][data-active="1"] .orbit__arc--1, [data-orbit][data-active="2"] .orbit__arc--2, [data-orbit][data-active="3"] .orbit__arc--3 { opacity: 1; transform: scale(1.06); }
+[data-orbit][data-active="1"] .orbit__card[data-orbit-key="1"],
+[data-orbit][data-active="2"] .orbit__card[data-orbit-key="2"],
+[data-orbit][data-active="3"] .orbit__card[data-orbit-key="3"] { transform: translate3d(6px, 0, 0); border-color: rgba(var(--orchid-rgb), .6); box-shadow: 0 0 40px -6px rgba(var(--fuchsia-rgb), .5); }
+[data-orbit][data-active="1"] .orbit__node[data-orbit-key="1"] .orbit__label,
+[data-orbit][data-active="2"] .orbit__node[data-orbit-key="2"] .orbit__label,
+[data-orbit][data-active="3"] .orbit__node[data-orbit-key="3"] .orbit__label { background: var(--violet-600); border-color: var(--orchid-200); }
+
+@media (min-width: 900px) {
+  .orbit__layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .orbit__diagram { width: 100%; max-width: 440px; }
+}
+/* Phones: only the dots show, so the focus ring sits on the dot, with a 44px touch area */
+@media (max-width: 599px) {
+  .orbit__dot { position: relative; }
+  .orbit__dot::after { content: ""; position: absolute; inset: -15px; border-radius: 50%; }
+  .orbit__node:focus-visible .orbit__dot { outline: 3px solid var(--focus-dark); outline-offset: 4px; }
+}
+@media (max-width: 599px) { .orbit__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+@keyframes orbit-pulse { from { transform: scale(.9) rotate(0deg); opacity: .85; } to { transform: scale(1.06) rotate(8deg); opacity: 1; } }
+
+/* Phones: centred content (wide layouts stay as above) */
+@media (max-width: 767px) {
+  .orbit__card { grid-template-columns: 1fr; justify-items: center; row-gap: 8px; }
+}
+@media (max-width: 768px) { .orbit__core, .orbit__star { animation: none; } } /* no SVG loops on phones */

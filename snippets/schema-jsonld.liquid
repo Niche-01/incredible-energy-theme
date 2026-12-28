@@ -1,0 +1,129 @@
+{%- comment -%}
+  One connected JSON-LD graph (spec §8.3). Origin from request.origin, never a
+  hardcoded domain. Never Product/Offer/Review/AggregateRating, and LifeWave is
+  never presented as the site owner. The description repeats the footer
+  introduction word for word: change both together. The logo size is that of
+  logo-stacked.png.
+{%- endcomment -%}
+{%- liquid
+  assign origin = request.origin
+  assign logo = 'logo-stacked.png' | asset_url
+  assign lh = logo | slice: 0, 2
+  if lh == '//'
+    assign logo = 'https:' | append: logo
+  else
+    assign logo = origin | append: logo
+  endif
+  assign same = ''
+  assign social_keys = 'social_instagram,social_facebook,social_youtube,social_tiktok,social_linkedin,social_x' | split: ','
+  for key in social_keys
+    if settings[key] != blank
+      assign same = same | append: settings[key] | append: '|||'
+    endif
+  endfor
+  assign same_list = same | split: '|||'
+  assign has_contact = false
+  assign wa = settings.contact_whatsapp | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | remove: '.' | strip
+  if settings.contact_email != blank or settings.contact_phone != blank or wa != blank
+    assign has_contact = true
+  endif
+-%}
+{%- capture lifewave -%}{ "@type": "Organization", "name": "LifeWave", "url": "https://www.lifewave.com" }{%- endcapture -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": {{ origin | append: '/#organization' | json }},
+      "name": {{ shop.name | json }},
+      "legalName": {{ settings.legal_name | default: shop.name | json }},
+      "url": {{ origin | append: '/' | json }},
+      "logo": { "@type": "ImageObject", "url": {{ logo | json }}, "width": 520, "height": 581 },
+      "slogan": "Unlock Your Potential. Embrace Lifelong Wellness.",
+      "description": "Incredible Energy makes it easier to discover LifeWave products, learn about wearable wellness technology, and explore an informed approach to personal well-being."
+      {%- if same_list.size > 0 -%},
+      "sameAs": [{% for s in same_list %}{{ s | json }}{% unless forloop.last %},{% endunless %}{% endfor %}]
+      {%- endif -%}
+      {%- if has_contact -%},
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support"
+        {%- if settings.contact_email != blank -%}, "email": {{ settings.contact_email | strip | json }}{%- endif -%}
+        {%- if settings.contact_phone != blank -%}, "telephone": {{ settings.contact_phone | strip | json }}{%- endif -%}
+        {%- if wa != blank -%}, "url": {{ 'https://wa.me/' | append: wa | json }}{%- endif -%}
+        {%- if settings.service_area != blank -%}, "areaServed": {{ settings.service_area | json }}{%- endif %}
+      }
+      {%- endif %}
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ origin | append: '/#website' | json }},
+      "url": {{ origin | append: '/' | json }},
+      "name": {{ shop.name | json }},
+      "publisher": { "@id": {{ origin | append: '/#organization' | json }} },
+      "inLanguage": "en"
+    }
+    {%- case template.suffix -%}
+      {%- when 'about' -%},
+    {
+      "@type": "AboutPage",
+      "@id": {{ canonical_url | append: '#webpage' | json }},
+      "url": {{ canonical_url | json }},
+      "name": {{ page_title | json }},
+      "isPartOf": { "@id": {{ origin | append: '/#website' | json }} },
+      "about": { "@id": {{ origin | append: '/#organization' | json }} },
+      "mainEntity": { "@id": {{ origin | append: '/#organization' | json }} },
+      "mentions": {{ lifewave }}
+    }
+      {%- when 'contact' -%},
+    {
+      "@type": "ContactPage",
+      "@id": {{ canonical_url | append: '#webpage' | json }},
+      "url": {{ canonical_url | json }},
+      "name": {{ page_title | json }},
+      "isPartOf": { "@id": {{ origin | append: '/#website' | json }} },
+      "about": { "@id": {{ origin | append: '/#organization' | json }} }
+    }
+      {%- when 'lifewavehealth' -%},
+    {
+      "@type": "WebPage",
+      "@id": {{ canonical_url | append: '#webpage' | json }},
+      "url": {{ canonical_url | json }},
+      "name": {{ page_title | json }},
+      "isPartOf": { "@id": {{ origin | append: '/#website' | json }} },
+      "publisher": { "@id": {{ origin | append: '/#organization' | json }} },
+      "about": {{ lifewave }},
+      "mentions": { "@type": "Thing", "name": "X39" }
+    }
+    {%- endcase -%}
+    {%- if template.name == 'index' -%},
+    {
+      "@type": "WebPage",
+      "@id": {{ canonical_url | append: '#webpage' | json }},
+      "url": {{ canonical_url | json }},
+      "name": {{ page_title | json }},
+      "isPartOf": { "@id": {{ origin | append: '/#website' | json }} },
+      "about": { "@id": {{ origin | append: '/#organization' | json }} }
+    }
+    {%- endif %}
+    {%- if template.name == 'article' -%},
+    {
+      "@type": "BlogPosting",
+      "@id": {{ canonical_url | append: '#article' | json }},
+      "url": {{ canonical_url | json }},
+      "headline": {{ article.title | json }},
+      "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+      "dateModified": {{ article.updated_at | default: article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+      {%- if article.image != blank -%}{%- assign ai = article.image | image_url: width: 1200 -%}
+      "image": {{ 'https:' | append: ai | json }},
+      {%- endif %}
+      "author": { "@id": {{ origin | append: '/#organization' | json }} },
+      "publisher": { "@id": {{ origin | append: '/#organization' | json }} },
+      "isPartOf": { "@id": {{ origin | append: '/#website' | json }} },
+      "inLanguage": "en"
+    }
+    {%- endif %}
+  ]
+}
+</script>

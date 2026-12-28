@@ -1,0 +1,10 @@
+/* Optional testimonials: plain quote cards, one column on phones. */
+.tst__list { display: grid; gap: var(--s-3); margin-top: clamp(28px, 4vw, 48px); }
+.tst__item { display: grid; }
+.tst__card { display: grid; align-content: space-between; gap: var(--s-2); margin: 0; padding: var(--s-4) var(--s-3); border-radius: var(--radius-lg); background: rgba(var(--white-rgb), .85); border: 1px solid var(--line-light); transition: transform var(--dur-base) var(--ease-lux), box-shadow var(--dur-base) var(--ease-lux); }
+.tst__card:hover { transform: translate3d(0, -4px, 0); box-shadow: var(--shadow-soft); }
+.tst__quote { margin: 0; }
+.tst__quote p { color: var(--ink); font-size: var(--fs-lead); line-height: 1.5; margin: 0; }
+.tst__name { font-weight: 700; color: var(--violet-900); }
+.tst__note { margin: var(--s-3) auto 0; text-align: center; font-size: var(--fs-small); color: var(--slate); }
+@media (min-width: 768px) { .tst__list { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); } }

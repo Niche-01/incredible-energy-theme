@@ -1,0 +1,57 @@
+{%- comment -%}
+  SVG recreation of the MARK ONLY (three swooshes + four-point star + ray halo),
+  for the Ignition moment and ambient decoration (spec §2.5). The wordmark is
+  never redrawn. Decorative: aria-hidden.
+  Params: uid (unique per instance), variant: 'full' (default) | 'flat' (watermark, currentColor)
+          class (extra class)
+{%- endcomment -%}
+{%- liquid
+  assign u = uid | default: 'lm' | handleize
+  assign flat = false
+  if variant == 'flat'
+    assign flat = true
+  endif
+-%}
+<svg class="lm{% if flat %} lm--flat{% endif %}{% if class %} {{ class }}{% endif %}" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+  {%- unless flat -%}
+  <defs>
+    <radialGradient id="lm-halo-{{ u }}" cx="50%" cy="50%" r="50%">
+      <stop offset="0" style="stop-color: var(--white); stop-opacity: .95"/>
+      <stop offset=".35" style="stop-color: var(--orchid-200); stop-opacity: .75"/>
+      <stop offset=".75" style="stop-color: var(--violet-600); stop-opacity: .22"/>
+      <stop offset="1" style="stop-color: var(--violet-600); stop-opacity: 0"/>
+    </radialGradient>
+    <radialGradient id="lm-core-{{ u }}" cx="50%" cy="50%" r="50%">
+      <stop offset="0" style="stop-color: var(--white)"/>
+      <stop offset=".4" style="stop-color: var(--rose-400); stop-opacity: .8"/>
+      <stop offset="1" style="stop-color: var(--fuchsia-500); stop-opacity: 0"/>
+    </radialGradient>
+    <linearGradient id="lm-g1-{{ u }}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" style="stop-color: var(--violet-900)"/><stop offset="1" style="stop-color: var(--violet-600)"/>
+    </linearGradient>
+    <linearGradient id="lm-g2-{{ u }}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" style="stop-color: var(--fuchsia-500)"/><stop offset="1" style="stop-color: var(--rose-400)"/>
+    </linearGradient>
+    <linearGradient id="lm-g3-{{ u }}" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color: var(--rose-400)"/><stop offset="1" style="stop-color: var(--magenta-600)"/>
+    </linearGradient>
+  </defs>
+  <circle class="lm-halo" cx="100" cy="100" r="86" fill="url(#lm-halo-{{ u }})"/>
+  <g class="lm-rays">
+    {%- for i in (0..31) -%}
+      {%- assign deg = i | times: 11.25 -%}
+      {%- assign odd = i | modulo: 2 -%}
+      {%- if odd == 1 -%}<path d="M100 10 L101.6 26 L98.4 26 Z" transform="rotate({{ deg }} 100 100)"/>{%- else -%}<path d="M100 4 L102 24 L98 24 Z" transform="rotate({{ deg }} 100 100)"/>{%- endif -%}
+    {%- endfor -%}
+  </g>
+  {%- endunless -%}
+  <g transform="rotate(150 100 100)"><g class="lm-swooshes">
+    <g class="lm-sw lm-sw--1"><path pathLength="1" d="M86 80 A46 46 0 0 1 166 134 A64 64 0 0 0 86 80 Z" fill="{% if flat %}currentColor{% else %}url(#lm-g1-{{ u }}){% endif %}"/></g>
+    <g class="lm-sw lm-sw--2" transform="rotate(120 100 100)"><path pathLength="1" d="M86 80 A46 46 0 0 1 166 134 A64 64 0 0 0 86 80 Z" fill="{% if flat %}currentColor{% else %}url(#lm-g2-{{ u }}){% endif %}"/></g>
+    <g class="lm-sw lm-sw--3" transform="rotate(240 100 100)"><path pathLength="1" d="M86 80 A46 46 0 0 1 166 134 A64 64 0 0 0 86 80 Z" fill="{% if flat %}currentColor{% else %}url(#lm-g3-{{ u }}){% endif %}"/></g>
+  </g></g>
+  <g class="lm-star">
+    {%- unless flat -%}<circle class="lm-core" cx="100" cy="100" r="30" fill="url(#lm-core-{{ u }})"/>{%- endunless -%}
+    <path class="lm-star__shape" d="M100 72 C102 93 107 98 128 100 C107 102 102 107 100 128 C98 107 93 102 72 100 C93 98 98 93 100 72 Z" {% if flat %}fill="currentColor"{% else %}style="fill: var(--white)"{% endif %}/>
+  </g>
+</svg>

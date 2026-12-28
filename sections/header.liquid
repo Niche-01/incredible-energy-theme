@@ -1,0 +1,66 @@
+{{ 'section-header.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign menu = section.settings.menu | default: 'main-menu'
+-%}
+<header class="site-header" data-header>
+  <div class="site-header__pill">
+    <a class="site-header__logo" href="{{ routes.root_url }}" aria-label="{{ 'general.home_label' | t }}">
+      {%- if settings.logo_horizontal != blank -%}
+        {{ settings.logo_horizontal | image_url: width: 600 | image_tag: alt: shop.name, class: 'site-header__img', loading: 'eager', data-header-logo: '', widths: '200, 300, 400, 600', sizes: '180px' }}
+      {%- else -%}
+        <img class="site-header__img" src="{{ 'logo-horizontal-light-360.webp' | asset_url }}"
+          srcset="{{ 'logo-horizontal-light-180.webp' | asset_url }} 180w, {{ 'logo-horizontal-light-220.webp' | asset_url }} 220w, {{ 'logo-horizontal-light-360.webp' | asset_url }} 360w"
+          sizes="(min-width: 1024px) 178px, (min-width: 768px) 153px, (min-width: 360px) 125px, 101px"
+          alt="{{ shop.name | escape }}" width="532" height="132" loading="eager" decoding="async" data-header-logo>
+      {%- endif -%}
+    </a>
+
+    <nav class="site-nav" aria-label="{{ 'header.nav_label' | t }}">
+      <ul class="site-nav__list" role="list">
+        {%- render 'nav-links', menu: menu, cls: 'site-nav__link', mode: 'header' -%}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      {%- if section.settings.shop_label != blank -%}
+        {%- render 'shop-link', label: section.settings.shop_label, url: settings.shop_all_url, size: 'sm', class: 'site-header__shop', sheen: 2.5 -%}
+      {%- endif -%}
+      <button type="button" class="burger" data-drawer-toggle aria-expanded="false" aria-controls="MenuDrawer"
+        aria-label="{{ 'header.menu_open' | t }}" data-label-open="{{ 'header.menu_open' | t }}" data-label-close="{{ 'header.menu_close' | t }}">
+        <span class="burger__lines" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="MenuDrawer" class="drawer theme-night" data-drawer role="dialog" aria-modal="true" aria-label="{{ 'header.nav_label' | t }}" hidden>
+    {%- render 'ambient-bg', variants: 'aurora', uid: 'drawer' -%}
+    <div class="drawer__inner">
+      <nav aria-label="{{ 'header.nav_label' | t }}">
+        <ul class="drawer__list" role="list">
+          {%- render 'nav-links', menu: menu, cls: 'drawer__link', mode: 'drawer' -%}
+        </ul>
+      </nav>
+      <div class="drawer__foot" style="--i: 5">
+        {%- if section.settings.shop_label != blank -%}
+          {%- render 'shop-link', label: section.settings.shop_label, url: settings.shop_all_url, block: true, sheen: 1 -%}
+        {%- endif -%}
+        {%- if section.settings.tagline != blank -%}<p class="drawer__tagline">{{ section.settings.tagline }}</p>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "div",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "text", "id": "shop_label", "label": "Shop button label", "default": "Shop Now" },
+    { "type": "text", "id": "tagline", "label": "Tagline in the mobile menu", "default": "Unlock Your Potential. Embrace Lifelong Wellness." }
+  ],
+  "presets": [{ "name": "Header" }],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

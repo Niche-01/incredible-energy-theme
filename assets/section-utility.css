@@ -1,0 +1,61 @@
+/* Utility templates: storefront redirect panel, 404 (mark swooshes drift
+   apart and rejoin, 8s), password, generic page. */
+.util { min-height: min(86svh, 900px); display: grid; align-items: start; padding-block: calc(var(--header-clear) + var(--hero-gap)) clamp(72px, 10vh, 120px); }
+.util--404, .util--password { background: var(--grad-night); }
+.util--password { min-height: 100svh; padding-top: clamp(56px, 10vh, 96px); }
+.util__panel { padding: clamp(28px, 5vw, 56px); border-radius: calc(var(--radius-lg) + 8px); }
+.theme-lilac .util__panel { background: rgba(var(--white-rgb), .82); border: 1px solid var(--line-light); box-shadow: var(--shadow-soft); }
+.util__title { font-size: clamp(2rem, 3.6vw, 3.25rem); text-wrap: balance; max-width: 20ch; }
+.theme-lilac .util__title { color: var(--violet-900); }
+.theme-night .util__title { color: var(--white); }
+.util__text { font-size: var(--fs-lead); line-height: 1.6; max-width: 52ch; }
+.theme-lilac .util__text { color: var(--ink); }
+.util__ctas { justify-content: center; }
+.util__note { font-size: var(--fs-small); color: var(--slate); }
+.util__mark { width: clamp(150px, 26vw, 220px); }
+/* 404: each swoosh drifts outward along its own arm and back */
+.lm--drift .lm-swooshes { animation: spin 90s linear infinite; }
+.lm--drift .lm-sw path { transform-box: view-box; animation: lm-drift 8s var(--ease-soft) infinite; }
+.lm--drift .lm-sw--2 path { animation-delay: -.4s; }
+.lm--drift .lm-sw--3 path { animation-delay: -.8s; }
+.lm--drift .lm-star { animation: lm-pulse 4s var(--ease-soft) infinite alternate; }
+@keyframes lm-drift { 0%, 15%, 100% { transform: translate(0, 0); } 50% { transform: translate(12px, 9px); } }
+/* Password */
+.util__logo { width: 120px; height: auto; padding: 14px 16px; border-radius: var(--radius-lg); background: var(--pearl); box-shadow: 0 20px 50px -24px rgba(var(--fuchsia-rgb), .6); }
+.util__tagline { font-family: var(--font-display); font-weight: 600; color: var(--orchid-200) !important; }
+.util__pw { width: 100%; max-width: 460px; }
+.util__pw-field { text-align: left; }
+.util__pw-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+@media (max-width: 429px) { .util__pw-row { grid-template-columns: 1fr; } }
+.util__owner { font-size: var(--fs-small); }
+.util__owner .link { color: var(--white); display: inline-block; padding-block: 4px; }
+/* Generic page */
+.mpage { padding-block: calc(var(--header-clear) + var(--hero-gap)) var(--section-pad); }
+.mpage__title { font-size: var(--fs-h1, clamp(2.25rem, 4vw, 3.5rem)); color: var(--violet-900); }
+.mpage__body { margin-top: var(--s-4); }
+
+/* Blog list and article */
+.post__head > * + * { margin-top: var(--s-3); }
+.post__date { font-size: var(--fs-small); color: var(--slate); }
+.post__media { margin-top: var(--s-4); }
+.post__img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
+.post__body { overflow-wrap: break-word; }
+.post__body img, .post__body iframe, .post__body video { max-width: 100%; height: auto; border-radius: var(--radius-lg); }
+.post__body iframe { width: 100%; aspect-ratio: 16 / 9; }
+.post__body table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.post__body :is(td, th) { padding: 8px; overflow-wrap: anywhere; vertical-align: top; border: 1px solid var(--line-light); }
+.post__foot { margin-top: var(--s-6, 64px); padding-top: var(--s-4); border-top: 1px solid var(--line-light); }
+.posts { display: grid; gap: clamp(16px, 2vw, 24px); margin-top: clamp(32px, 4vw, 56px); padding: 0; list-style: none; grid-template-columns: 1fr; }
+.posts__item { display: flex; }
+.posts__card { position: relative; display: flex; flex-direction: column; gap: var(--s-2); width: 100%; }
+.posts__title { font-size: var(--fs-h3); color: var(--violet-900); overflow-wrap: anywhere; }
+.posts__link { color: inherit; text-decoration: none; }
+.posts__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.posts__link:hover { color: var(--violet-600); }
+.posts__text { color: var(--slate); }
+.posts__pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: var(--s-4); }
+.posts__pages :is(a, .current) { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding-inline: 12px; border-radius: 999px; color: var(--violet-900); }
+.posts__pages .current { font-weight: 700; border: 1px solid var(--line-light); }
+@media (min-width: 600px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .post__head, .post__foot, .posts__card { text-align: center; } .post__head .ai { margin-inline: auto; } }

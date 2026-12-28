@@ -1,0 +1,295 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Discover LifeWave Health and Wellness Technology",
+        "text_1": "LifeWave offers wellness products for people interested in exploring new technology and personal well-being. Through Incredible Energy, you can learn about the company's approach, discover its major product categories and access the personalized LifeWave storefront.",
+        "shop_label": "Shop LifeWave Products",
+        "show_disclosure": true
+      }
+    },
+    "tech": {
+      "type": "split-feature",
+      "settings": {
+        "surface": "pearl",
+        "ambient": "waves",
+        "layout": "split",
+        "heading": "What Is LifeWave Technology?",
+        "grad_phrase": "Technology?",
+        "text_1": "LifeWave's wearable patches are designed to be placed on the skin. The manufacturer describes the technology as using reflected wavelengths of light; the patches are not designed to deliver medication or stimulants. Consult the manufacturer's materials for specific directions and precautions.",
+        "visual": "light"
+      }
+    },
+    "x39": {
+      "type": "split-feature",
+      "settings": {
+        "surface": "night",
+        "ambient": "grain",
+        "layout": "split",
+        "anchor": "x39",
+        "heading": "Discover LifeWave X39®",
+        "grad_phrase": "X39®",
+        "text_1": "X39® is a featured LifeWave wearable patch and a product that LifeWave presents as an introductory option for people exploring its light-based wellness technology. It is marketed in the context of general wellness and physical performance.",
+        "text_2": "If you are considering X39, start by reviewing the current product description, intended uses, application instructions and any restrictions in your market. Individual experiences vary, and product marketing should not be interpreted as proof that a particular outcome will occur.",
+        "shop_label": "Explore LifeWave X39®",
+        "shop_url": "https://www.lifewave.com/WiseYouth/store/products/40825027-6466-4cb8-92d3-dfc318d34a65",
+        "visual": "patch"
+      }
+    },
+    "steps": {
+      "type": "process-steps",
+      "blocks": {
+        "a": {
+          "type": "step",
+          "settings": {
+            "title": "Apply",
+            "text": "Follow the manufacturer's current application guidance for the specific product.",
+            "icon": "hand-tap",
+            "anim": "bob"
+          }
+        },
+        "r": {
+          "type": "step",
+          "settings": {
+            "title": "Reflect",
+            "text": "LifeWave describes the patch as reflecting selected wavelengths of light toward the skin.",
+            "icon": "sun-horizon",
+            "anim": "ray pulse"
+          }
+        },
+        "o": {
+          "type": "step",
+          "settings": {
+            "title": "Routine",
+            "text": "Use only as directed and consider it within your existing wellness habits.",
+            "icon": "calendar-check",
+            "anim": "orbit"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "r",
+        "o"
+      ],
+      "settings": {}
+    },
+    "hpt": {
+      "type": "hpt-orbit",
+      "blocks": {
+        "p": {
+          "type": "pillar",
+          "settings": {
+            "title": "Performance",
+            "text": "Explore products that LifeWave positions toward interests such as daily energy, movement and individual performance."
+          }
+        },
+        "r": {
+          "type": "pillar",
+          "settings": {
+            "title": "Recovery",
+            "text": "Learn about options the company markets in the context of rest and recovery, alongside established wellness habits."
+          }
+        },
+        "s": {
+          "type": "pillar",
+          "settings": {
+            "title": "Resilience",
+            "text": "Discover products positioned around balance, vitality and ongoing personal well-being."
+          }
+        }
+      },
+      "block_order": [
+        "p",
+        "r",
+        "s"
+      ],
+      "settings": {}
+    },
+    "more": {
+      "type": "split-feature",
+      "blocks": {
+        "n": {
+          "type": "chip",
+          "settings": {
+            "label": "Nutrition",
+            "icon": "bowl-food",
+            "anim": "breathe"
+          }
+        },
+        "h": {
+          "type": "chip",
+          "settings": {
+            "label": "Hydration",
+            "icon": "drop",
+            "anim": "ripple"
+          }
+        },
+        "k": {
+          "type": "chip",
+          "settings": {
+            "label": "Skincare",
+            "icon": "flower-lotus",
+            "anim": "breathe twinkle"
+          }
+        }
+      },
+      "block_order": [
+        "n",
+        "h",
+        "k"
+      ],
+      "settings": {
+        "surface": "lilac",
+        "ambient": "waves",
+        "layout": "split",
+        "heading": "More Than Wearable Technology",
+        "grad_phrase": "Wearable Technology",
+        "text_1": "The LifeWave product portfolio also includes nutrition, hydration and skincare categories. Each product has its own intended use, ingredients or components, and manufacturer directions. Browse the current selection to better understand what is available in your region.",
+        "shop_label": "Browse All LifeWave Products",
+        "visual": "none"
+      }
+    },
+    "podcast": {
+      "type": "split-feature",
+      "settings": {
+        "surface": "night",
+        "ambient": "grain",
+        "layout": "split",
+        "heading": "No Time But Now With William Shatner",
+        "grad_phrase": "No Time But Now",
+        "text_1": "LifeWave is the presenting sponsor of No Time But Now, a video podcast hosted by William Shatner and Melanie Shatner Gretsch. The series explores questions around aging, wellness, purpose and the possibilities of later life.",
+        "text_2": "Visit the LifeWave Health website for the featured series, company resources and additional information about the wellness technology conversation.",
+        "link_label": "Discover No Time But Now",
+        "link_url": "https://lifewavehealth.com/",
+        "link_external": true,
+        "visual": "podcast"
+      }
+    },
+    "hptsite": {
+      "type": "split-feature",
+      "settings": {
+        "surface": "pearl",
+        "ambient": "mesh",
+        "layout": "slim",
+        "heading": "Discover More About Human Performance",
+        "grad_phrase": "Human Performance",
+        "text_1": "Explore the manufacturer's Human Performance Technology website for additional context on its broader product categories and philosophy.",
+        "link_label": "Visit Human Performance Technology",
+        "link_url": "https://humanperformancetechnology.com/en",
+        "link_external": true,
+        "visual": "globe"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "What is LifeWave?",
+            "answer": "<p>LifeWave is an international wellness company offering a range of wearable patches and other wellness products. It was established in 2004.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "What is LifeWave X39®?",
+            "answer": "<p>X39 is a LifeWave wearable patch promoted as a general wellness product. Review the manufacturer's official information for its intended use and directions.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How do LifeWave patches work?",
+            "answer": "<p>LifeWave describes its patch technology as reflecting selected light wavelengths toward the skin. This is the manufacturer's explanation; it should not be interpreted as evidence of a guaranteed clinical result.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Do LifeWave patches contain medication?",
+            "answer": "<p>LifeWave describes its wearable patch technology as drug-free. For product-specific materials, directions or precautions, consult the current manufacturer literature.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Which LifeWave product should I start with?",
+            "answer": "<p>The manufacturer features X39 as an introductory option. Review each product's current information and limitations before choosing. If you have a medical question, consult a qualified healthcare professional.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Can LifeWave products replace medical treatment?",
+            "answer": "<p>No. These wellness products should not replace medical care or prescribed treatment.</p>"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I buy LifeWave products?",
+            "answer": "<p>Browse the personalized Incredible Energy LifeWave storefront for available products, current prices and purchase options. Orders are completed on LifeWave's website.</p>"
+          }
+        },
+        "q8": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I find shipping, order and return information?",
+            "answer": "<p>Review the current terms during the LifeWave purchase process and use the manufacturer's order-support channels for transaction-specific assistance.</p>"
+          }
+        },
+        "q9": {
+          "type": "question",
+          "settings": {
+            "question": "Can I learn about the LifeWave business opportunity?",
+            "answer": "<p>Yes. Contact Incredible Energy for information about the independent opportunity and its official terms, eligibility, costs and obligations. No earnings are promised.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8",
+        "q9"
+      ],
+      "settings": {
+        "surface": "lilac",
+        "single": false
+      }
+    },
+    "next": {
+      "type": "cta-band",
+      "settings": {
+        "background": "shift",
+        "icon": "sparkle",
+        "heading": "Take the Next Step With Incredible Energy",
+        "text": "Review the current product options, explore the official information and reach out to us if you have questions about navigating the storefront.",
+        "shop_label": "Shop With Incredible Energy",
+        "shop_first": true,
+        "link_label": "Ask Us a Question",
+        "link_url": "/pages/contact",
+        "note": ""
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "tech",
+    "x39",
+    "steps",
+    "hpt",
+    "more",
+    "podcast",
+    "hptsite",
+    "faq",
+    "next"
+  ]
+}

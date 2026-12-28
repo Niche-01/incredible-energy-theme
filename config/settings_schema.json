@@ -1,0 +1,78 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Incredible Energy",
+    "theme_version": "1.0.0",
+    "theme_author": "Photon Motion",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Commerce",
+    "settings": [
+      { "type": "paragraph", "content": "Every LifeWave link must contain /WiseYouth/, or the order is not credited. Links copied from LifeWave's top menu contain /lifewaveinc/ instead: do not use those." },
+      { "type": "text", "id": "shop_url", "label": "LifeWave storefront URL", "info": "The storefront home page. Used by Explore LifeWave, Shop With Incredible Energy and Visit the Storefront.", "default": "https://www.lifewave.com/WiseYouth" },
+      { "type": "text", "id": "shop_all_url", "label": "All products URL", "info": "Used by Shop Now, Shop LifeWave Products and the other general shop buttons. Empty: uses the storefront URL.", "default": "https://www.lifewave.com/WiseYouth/store/products" },
+      { "type": "checkbox", "id": "shop_new_tab", "label": "Open the storefront in a new tab", "default": true },
+      { "type": "checkbox", "id": "show_disclosure", "label": "Show relationship disclosure", "default": true },
+      { "type": "textarea", "id": "disclosure_text", "label": "Relationship disclosure", "info": "Pending owner confirmation of the exact wording.", "default": "Incredible Energy is an independent LifeWave representative and may receive compensation from qualifying purchases made through our storefront link." },
+      { "type": "header", "content": "Shop bar on phones" },
+      { "type": "checkbox", "id": "sticky_shop", "label": "Show the shop bar at the bottom of phone screens", "info": "Appears after the first section, hides at the footer. Never on the Contact page.", "default": true },
+      { "type": "text", "id": "sticky_shop_label", "label": "Shop bar button label", "default": "Shop LifeWave Products" },
+      { "type": "text", "id": "sticky_shop_note", "label": "Shop bar note", "info": "Hidden on the narrowest phones, where it does not fit.", "default": "Orders are completed on LifeWave's website." }
+    ]
+  },
+  {
+    "name": "Contact details",
+    "settings": [
+      { "type": "paragraph", "content": "Each detail is shown only when filled in. Leave empty to hide it." },
+      { "type": "text", "id": "contact_email", "label": "Business email" },
+      { "type": "text", "id": "contact_phone", "label": "Phone" },
+      { "type": "text", "id": "contact_whatsapp", "label": "WhatsApp number", "info": "With the country code, for example +1 555 010 0000. Links to wa.me." },
+      { "type": "text", "id": "service_area", "label": "Service area" },
+      { "type": "text", "id": "legal_name", "label": "Legal operator name", "default": "Incredible Energy" }
+    ]
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "paragraph", "content": "The supplied logos are built in. Upload replacements here only if approved files change." },
+      { "type": "image_picker", "id": "logo_horizontal", "label": "Horizontal logo (header, light version for dark backgrounds)" },
+      { "type": "image_picker", "id": "logo_stacked", "label": "Stacked logo (footer, light version for dark backgrounds)" },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Square, at least 96 x 96 px" },
+      { "type": "image_picker", "id": "og_image", "label": "Social share image", "info": "1200 x 630 px" }
+    ]
+  },
+  {
+    "name": "Motion",
+    "settings": [
+      { "type": "paragraph", "content": "Visitors who ask their device for reduced motion always get a still page, whatever is set here." },
+      {
+        "type": "select", "id": "motion_intensity", "label": "Motion intensity", "default": "full",
+        "options": [ { "value": "full", "label": "Full" }, { "value": "calm", "label": "Calm" } ]
+      },
+      { "type": "checkbox", "id": "enable_signature", "label": "Play the opening light animation once per visit", "default": true },
+      { "type": "checkbox", "id": "enable_cursor_glow", "label": "Cursor glow on desktop", "default": true },
+      { "type": "checkbox", "id": "enable_smooth_scroll", "label": "Smooth scrolling", "default": true }
+    ]
+  },
+  {
+    "name": "Analytics",
+    "settings": [
+      { "type": "text", "id": "ga4_id", "label": "Google Analytics 4 measurement ID", "info": "Example format: G-XXXXXXX. Nothing loads while empty, and only after visitor consent." }
+    ]
+  },
+  {
+    "name": "Footer and social",
+    "settings": [
+      { "type": "textarea", "id": "footer_notice", "label": "Wellness notice (every page)", "default": "LifeWave products are intended for general wellness and are not intended to diagnose, treat, cure or prevent disease. Individual experiences may vary. Information on this website is educational and does not replace medical advice." },
+      { "type": "paragraph", "content": "Social links appear only when filled in." },
+      { "type": "url", "id": "social_instagram", "label": "Instagram" },
+      { "type": "url", "id": "social_facebook", "label": "Facebook" },
+      { "type": "url", "id": "social_youtube", "label": "YouTube" },
+      { "type": "url", "id": "social_tiktok", "label": "TikTok" },
+      { "type": "url", "id": "social_linkedin", "label": "LinkedIn" },
+      { "type": "url", "id": "social_x", "label": "X" }
+    ]
+  }
+]

@@ -1,0 +1,33 @@
+{%- comment -%}
+  Animated icon (spec §6.4): Phosphor glyph in a glowing well with a continuous
+  4-7s loop, desynchronised per instance by `seed`, plus a "hero" move on entry
+  and on hover/focus of the nearest .ai-host.
+  Params:
+    icon    Phosphor name (see snippets/icon.liquid)
+    anim    space list of: breathe tilt sway bob spin grow ray pulse orbit sweep twinkle ripple morph typing
+    icon2   second glyph for 'morph'
+    seed    integer, makes duration/delay unique so no two icons are in sync
+    size    CSS length (default 56px)
+    well    false to drop the circular well
+    class   extra classes
+{%- endcomment -%}
+{%- liquid
+  assign a = anim | default: 'breathe'
+  assign sd = seed | default: 1
+  assign dur = sd | times: 37 | modulo: 30 | divided_by: 10.0 | plus: 4
+  assign del = sd | times: 23 | modulo: 50 | divided_by: 10.0
+  assign anims = a | split: ' '
+-%}
+<span class="ai{% for x in anims %} ai--{{ x }}{% endfor %}{% if class %} {{ class }}{% endif %}" style="--ai-dur: {{ dur }}s; --ai-delay: -{{ del }}s;{% if size %} --ai-size: {{ size }};{% endif %}" aria-hidden="true">
+  {%- unless well == false -%}<span class="ai__well"></span>{%- endunless -%}
+  <span class="ai__halo"></span>
+  {%- if anims contains 'ripple' -%}<span class="ai__ring"></span><span class="ai__ring"></span>{%- endif -%}
+  <span class="ai__body">
+    {%- render 'icon', name: icon -%}
+    {%- if anims contains 'morph' and icon2 -%}{%- render 'icon', name: icon2 -%}{%- endif -%}
+  </span>
+  {%- if anims contains 'sweep' -%}<span class="ai__sweep"><span class="ai__sweep-win">{%- render 'icon', name: icon -%}</span></span>{%- endif -%}
+  {%- if anims contains 'orbit' -%}<span class="ai__orbit"><span class="ai__planet"></span></span>{%- endif -%}
+  {%- if anims contains 'twinkle' -%}<span class="ai__stars">{%- render 'icon', name: 'star-four', class: 'ai__star' -%}{%- render 'icon', name: 'star-four', class: 'ai__star' -%}{%- render 'icon', name: 'star-four', class: 'ai__star' -%}</span>{%- endif -%}
+  {%- if anims contains 'typing' -%}<span class="ai__dots"><i></i><i></i><i></i></span>{%- endif -%}
+</span>
